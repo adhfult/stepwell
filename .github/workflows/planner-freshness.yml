@@ -23,3 +23,13 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Check source revisions and list upcoming provider reviews
         run: npm run planner:freshness
+      - name: Check provider links and modification dates
+        if: ${{ !cancelled() }}
+        env:
+          IMPORT_CONTACT: ${{ vars.IMPORT_CONTACT }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            npm run planner:providers -- --daily
+          else
+            npm run planner:providers
+          fi

@@ -37,7 +37,11 @@ export async function sourceAudit(
       queue.filter((r) => r.status === "Confirmed open").length +
       " confirmed openings and " +
       queue.filter((r) => r.status === "Date uncertain").length +
-      " uncertain dates.",
+      " uncertain dates. " +
+      queue.filter((r) => r.status === "Check availability").length +
+      " need availability checks. " +
+      queue.filter((r) => r.x.fee === "Unverified").length +
+      " records have unverified entry fees.",
     "Repository revisions cannot establish availability. Check the provider’s rules, cutoff time, fees and application status before changing a review date.",
     "",
     "Public source | Listings | Revision",
@@ -57,8 +61,8 @@ export async function sourceAudit(
     lines.push(
       "## " + title,
       "",
-      "Review by | Provider page | Next listed date | Status | Action",
-      "---|---|---|---|---",
+      "Review by | Provider page | Next listed date | Status | Entry fee | Action",
+      "---|---|---|---|---|---",
     );
     for (const { x, next, milestone, status, action } of rows) {
       lines.push(
@@ -67,6 +71,7 @@ export async function sourceAudit(
           "[" + safeText(x.title) + "](<" + new URL(x.url).href + ">)",
           (milestone.day ? milestone.day + " · " : "") + safeText(milestone.kind),
           status,
+          safeText(x.fee),
           action,
         ].join(" | "),
       );

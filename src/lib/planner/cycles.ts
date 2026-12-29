@@ -46,6 +46,7 @@ const schema = z
     deadline: date,
     event: date,
     fee: text,
+    feeNote: z.string().trim().max(500).default(""),
     cost: text,
     grades: z
       .string()

@@ -110,7 +110,10 @@ export function CycleCard({ x, ...props }: Props & { x: Cycle }) {
           )}
           <div>
             <dt>Application or entry fee</dt>
-            <dd>{x.fee}</dd>
+            <dd>
+              {x.fee}
+              {x.feeNote && <p className="note">{x.feeNote}</p>}
+            </dd>
           </div>
           <div>
             <dt>Program cost or aid</dt>
@@ -219,7 +222,7 @@ export function CycleBrowser({ anchor, ...props }: Props & { anchor?: string }) 
     near && "Next 30 days",
     home && s.profile.state,
     online && "Online",
-    free && "No entry fee listed",
+    free && "Free to apply or enter",
   ]
     .filter(Boolean)
     .join(" · ");
@@ -330,7 +333,7 @@ export function CycleBrowser({ anchor, ...props }: Props & { anchor?: string }) 
             </label>
             <label className="check">
               <input type="checkbox" checked={free} onChange={(e) => change({ free: e.target.checked })} />
-              Reported free entry
+              Free to apply or enter
             </label>
           </div>
           <p className="note">

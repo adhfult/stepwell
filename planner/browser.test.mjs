@@ -350,6 +350,7 @@ test("local planner in Chromium", async (t) => {
     assert.match(await chicago.innerText(), /No cutoff listed/);
     await chicago.getByText("Eligibility, fees and sources").click();
     assert.match(await chicago.innerText(), /Ages 13–18/);
+    assert.match(await chicago.innerText(), /Hack Club explicitly offers free signup/);
     assert.match(await chicago.innerText(), /Reviewed 2026-12-29/);
     await chicago.getByRole("button").click();
     await navigate("Plan");

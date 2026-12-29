@@ -1,12 +1,12 @@
-// Generate a fresh queue from local public records. Only --sources queries GitHub.
-// Neither mode reads student plans or changes catalog data.
+// Generate a fresh queue from local public records. The optional --sources and --providers modes make network requests.
+// No mode reads student plans or changes catalog data.
 import { appendFile, mkdir, writeFile } from "node:fs/promises";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { createServer } from "vite";
 
 const server = await createServer({
-  server: { middlewareMode: true, hmr: false, watch: null },
+  server: { middlewareMode: true, hmr: false, ws: false, watch: null },
   appType: "custom",
   configFile: false,
 });
@@ -17,7 +17,10 @@ try {
   const { blank } = await load("planner/model");
   const { FILES } = await load("scholarships/local");
   const withSources = process.argv[2] === "--sources";
-  const day = process.argv[withSources ? 3 : 2] ?? localDay();
+  const providers = process.argv[2] === "--providers";
+  const day = providers
+    ? new Date().toISOString().slice(0, 10)
+    : (process.argv[withSources ? 3 : 2] ?? localDay());
   if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || plus(day, 0) !== day) throw Error("Use YYYY-MM-DD");
   const baseline = blank();
   // Review the senior cutoff and the conditional home-school window.
@@ -105,6 +108,7 @@ try {
       "Source date",
       "Reviewed",
       "Fee",
+      "Fee review note",
       "Cost",
       "Eligibility",
       "Official URL",
@@ -131,6 +135,7 @@ try {
       x.sourceDate,
       x.checked,
       x.fee,
+      x.feeNote,
       x.cost,
       x.eligibility,
       x.url,
@@ -183,6 +188,17 @@ try {
   console.log(
     `Review queue for ${day} • ${rows.length + cycles.length} sources • ${rows.filter((x) => x.stage === "High school" && rank(x) === 0).length} high school dates within 30 days. See build/Stepwell-review.csv.`,
   );
+  if (providers) {
+    const { providerAudit } = await load("planner/provider-audit");
+    const report = await providerAudit(cycles, day, {
+      daily: process.argv.includes("--daily"),
+      contact: process.env.IMPORT_CONTACT,
+    });
+    await writeFile("build/Stepwell-providers.md", report.markdown);
+    if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY, report.markdown);
+    console.log(report.markdown.split("\n")[2], "See build/Stepwell-providers.md.");
+    if (report.failed) process.exitCode = 1;
+  }
   if (withSources) {
     const { sourceAudit } = await load("planner/source-audit");
     const git = promisify(execFile);

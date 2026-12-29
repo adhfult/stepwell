@@ -1,5 +1,7 @@
 # December 29, 2026 review of 114 directory listings
 
+See the [follow-up review](follow-up-2026-12-29.md) for updated fees and status decisions on the eight dated listings. This table retains the first pass.
+
 The first four reviews were due December 30. Rows follow the original review queue. The [previous 18 checks](provider-review-2026-12-29.md) and 11 organizer invitations are separate.
 
 Status | Listings

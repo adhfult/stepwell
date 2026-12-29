@@ -150,11 +150,39 @@ describe("Provider windows and costs", () => {
   });
   it("does not turn a verified cutoff or scheduled start into an open badge", () => {
     const camp = cycles.find((x) => x.title === "Hagan Scholarship")!;
-    const confirmedDate = cycles.find((x) => x.title.includes("ExploraVision"))!;
+    const confirmedDate = cycles.find((x) => x.title.includes("Euclid Contest"))!;
     expect(cycleStatus(camp, day)).toBe("Upcoming");
     expect(cycleStatus(camp, camp.opens)).toBe("Check availability");
     expect(cycleStatus(confirmedDate, day)).toBe("Check availability");
     expect(confirmedDate.source).toBe("provider");
+  });
+  it("requires an explicit fee statement and keeps application costs separate from participation", () => {
+    const match = cycleMatcher(jordan, day);
+    for (const fee of ["No fee advertised", "Directory lists free", "Unverified"]) {
+      expect(match({ ...workshop, fee }).free).toBe(false);
+    }
+    expect(match(workshop).free).toBe(true);
+    const mite = cycles.find((x) => x.title.startsWith("UT Austin My"))!;
+    expect(match(mite).free).toBe(true);
+    expect(mite.cost).toContain("$500");
+    expect(mite.evidence.some((url) => url.endsWith("/mite/faqs/"))).toBe(true);
+    const fair = cycles.find((x) => x.title.includes("Region II Science"))!;
+    expect(fair.cost).toMatch(/Feb 25.*March 1/);
+    expect(cycleStatus(fair, day)).toBe("Check availability");
+  });
+  it("limits new open badges to the evidence window", () => {
+    for (const title of [
+      "ExploraVision",
+      "Guthrie Health",
+      "Jarvis College",
+      "Memorial Sloan Kettering Summer Student",
+      "Eco Innovation",
+    ]) {
+      const x = cycles.find((row) => row.title.includes(title))!;
+      expect(cycleStatus(x, day)).toBe("Confirmed open");
+      expect(cycleStatus(x, "2027-01-06")).toBe("Check availability");
+      expect(x.evidence.length).toBeGreaterThan(1);
+    }
   });
   it("prefers the current Northeastern application to the older overview", () => {
     const ysp = cycles.find((x) => x.id === "cycle-research-hsr-037")!;

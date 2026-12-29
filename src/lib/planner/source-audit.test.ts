@@ -36,6 +36,8 @@ it("distinguishes a changed revision from a failed check without updating listin
   expect(report.results.map((r) => r.count)).toEqual([1, 1, 0, 0]);
   expect(report.markdown).toContain("/compare/" + ref + "..." + "b".repeat(40));
   expect(report.markdown).toContain(x.url);
+  expect(report.markdown).toContain("Entry fee");
+  expect(report.markdown).toContain(x.fee);
   expect(queue).toEqual(before);
 });
 

@@ -17,9 +17,7 @@ export function cycleMatcher(s: Student, today: string) {
     const home = !!p.state && x.states.includes(p.state);
     const next = nextDate(x, today);
     const near = next.day ? days(today, next.day) : Infinity;
-    const free =
-      ["No fee advertised", "No application fee", "No entry fee"].includes(x.fee) ||
-      x.fee.startsWith("Directory lists free");
+    const free = x.fee === "No entry fee" || x.fee === "No application fee";
     let score = 0;
     if (x.localOnly && !p.state) notes.push("Confirm local eligibility");
     if (review.disputed) conflicts.push("You flagged a change");
