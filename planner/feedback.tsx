@@ -26,7 +26,7 @@ export function Feedback({ area, listing, close }: { area: string; listing?: Lis
   const sent = status === "sent";
   const page = Object.hasOwn(areas, area) ? (area as keyof typeof areas) : "Unknown";
   const report = { area: page, issue, listing: listing?.id || "" };
-  const summary = [areas[page], issue, listing?.title, listing?.id].filter(Boolean).join(" · ");
+  const summary = [areas[page], listing?.title, issue].filter(Boolean).join(" · ");
   useEffect(() => {
     const el = dialog.current!;
     el.showModal();
@@ -58,7 +58,7 @@ export function Feedback({ area, listing, close }: { area: string; listing?: Lis
         if (!sending) close();
       }}
     >
-      <h2 id="feedback-heading">Give feedback</h2>
+      <h2 id="feedback-heading">{listing ? "Report a listing" : "Give feedback"}</h2>
       <p>
         {areas[page]}
         {listing && (
@@ -88,13 +88,19 @@ export function Feedback({ area, listing, close }: { area: string; listing?: Lis
               ))}
             </select>
           </label>
-          {issue && <p className="feedbackPreview">{summary}</p>}
           <p className="note">
             {betaSeconds
-              ? "We count the page, issue and any selected public listing by day for 30 days. Your plan and grades stay here."
-              : "Nothing is sent. Copy the summary to share privately with your facilitator. Leave out personal details."}
+              ? "We keep daily feedback counts for 30 days. Your plan and grades stay on this device."
+              : "Copy the summary to share it privately. Nothing is sent automatically."}
           </p>
-          {status && <p role="status">{sending ? "Sending…" : status}</p>}
+          {status === "manual" ? (
+            <div role="status">
+              <p>Copy this summary manually.</p>
+              <p className="feedbackPreview">{summary}</p>
+            </div>
+          ) : (
+            status && <p role="status">{sending ? "Sending…" : status}</p>
+          )}
         </>
       )}
       <div className="row">
@@ -111,7 +117,7 @@ export function Feedback({ area, listing, close }: { area: string; listing?: Lis
                   await navigator.clipboard.writeText(summary);
                   setStatus("Copied. Nothing was sent.");
                 } catch {
-                  setStatus("Select the summary above and copy it manually.");
+                  setStatus("manual");
                 }
               }}
             >

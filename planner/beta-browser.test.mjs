@@ -51,6 +51,11 @@ test("private beta on a phone, from invitation to sign-out", async (t) => {
   const listing = await card.getAttribute("id");
   await card.getByText("Report this listing").click();
   await page.getByLabel("What happened?").selectOption("Broken link");
+  const report = page.getByRole("dialog", { name: "Report a listing" });
+  const title = await card.locator("h2").innerText();
+  const text = await report.innerText();
+  assert.ok(listing && !text.includes(listing));
+  assert.equal(text.split(title).length, 2, "Show the listing title once");
   await accessible();
   assert.deepEqual(posts, []);
   await btn("Send feedback").click();

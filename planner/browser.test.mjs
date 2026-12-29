@@ -535,7 +535,12 @@ test("portable HTML works offline without a server", async (t) => {
   await page.getByText("Explore Jordan’s sample").click();
   await page.getByRole("button", { name: "Feedback" }).click();
   await page.getByLabel("What happened?").selectOption("Something didn’t work");
-  await page.getByRole("button", { name: "Copy summary" }).waitFor();
+  const copy = page.getByRole("button", { name: "Copy summary" });
+  await copy.waitFor();
+  assert.equal(await page.locator(".feedbackPreview").count(), 0);
+  await page.evaluate(() => Object.defineProperty(navigator, "clipboard", { value: undefined }));
+  await copy.click();
+  assert.equal(await page.locator(".feedbackPreview").innerText(), "Today · Something didn’t work");
   assert.equal(await page.getByRole("button", { name: "Send feedback" }).count(), 0);
   await page.keyboard.press("Escape");
   await page.getByText("Your week, Jordan").waitFor();
