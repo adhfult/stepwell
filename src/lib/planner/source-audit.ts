@@ -65,7 +65,7 @@ export async function sourceAudit(
         [
           next < day ? day : next,
           "[" + safeText(x.title) + "](<" + new URL(x.url).href + ">)",
-          milestone.day + " · " + safeText(milestone.kind),
+          (milestone.day ? milestone.day + " · " : "") + safeText(milestone.kind),
           status,
           action,
         ].join(" | "),

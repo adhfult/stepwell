@@ -141,14 +141,16 @@ try {
       x.type,
       x.title,
       priority === 3 ? "" : milestone.day,
-      [
-        x.earlyDate && x.earlyKind + " " + x.earlyDate,
-        x.deadline
-          ? (x.deadlineKind || "Listed deadline") + " " + x.deadline
-          : "Event starts " + x.event + " · No deadline supplied",
-      ]
-        .filter(Boolean)
-        .join(" · "),
+      status === "Unavailable"
+        ? "No verified deadline"
+        : [
+            x.earlyDate && x.earlyKind + " " + x.earlyDate,
+            x.deadline
+              ? (x.deadlineKind || "Listed deadline") + " " + x.deadline
+              : "Event starts " + x.event + " · No deadline supplied",
+          ]
+            .filter(Boolean)
+            .join(" · "),
       x.checked,
       days(x.checked, day),
       status,

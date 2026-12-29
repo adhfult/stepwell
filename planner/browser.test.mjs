@@ -415,7 +415,26 @@ test("local planner in Chromium", async (t) => {
     await button("Show all current dates").click();
     await page.getByLabel("Order dated opportunities").selectOption("Earliest date");
     assert.match(await page.locator("article").first().innerText(), /2026-12-31/);
-    assert.match(await page.locator("article").first().innerText(), /2027-01-19/);
+    const seed = page.locator("#cycle-seed-scholars-program");
+    assert.doesNotMatch(await seed.innerText(), /2027-01-19/);
+    assert.match(await seed.innerText(), /\$75 nonrefundable/);
+    await page.getByRole("button", { name: /Confirmed open \(/ }).click();
+    await page.getByLabel("Find a program or sponsor").fill("Rockefeller Jumpstart");
+    const jump = page.locator("#cycle-rockefeller-jumpstart");
+    assert.match(await jump.innerText(), /5 p.m. ET/);
+    await jump.getByText("Eligibility, fees and sources").click();
+    assert.match(await jump.innerText(), /No application fee/);
+    assert.match(
+      await jump.getByRole("link", { name: /Provider details/ }).getAttribute("href"),
+      /labjumpstartfaqs/,
+    );
+    await page.getByLabel("Find a program or sponsor").fill("Diana Award");
+    assert.equal(await page.locator("article").count(), 0);
+    await page.getByText("Filter dates and subjects").click();
+    await page.getByLabel("Timing or evidence").selectOption("Unavailable");
+    const unavailable = page.locator("#cycle-the-diana-award");
+    assert.match(await unavailable.innerText(), /administration/);
+    assert.doesNotMatch(await unavailable.innerText(), /2027-01-08/);
   });
   await t.test("bad local data is recoverable without displaying it", async () => {
     await navigate("Today");

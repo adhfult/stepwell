@@ -10,7 +10,7 @@ export function CycleCard({ x, ...props }: Props & { x: Cycle }) {
   const status = cycleStatus(x, props.today);
   const directory = !["provider", "cocoa", "tiger"].includes(x.source);
   const fit = cycleMatcher(props.s, props.today)(x);
-  const until = days(props.today, fit.next.day);
+  const until = fit.next.day ? days(props.today, fit.next.day) : Infinity;
   const active = inCycle(x, props.today);
   return (
     <article className="sheet" id={x.id}>
@@ -31,33 +31,42 @@ export function CycleCard({ x, ...props }: Props & { x: Cycle }) {
         fit.reasons.length > 0 && <p className="fitReason">{fit.reasons.join(" · ")}</p>
       )}
       {fit.notes.length > 0 && <p className="note">{fit.notes.join(" · ")}</p>}
-      <dl className="facts">
-        {x.opens && (
+      {status === "Unavailable" && <p className="warning">{x.eligibility}</p>}
+      {status !== "Unavailable" && (
+        <dl className="facts">
+          {x.opens && (
+            <div>
+              <dt>Listed opening</dt>
+              <dd>{x.opens}</dd>
+            </div>
+          )}
+          {x.earlyDate && (
+            <div>
+              <dt>{x.earlyKind}</dt>
+              <dd>
+                {x.earlyDate}
+                {x.earlyDate < props.today && " · Passed"}
+              </dd>
+            </div>
+          )}
           <div>
-            <dt>Listed opening</dt>
-            <dd>{x.opens}</dd>
+            <dt>{x.deadlineKind || (directory ? "Reported deadline" : "Application deadline")}</dt>
+            <dd>{x.deadline || "No cutoff listed. Check capacity before traveling."}</dd>
           </div>
-        )}
-        {x.earlyDate && (
-          <div>
-            <dt>{x.earlyKind}</dt>
-            <dd>
-              {x.earlyDate}
-              {x.earlyDate < props.today && " · Passed"}
-            </dd>
-          </div>
-        )}
-        <div>
-          <dt>{x.deadlineKind || (directory ? "Reported deadline" : "Application deadline")}</dt>
-          <dd>{x.deadline || "No cutoff listed. Check capacity before traveling."}</dd>
-        </div>
-        {x.event && (
-          <div>
-            <dt>Event starts</dt>
-            <dd>{x.event}</dd>
-          </div>
-        )}
-      </dl>
+          {x.event && (
+            <div>
+              <dt>Event starts</dt>
+              <dd>{x.event}</dd>
+            </div>
+          )}
+        </dl>
+      )}
+      {x.source === "provider" && active && (
+        <p className="note">
+          Entry fee · {x.fee === "Unverified" ? "Check with provider" : x.fee}
+          {x.cost.includes("commitment fee") && " · " + x.cost}
+        </p>
+      )}
       {active && x.deadline && until <= 14 && (
         <p className="warning">
           {until === 0
@@ -79,10 +88,12 @@ export function CycleCard({ x, ...props }: Props & { x: Cycle }) {
       <details>
         <summary>Eligibility, fees and sources</summary>
         <dl className="facts">
-          <div>
-            <dt>Eligibility to check</dt>
-            <dd>{x.eligibility}</dd>
-          </div>
+          {status !== "Unavailable" && (
+            <div>
+              <dt>Eligibility to check</dt>
+              <dd>{x.eligibility}</dd>
+            </div>
+          )}
           <div>
             <dt>Application or entry fee</dt>
             <dd>{x.fee}</dd>
@@ -93,16 +104,27 @@ export function CycleCard({ x, ...props }: Props & { x: Cycle }) {
           </div>
         </dl>
         <p className="note">
-          {directory ? "Directory report" : "Organizer source"} dated {x.sourceDate}. Reviewed {x.checked}.{" "}
-          {directory
-            ? "Stepwell has no direct provider confirmation."
-            : "Check registration and remaining places directly."}
+          {x.source === "provider" ? (
+            status === "Unavailable" ? (
+              "Review the provider's notice before making plans."
+            ) : (
+              "Stepwell checked the published window. Confirm places and requirements directly."
+            )
+          ) : (
+            <>
+              {directory ? "Directory report" : "Organizer source"} dated {x.sourceDate}. Reviewed {x.checked}.{" "}
+              {directory
+                ? "Stepwell has no direct provider confirmation."
+                : "Check registration and remaining places directly."}
+            </>
+          )}
         </p>
         <div className="row">
-          {x.source !== "provider" &&
-            x.evidence.map((url, i) => (
+          {x.evidence
+            .filter((url) => url !== x.url)
+            .map((url, i) => (
               <Source key={url} href={url}>
-                Source {i + 1}
+                {x.source === "provider" ? "Provider details" : "Source"} {i + 1}
               </Source>
             ))}
         </div>
@@ -195,8 +217,10 @@ export function CycleBrowser({ anchor, ...props }: Props & { anchor?: string }) 
           <a href="#Directory">Find local scholarship directories</a>
         </div>
         <p className="note">
-          {confirmed ? confirmed + " recently confirmed open." : "No openings confirmed in the past week."} Check
-          availability with providers. <a href="#Profile">Edit profile</a>
+          {confirmed
+            ? "Confirm availability and eligibility with providers."
+            : "No openings confirmed in the past week."}{" "}
+          <a href="#Profile">Edit profile</a>
         </p>
         <div className="searchBar">
           <label>
@@ -209,6 +233,15 @@ export function CycleBrowser({ anchor, ...props }: Props & { anchor?: string }) 
             />
           </label>
           <div className="row quickDates">
+            {confirmed > 0 && (
+              <button
+                className="outline"
+                aria-pressed={status === "Confirmed open"}
+                onClick={() => change({ ...defaults, status: "Confirmed open" })}
+              >
+                Confirmed open ({confirmed})
+              </button>
+            )}
             <button
               className="outline"
               aria-pressed={status === "Signup advertised"}
@@ -238,6 +271,7 @@ export function CycleBrowser({ anchor, ...props }: Props & { anchor?: string }) 
                   "Check availability",
                   "Date uncertain",
                   "Upcoming",
+                  "Unavailable",
                   "Flagged by me",
                 ].map((k) => (
                   <option key={k}>{k}</option>

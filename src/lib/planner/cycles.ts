@@ -62,10 +62,15 @@ const schema = z
       .default("")
       .transform((x) => x === "yes"),
     format: z.enum(["online", "in-person", "hybrid", ""]).default(""),
+    supportingUrls: z
+      .string()
+      .default("")
+      .transform((value) => (value.trim() ? value.trim().split(/\s+/) : []))
+      .pipe(z.array(secure).max(5)),
     earlyDate: date.default(""),
     earlyKind: z.string().trim().max(70).default(""),
     deadlineKind: z.string().trim().max(70).default(""),
-    status: z.enum(["Reported", "Uncorroborated", "Signup advertised", "Confirmed open", "Closed"]),
+    status: z.enum(["Reported", "Uncorroborated", "Signup advertised", "Confirmed open", "Closed", "Unavailable"]),
   })
   .refine(
     (x) =>
@@ -78,7 +83,9 @@ const schema = z
   .refine(
     (x) =>
       x.checked >= x.sourceDate &&
-      (!!x.deadline || !!x.event) &&
+      (x.status === "Unavailable"
+        ? x.source === "provider" && x.checked === x.sourceDate && !x.opens && !x.deadline && !x.event
+        : !!x.deadline || !!x.event) &&
       (!x.opens || x.opens <= (x.deadline || x.event)) &&
       (!x.deadline || !x.event || x.deadline <= x.event),
     "Check the date order and supply a deadline or event date.",
@@ -109,7 +116,7 @@ export function readCycles(content: string) {
     if (ids.has(x.id)) throw new Error("Duplicate cycle " + x.id);
     ids.add(x.id);
     // A provider can reuse a URL. Keep past bookmarks without listing the same window twice.
-    if (x.status !== "Closed") {
+    if (x.status !== "Closed" && x.status !== "Unavailable") {
       const windows = seasons.get(x.url) ?? [];
       const end = x.deadline || x.event;
       const start = x.opens || (x.checked < end ? x.checked : end);
@@ -122,13 +129,14 @@ export function readCycles(content: string) {
       .map((k) =>
         k === "provider" ? x.url : k === "cocoa" ? sources.cocoa + x.id.slice(6) + "/index.astro" : sources[k],
       );
-    return { ...x, id: "cycle-" + x.id, evidence };
+    return { ...x, id: "cycle-" + x.id, evidence: [...new Set([...evidence, ...x.supportingUrls])] };
   });
 }
 export const cycles = readCycles(csv);
 export type Cycle = (typeof cycles)[number];
 export function cycleStatus(x: Cycle, today: string) {
   const age = days(x.checked, today);
+  if (x.status === "Unavailable") return "Unavailable";
   if (x.status === "Closed") return "Closed by provider";
   if (x.deadline && x.deadline < today) return "Deadline passed";
   if (x.event && x.event <= today) return "Event started";
@@ -141,6 +149,7 @@ export function cycleStatus(x: Cycle, today: string) {
 }
 // An early cutoff can pass while the regular application window remains relevant.
 export function nextDate(x: Cycle, today: string) {
+  if (x.status === "Unavailable") return { day: "", kind: "No verified deadline" };
   if (x.earlyDate && x.earlyDate >= today) return { day: x.earlyDate, kind: x.earlyKind };
   return x.deadline
     ? { day: x.deadline, kind: x.deadlineKind || "Deadline" }
@@ -187,6 +196,7 @@ export function cycleReview(x: Cycle, s: Student, today: string) {
 }
 
 export function reviewBy(x: Cycle, today = x.checked) {
+  if (x.status === "Unavailable") return plus(x.checked, 30);
   // Review before a status change, opening, cutoff, or evidence expiry.
   return [
     plus(x.checked, x.status === "Confirmed open" ? 8 : x.status === "Signup advertised" ? 31 : 91),
@@ -208,15 +218,17 @@ export function reviewQueue(rows: Cycle[], today: string) {
       const priority = ended ? 3 : next <= today ? 0 : days(today, next) <= 14 ? 1 : 2;
       const action = ended
         ? "Archive or add next cycle"
-        : status === "Needs new evidence"
-          ? "Replace expired evidence"
-          : x.opens && x.opens <= today && x.opens > x.checked
-            ? "Verify opening"
-            : status === "Confirmed open"
-              ? "Renew provider confirmation"
-              : status === "Date uncertain"
-                ? "Verify uncertain date and terms with provider"
-                : "Check provider status, rules and cost";
+        : status === "Unavailable"
+          ? "Check for a new provider announcement"
+          : status === "Needs new evidence"
+            ? "Replace expired evidence"
+            : x.opens && x.opens <= today && x.opens > x.checked
+              ? "Verify opening"
+              : status === "Confirmed open"
+                ? "Renew provider confirmation"
+                : status === "Date uncertain"
+                  ? "Verify uncertain date and terms with provider"
+                  : "Check provider status, rules and cost";
       return { x, status, next, priority, action, milestone };
     })
     .sort(

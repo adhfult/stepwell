@@ -16,8 +16,10 @@ export function cycleMatcher(s: Student, today: string) {
     const notes: string[] = [];
     const home = !!p.state && x.states.includes(p.state);
     const next = nextDate(x, today);
-    const near = days(today, next.day);
-    const free = x.fee === "No fee advertised" || x.fee.startsWith("Directory lists free");
+    const near = next.day ? days(today, next.day) : Infinity;
+    const free =
+      ["No fee advertised", "No application fee", "No entry fee"].includes(x.fee) ||
+      x.fee.startsWith("Directory lists free");
     let score = 0;
     if (x.localOnly && !p.state) notes.push("Confirm local eligibility");
     if (review.disputed) conflicts.push("You flagged a change");
@@ -58,7 +60,7 @@ export function cycleMatcher(s: Student, today: string) {
       } else if (x.type === "Funding") {
         reasons.push("Funding option");
         score += 2;
-      } else if (x.cost.startsWith("Paid") || x.cost.startsWith("Tuition")) {
+      } else if (x.cost.startsWith("Paid") || x.cost.startsWith("Tuition") || x.cost.includes("commitment fee")) {
         notes.push("Costs listed");
         score -= 4;
       }

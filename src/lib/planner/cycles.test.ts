@@ -120,3 +120,41 @@ describe("Multistage dates and evidence", () => {
     expect(cycleStatus(x, "2026-12-31")).toBe("Deadline passed");
   });
 });
+
+describe("Direct provider checks", () => {
+  it("drops unverified late rounds and expires provider evidence on the cutoff", () => {
+    const x = cycles.find((x) => x.id === "cycle-seed-scholars-program")!;
+    expect(x.source).toBe("provider");
+    expect(nextDate(x, today)).toEqual({ day: "2026-12-31", kind: "Regular application" });
+    expect(cycleStatus(x, today)).toBe("Confirmed open");
+    expect(cycleStatus(x, x.deadline)).toBe("Check availability");
+    expect(inCycle(x, "2027-01-01")).toBe(false);
+    expect(cycleMatcher(samples[0], today)(x).free).toBe(false);
+  });
+  it("retains unavailable bookmarks without publishing or inventing deadlines", () => {
+    const x = cycles.find((x) => x.id === "cycle-the-diana-award")!;
+    expect(x.deadline).toBe("");
+    expect(cycleStatus(x, today)).toBe("Unavailable");
+    expect(datedRows(today)).not.toContain(x);
+    expect(cycleMatcher(samples[0], today)(x).suggested).toBe(false);
+    expect(reviewQueue([x], today)[0]).toMatchObject({ priority: 2, next: "2027-01-28", milestone: { day: "" } });
+    expect(reviewQueue([x], "2027-01-28")[0].priority).toBe(0);
+  });
+  it("checks linked evidence and keeps unverified fees out of free entry", () => {
+    const x = cycles.find((x) => x.id === "cycle-rockefeller-jumpstart")!;
+    expect(x.evidence).toHaveLength(2);
+    expect(x.evidence[1]).toContain("labjumpstartfaqs");
+    const match = cycleMatcher(samples[0], today);
+    expect(match(x).free).toBe(true);
+    expect(match({ ...x, fee: "Unverified" }).free).toBe(false);
+    expect(() => readCycles(csv.replace(x.evidence[1], "http://example.org/"))).toThrow();
+  });
+  it("updates local and grade exclusions from provider eligibility", () => {
+    const x = cycles.find((x) => x.id === "cycle-roswell-park-summer-research-experience-in-cancer")!;
+    const match = (grade: number, state: string) =>
+      cycleMatcher({ ...samples[0], profile: { ...samples[0].profile, grade, state } }, today)(x);
+    expect(match(11, "NY").conflicts).toEqual([]);
+    expect(match(10, "NY").conflicts).toContain("Listed grades 11");
+    expect(match(11, "NJ").conflicts).toContain("Local rules in NY");
+  });
+});
