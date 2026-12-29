@@ -3,6 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "npm run planner:embed",
+    "prebuild": "npm run planner:embed",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
@@ -17,7 +19,13 @@
     "import": "node --env-file-if-exists=.env.local src/jobs/run.ts",
     "scholarships:due": "node src/jobs/scholarships-due.ts",
     "award-sites:check": "node src/jobs/award-sites-check.ts",
-    "award-sites:gaps": "node src/jobs/award-sites-gaps.ts"
+    "award-sites:gaps": "node src/jobs/award-sites-gaps.ts",
+    "planner:build": "vite build planner --outDir ../build/planner --assetsInlineLimit 0 --emptyOutDir",
+    "planner": "npm run planner:build && node planner/serve.mjs",
+    "planner:test": "npm run planner:offline && node --test planner/browser.test.mjs",
+    "planner:review": "node planner/review.mjs",
+    "planner:embed": "npm run planner:build && node planner/portable.mjs",
+    "planner:offline": "npm run planner:embed && npm run planner:review"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
@@ -34,15 +42,20 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@fontsource-variable/atkinson-hyperlegible-next": "^6.0.0",
+    "@fontsource-variable/bricolage-grotesque": "^6.0.2",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^24.19.0",
     "@types/pg": "^8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "axe-core": "^4.14.1",
     "eslint": "^9",
     "eslint-config-next": "^16.4.3",
+    "playwright-core": "^1.66.1",
     "tailwindcss": "^4",
     "typescript": "^5",
+    "vite": "^8.3.5",
     "vitest": "^5.0.2"
   },
   "description": "Helps students connect careers to programs and colleges using official U.S. data."

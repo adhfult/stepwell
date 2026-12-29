@@ -11,8 +11,9 @@ import { authCookieOptions } from "./cookie-options";
  * applies. Never use the service-role key here.
  */
 export async function createClient() {
-  const env = getPublicEnv();
+  // Establish request context before reading backend settings during prerendering.
   const cookieStore = await cookies();
+  const env = getPublicEnv();
 
   return createServerClient<Database>(env.NEXT_PUBLIC_SUPABASE_URL, env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY, {
     cookieOptions: authCookieOptions,

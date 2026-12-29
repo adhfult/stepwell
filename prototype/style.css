@@ -1,0 +1,272 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f7f7ef;
+  color: #143c34;
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+}
+header,
+nav {
+  background: white;
+}
+header div,
+main,
+footer {
+  width: min(1050px, 92%);
+  margin: auto;
+}
+header div,
+nav,
+strong,
+.task {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+header div {
+  justify-content: space-between;
+  height: 80px;
+}
+strong {
+  font-size: 30px;
+  letter-spacing: -1.6px;
+  gap: 9px;
+}
+nav {
+  padding: 0 max(4%, (100% - 1050px)/2);
+  gap: 32px;
+  overflow: auto;
+  white-space: nowrap;
+  border-bottom: 1px solid #ddd;
+}
+a {
+  color: #12624f;
+  font-weight: 650;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+nav a {
+  padding: 10px 0 16px;
+  border-bottom: 3px solid transparent;
+  color: #52645b;
+}
+nav [aria-current] {
+  border-color: #196550;
+  color: #10533f;
+}
+main {
+  margin: 32px auto;
+}
+.hero,
+article,
+form {
+  padding: 28px;
+  border-radius: 22px;
+  background: white;
+  border: 1px solid #dfe4d9;
+  margin-bottom: 20px;
+  overflow-wrap: anywhere;
+}
+.hero {
+  background: #d9eedc url(hills.svg) right bottom/auto 100% no-repeat;
+  padding: 40px 48% 40px 36px;
+  border: none;
+}
+small {
+  color: #326450;
+  letter-spacing: 1.6px;
+  font-weight: bold;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+h1,
+h2 {
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  margin: 10px 0 18px;
+}
+h1 {
+  font:
+    bold 44px/1.1 Georgia,
+    serif;
+}
+.hero h1 {
+  font-size: 56px;
+  margin-bottom: 10px;
+}
+p {
+  margin: 6px 0 14px;
+  color: #50645c;
+}
+.hero p,
+.task p {
+  margin-bottom: 0;
+}
+.columns,
+.grid,
+.course {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: 1.65fr 1fr;
+}
+.columns {
+  align-items: start;
+}
+.grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+  align-items: end;
+}
+.course {
+  grid-template-columns: 2fr 1fr 1.3fr 1fr auto;
+  align-items: end;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+span,
+em {
+  font: 600 15px system-ui;
+  color: #536a5e;
+  letter-spacing: 0;
+}
+span {
+  float: right;
+}
+progress {
+  width: 100%;
+  height: 10px;
+  accent-color: #14785c;
+}
+.task {
+  padding: 21px 0;
+  border-bottom: 1px solid #e6eae4;
+}
+.task:last-child {
+  border: none;
+}
+.task a {
+  font-size: 18px;
+  color: #173c33;
+}
+.task p,
+footer {
+  font-size: 14px;
+}
+button,
+input,
+select {
+  font: inherit;
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+button {
+  background: #145844;
+  color: white;
+  border: 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:hover {
+  filter: brightness(0.9);
+}
+header button,
+footer button,
+.course button,
+#add {
+  background: #e3f0e6;
+  color: #15533e;
+}
+label {
+  display: block;
+  font-weight: 600;
+  min-width: 0;
+}
+input,
+select {
+  display: block;
+  margin-top: 5px;
+  width: 100%;
+  border: 1px solid #bfcec3;
+  background: white;
+  color: inherit;
+  font-weight: 400;
+}
+input[type="checkbox"] {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  accent-color: #186148;
+  cursor: pointer;
+}
+input:checked + div a {
+  text-decoration: line-through;
+  color: #68786e;
+}
+form > label {
+  margin-bottom: 22px;
+}
+form h2 {
+  margin-top: 24px;
+}
+output {
+  display: block;
+  background: #e3f0e6;
+  padding: 20px;
+  margin: 20px auto;
+  border-radius: 14px;
+}
+footer {
+  padding-bottom: 30px;
+  color: #536a5e;
+}
+@media (max-width: 850px) {
+  .hero {
+    background-size: 50% auto;
+    padding: 24px 45% 24px 22px;
+  }
+  .columns {
+    display: block;
+  }
+  .course {
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 16px;
+  }
+  .course label:first-child {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 570px) {
+  .hero {
+    background-size: 60% auto;
+    padding: 22px 20px 85px;
+  }
+  .hero h1,
+  h1 {
+    font-size: 36px;
+  }
+  article,
+  form {
+    padding: 18px;
+  }
+  strong {
+    font-size: 23px;
+  }
+  header button {
+    font-size: 13px;
+    max-width: 48%;
+    overflow-wrap: anywhere;
+  }
+  nav {
+    gap: 20px;
+    font-size: 14px;
+  }
+  main {
+    margin-top: 18px;
+  }
+}

@@ -90,8 +90,6 @@ function Editor({ saved, signedIn, needsConsent, eligibilityOptedIn, initial }: 
   const [version, setVersion] = useState(0);
   const [hasSaved, setHasSaved] = useState(Boolean(saved));
   const [status, setStatus] = useState<Status>(null);
-  // Decided once: tied to live credits, the panel would shut while the student clears that field.
-  const [startOpen] = useState(initial.start.credits > 0);
   const [pending, startTransition] = useTransition();
 
   const sat = parse(satRaw);
@@ -121,6 +119,9 @@ function Editor({ saved, signedIn, needsConsent, eligibilityOptedIn, initial }: 
 
   const unweighted = gpa(record.courses, weights, start, "unweighted");
   const weighted = gpa(record.courses, weights, start, "weighted");
+  const missingPriorGpa = start.credits > 0 && start.unweighted === null;
+  const missingPriorCredits = (start.unweighted !== null || start.weighted !== null) && start.credits === 0;
+  const incomplete = missingPriorGpa || missingPriorCredits;
   const hasUnfinished = record.courses.some((c) => c.grade === null && c.credits > 0);
   const target = parse(targetRaw);
   const targetOk = target !== null && target >= 0 && target <= 5;
@@ -172,17 +173,18 @@ function Editor({ saved, signedIn, needsConsent, eligibilityOptedIn, initial }: 
     <div key={version} className="space-y-12">
       <section aria-labelledby="classes-title">
         <h2 id="classes-title" className="text-lg font-bold">
-          Your classes
+          Cumulative GPA calculator
         </h2>
         <p className="mt-2">
           Add each class with its grade. Leave the grade as “Not finished yet” for classes you’re taking now: those are
           the ones the “What grade do I need?” box works out.
         </p>
 
-        <details className="mt-6 border border-border-subtle bg-surface px-4 py-1" open={startOpen || undefined}>
+        <details className="mt-6 border border-border-subtle bg-surface px-4 py-1" open>
           <summary className="min-h-11 cursor-pointer py-2.5 font-bold">Start from a GPA I already know (optional)</summary>
           <p className="mt-2 text-sm text-muted">
-            Use your report card GPA for earlier terms instead of typing every class. Then add only this term’s classes.
+            Enter your earlier unweighted GPA and the credits it covers. Add only classes outside that period.
+            A blank weighted GPA uses your unweighted value.
           </p>
           <div className="mt-4 mb-3 grid gap-4 sm:grid-cols-3">
             <NumberField
@@ -326,9 +328,13 @@ function Editor({ saved, signedIn, needsConsent, eligibilityOptedIn, initial }: 
 
       <section aria-labelledby="gpa-title" aria-live="polite">
         <h2 id="gpa-title" className="text-lg font-bold">
-          Your GPA
+          Your cumulative GPA
         </h2>
-        {unweighted === null || weighted === null ? (
+        {missingPriorGpa ? (
+          <p role="alert" className="mt-2">Enter your earlier unweighted GPA to include those credits on both scales.</p>
+        ) : missingPriorCredits ? (
+          <p role="alert" className="mt-2">Enter the credits covered by your earlier GPA, up to 80.</p>
+        ) : unweighted === null || weighted === null ? (
           <p className="mt-2">Add a class with a grade, or a GPA you already know, to see your GPA.</p>
         ) : (
           <>
@@ -409,7 +415,9 @@ function Editor({ saved, signedIn, needsConsent, eligibilityOptedIn, initial }: 
           </fieldset>
         </div>
         <div aria-live="polite" className="mt-4 space-y-2">
-          {!hasUnfinished ? (
+          {incomplete ? (
+            <p>Complete the earlier GPA and credit fields to include them in your target.</p>
+          ) : !hasUnfinished ? (
             <p>Add a class you’re taking now (grade “Not finished yet”) to see what you need in it.</p>
           ) : answer?.kind === "grade" ? (
             <p className="font-bold">
@@ -425,7 +433,7 @@ function Editor({ saved, signedIn, needsConsent, eligibilityOptedIn, initial }: 
           ) : (
             <p>Enter the GPA you want to reach.</p>
           )}
-          {hasUnfinished && bestUnweighted !== null && bestWeighted !== null && (
+          {!incomplete && hasUnfinished && bestUnweighted !== null && bestWeighted !== null && (
             <p>
               With an A in every class you haven’t finished: {fixed(bestUnweighted)} unweighted, {fixed(bestWeighted)}{" "}
               weighted.

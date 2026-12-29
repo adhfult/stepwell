@@ -1,24 +1,21 @@
 import type { Metadata } from "next";
 import { ViewTransition } from "react";
-import { Atkinson_Hyperlegible_Next, Bricolage_Grotesque } from "next/font/google";
+import localFont from "next/font/local";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import "./globals.css";
 
-// Self-hosted by next/font: students' browsers never contact Google.
-// The CSS variables are used by globals.css (body and headings).
-// opsz: the letters adjust their shape to the size they are shown at.
-const bricolage = Bricolage_Grotesque({
-  subsets: ["latin"],
-  axes: ["opsz"],
+// Use the same locally installed font families as the offline planner.
+// The standard Bricolage file includes optical sizing along with variable weights.
+const bricolage = localFont({
+  src: "../../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-standard-normal.woff2",
+  weight: "200 800",
   variable: "--font-bricolage",
   display: "swap",
 });
-// Next.js has no size metrics for Atkinson Hyperlegible Next yet, so the build
-// warns "Failed to find font override values". Harmless: without a
-// size-matched fallback, text may shift slightly when the font arrives.
-const atkinson = Atkinson_Hyperlegible_Next({
-  subsets: ["latin"],
+const atkinson = localFont({
+  src: "../../node_modules/@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2",
+  weight: "200 800",
   variable: "--font-atkinson",
   display: "swap",
 });

@@ -1,0 +1,207 @@
+import { fields, type Field } from "./model";
+import type { Student } from "./model";
+import { rank } from "./paths";
+
+// Undated discovery leads. Keep these out of the checked sponsor feed,
+// deadline filters, personal source confirmations and weekly recommendations.
+function lead(
+  id: string,
+  title: string,
+  organizer: string,
+  url: string,
+  check: string,
+  trial: string,
+  ...topics: Field[]
+) {
+  return { id: "challenge-" + id, title, organizer, url, check, trial, topics };
+}
+const [data, business, engineering, health, design, trades] = fields;
+export const challenges = [
+  lead(
+    "deca",
+    "DECA competitive events",
+    "DECA",
+    "https://www.deca.org/",
+    "Ask a school chapter about membership, event categories and district registration.",
+    "Practice a marketing role-play by proposing a low-cost store promotion.",
+    business,
+    design,
+  ),
+  lead(
+    "fbla",
+    "High School Competitive Events",
+    "FBLA",
+    "https://www.fbla.org/",
+    "Check high school division membership, state deadlines and individual versus team rules.",
+    "Compare two sample budgets and explain where a club could save money.",
+    business,
+    data,
+  ),
+  lead(
+    "wharton",
+    "Wharton Global High School Investment Competition",
+    "Wharton Global Youth",
+    "https://globalyouth.wharton.upenn.edu/",
+    "Check the team size, adviser requirements and registration window.",
+    "Draft a risk profile for a fictional client and compare two simulated portfolios.",
+    business,
+    data,
+  ),
+  lead(
+    "diamond",
+    "Diamond Challenge",
+    "University of Delaware",
+    "https://diamondchallenge.org/",
+    "Review age, team, adult adviser and pitch requirements for the next cycle.",
+    "Interview a potential customer about a problem before designing a product.",
+    business,
+    design,
+  ),
+  lead(
+    "conrad",
+    "Conrad Challenge",
+    "Conrad Challenge",
+    "https://www.conradchallenge.org/",
+    "Check eligible ages, team and coach rules, stage fees and travel costs.",
+    "Sketch an invention and identify a test that would show whether it works.",
+    engineering,
+    business,
+  ),
+  lead(
+    "econ",
+    "National Economics Challenge",
+    "Council for Economic Education",
+    "https://www.councilforeconed.org/",
+    "Find your state organizer and check course-based divisions and team rules.",
+    "Explain how a change in supply could affect the price of a school lunch.",
+    business,
+    data,
+  ),
+  lead(
+    "m3",
+    "MathWorks Math Modeling Challenge",
+    "SIAM",
+    "https://m3challenge.siam.org/",
+    "Review eligible locations, grade levels, team size and coach requirements.",
+    "Estimate school cafeteria demand from a week of made-up lunch counts.",
+    data,
+    engineering,
+  ),
+  lead(
+    "comap",
+    "High School Mathematical Contest in Modeling",
+    "COMAP",
+    "https://www.comap.com/",
+    "Ask about teacher registration, team rules, fees and the modeling window.",
+    "Model how long a bus pickup line might take at different arrival rates.",
+    data,
+  ),
+  lead(
+    "app",
+    "Congressional App Challenge",
+    "Congressional App Challenge",
+    "https://www.congressionalappchallenge.us/",
+    "Check district participation, residency or school location and team size.",
+    "Draw three screens for a tool that solves a problem in your community.",
+    engineering,
+    design,
+  ),
+  lead(
+    "first",
+    "FIRST Robotics Competition",
+    "FIRST",
+    "https://www.firstinspires.org/",
+    "Find a nearby team and ask about age, build schedule, travel and equipment fees.",
+    "Plan a robot mechanism on paper and estimate the materials it needs.",
+    engineering,
+    trades,
+  ),
+  lead(
+    "olympiad",
+    "Science Olympiad",
+    "Science Olympiad",
+    "https://www.soinc.org/",
+    "Check your school team, division and the local tournament schedule.",
+    "Pick an event and make a short study or build plan with a teammate.",
+    engineering,
+    health,
+    data,
+  ),
+  lead(
+    "science",
+    "Regeneron International Science and Engineering Fair",
+    "Society for Science",
+    "https://www.societyforscience.org/isef/",
+    "Find an affiliated fair. Check qualification and approval rules before starting research.",
+    "Identify a question you could answer using public weather observations.",
+    data,
+    engineering,
+    health,
+  ),
+  lead(
+    "hosa",
+    "HOSA competitive events",
+    "HOSA–Future Health Professionals",
+    "https://hosa.org/",
+    "Ask a chapter adviser about membership, event rules and qualifying rounds.",
+    "Practice explaining a health career to classmates in two minutes.",
+    health,
+  ),
+  lead(
+    "brain",
+    "Brain Bee",
+    "International Brain Bee",
+    "https://www.thebrainbee.org/",
+    "Find a local qualifying competition and confirm age, location and registration rules.",
+    "Build a study map connecting brain regions to everyday functions.",
+    health,
+  ),
+  lead(
+    "art",
+    "Scholastic Art & Writing Awards",
+    "Alliance for Young Artists & Writers",
+    "https://www.artandwriting.org/",
+    "Check grade, age, region, categories, deadlines and fee waivers.",
+    "Choose an original piece and document one revision that improved it.",
+    design,
+  ),
+  lead(
+    "youngarts",
+    "YoungArts National Arts Competition",
+    "YoungArts",
+    "https://youngarts.org/",
+    "Check age or grade, residency, discipline-specific requirements and fee waivers.",
+    "Select two portfolio pieces that show contrasting techniques.",
+    design,
+  ),
+  lead(
+    "skillsusa",
+    "SkillsUSA Championships",
+    "SkillsUSA",
+    "https://www.skillsusa.org/",
+    "Ask about chapter membership, career training requirements and state qualification.",
+    "Compare a technical drawing with a materials list and identify missing dimensions.",
+    trades,
+    engineering,
+  ),
+  lead(
+    "tsa",
+    "Technology Student Association competitions",
+    "Technology Student Association",
+    "https://tsaweb.org/",
+    "Check chapter affiliation, high school event rules and conference fees.",
+    "Make a paper prototype of a tool and record what a classmate finds confusing.",
+    trades,
+    design,
+    engineering,
+  ),
+];
+export function challengeMatches(s: Student) {
+  const paths = rank(s);
+  return challenges
+    .map((x) => {
+      const path = paths.find((p) => p.score > 0 && x.topics.includes(p.field));
+      return { ...x, path };
+    })
+    .sort((a, b) => (b.path?.score ?? 0) - (a.path?.score ?? 0));
+}

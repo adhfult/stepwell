@@ -53,6 +53,9 @@ export default async function ProgramsPage({ searchParams }: PageProps<"/program
             Free or paid programs run by federal agencies, national labs, states and public universities. They’re a way
             to try a field before you choose it. Every listing links to its official page, where you apply.
           </p>
+          <p className="mt-4">
+            Explore <a href="/local-planner#Programs">degrees and training</a> or <a href="/opportunities">all opportunities</a> in the local planner. Its saved items stay in this browser, separate from your account.
+          </p>
           <Filters state={state} stage={stage} />
         </div>
       </Band>

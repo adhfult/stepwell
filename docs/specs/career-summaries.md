@@ -15,11 +15,9 @@ As a high school student, I want a plain explanation of what someone in a
 career actually does all day, so I can tell quickly whether to read more.
 
 ## Decisions to confirm (owner)
-- **Model:** `claude-haiku-5-5`, about $0.10 in / $0.50 out per million
-  tokens (price page read 2026-10-10; check again before the full run).
-  ~1,000 careers × ~1.5k tokens in, ~250 out ≈ **$0.30 for a full run**.
-  A bigger model (`claude-sonnet-5`, $2 / $10) would cost ~$5 per run if Haiku's
-  samples read badly.
+- **Model selection.** Review sample quality and current pricing before
+  approval. Estimate the full run using about 1,000 careers with 1,500
+  input tokens and 250 output tokens each.
 - **Placement:** the summary sits right under the title band, above O*NET's
   own description, under a small heading "In plain words". The O*NET
   description, tasks and skills stay as they are.
@@ -31,7 +29,7 @@ career actually does all day, so I can tell quickly whether to read more.
 ### Job (`src/jobs/summaries.ts`, `npm run summaries`)
 - [ ] Reads, per career: title, description, top tasks, top skills, typical
       education and job zone, from our own tables. Nothing from the web.
-- [ ] Sends one request per career through `@anthropic-ai/sdk` with
+- [ ] Sends one request per career through the approved provider’s SDK with
       structured output; the reply is checked with zod: `summary` 40 to 90
       words, plain text, no digits (pay and numbers stay with their sources),
       no em dashes. A reply that fails the check is retried once, then skipped
@@ -41,7 +39,7 @@ career actually does all day, so I can tell quickly whether to read more.
 - [ ] `--limit N` writes only the first N careers (for the sample review);
       `--dry-run` prints summaries without writing.
 - [ ] Prints the token totals and the estimated cost at the end.
-- [ ] `ANTHROPIC_API_KEY` is read only through `src/jobs/env.ts` (optional
+- [ ] The provider key is read only through `src/jobs/env.ts` (optional
       there; the summaries command stops with a clear message without it).
       Local runs only; not added to GitHub Actions.
 

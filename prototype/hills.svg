@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 220">
+<circle cx="320" cy="95" r="66" fill="#ffce76"/>
+<path fill="#94c69e" d="M0 220Q105 58 202 117T500 70V220"/>
+<path fill="#529b77" d="M94 220Q185 85 285 118T500 52V220"/>
+<path fill="#21795f" d="M0 220Q100 150 230 161T500 94V220"/>
+<path fill="#0d4e44" d="M170 220Q335 150 500 160V220"/>
+<path fill="#ffdfa1" d="M120 220v-22h55v-20h46v-18h38v-16h30v-14h24v-12h18v-10h18v10h-12v12h-14v14h-19v16h-23v18h-27v20h-30v22"/>
+<path stroke="#144e40" stroke-width="3" fill="none" d="M339 108V60M152 64q9 0 13 7q4-7 13-7m20-20q7 0 11 6q4-6 11-6"/>
+<path fill="#ef714a" d="M341 60l35 10-35 10"/>
+</svg>

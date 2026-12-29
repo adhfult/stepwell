@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Stepwell | Four-week pilot</title>
+<style>
+:root{--ink:#132a2c;--water:#0b5d66;--line:#c5d1ce;--paper:#f3f6f5;--gold:#f2c12e;--red:#a8323e}
+*{box-sizing:border-box}
+body{margin:0;background:#e8eeec;color:var(--ink);font:17px/1.48 system-ui,sans-serif}
+main,header div{width:min(1060px,92%);margin:auto}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+header div,.brand,.tools,.cohort,.inputs{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+header div{justify-content:space-between;padding:16px 0}
+.brand{font-size:27px;font-weight:750;letter-spacing:-1px}
+button,input{font:inherit;border:1px solid #6e8380;min-height:44px;border-radius:3px;background:white;color:inherit}
+button{padding:6px 14px;font-weight:650;cursor:pointer}
+button:last-child{background:var(--water);color:white}
+button:hover{box-shadow:inset 0 -4px var(--gold)}
+:focus-visible{outline:3px solid var(--water);outline-offset:3px}
+section{margin:30px 0;background:var(--paper);border:1px solid var(--line);padding:clamp(16px,4vw,44px)}
+h1,h2,h3,p{margin:0}
+h1,h2{letter-spacing:-.04em;line-height:1.15;font-size:clamp(32px,4vw,48px);margin-bottom:12px}
+h2{font-size:32px}
+h3,li h2{font-size:19px;line-height:1.25;letter-spacing:normal;margin:0}
+.tag{font-weight:bold;font-size:14px;letter-spacing:.08em;color:var(--water);text-transform:uppercase;margin-bottom:10px}
+.lede{max-width:78ch}
+aside{margin:20px 0 0;background:#fff6d9;border-left:5px solid var(--gold);padding:15px}
+ol{counter-reset:step;list-style:none;padding:0;margin:12px 0}
+li{position:relative;padding:18px 0 18px 54px;border-bottom:1px solid var(--line);counter-increment:step}
+li:before{position:absolute;left:0;top:16px;content:counter(step,decimal-leading-zero);background:var(--water);color:white;padding:5px 8px;font-weight:700}
+li p{margin-top:5px}
+.small,label,small{font-size:15px}
+.small,small{color:#465c5a}
+.cohort{margin:18px 0;align-items:end}
+label{display:grid;gap:5px;font-weight:600;max-width:100%}
+input{width:100%;max-width:140px;padding:6px 9px;font-variant-numeric:tabular-nums}
+input[aria-invalid=true]{border:2px solid var(--red)}
+.row{display:grid;grid-template-columns:28% 1fr 22%;gap:14px;padding:16px 0;align-items:center;border-top:1px solid var(--line);break-inside:avoid}
+.inputs{align-items:end}
+.inputs label{flex:1 1 80px}
+output{font-weight:700;font-size:16px;overflow-wrap:anywhere}
+output span{display:block;font-weight:500;font-size:.9em}
+.pass{color:var(--water)}
+.review{color:var(--red)}
+#summary{border-left:5px solid var(--water);padding:12px;background:#e8eeec;margin-top:12px}
+footer{padding:12px 0 30px;text-align:center}
+@media(max-width:760px){.row{grid-template-columns:1fr;gap:10px}.tools{gap:6px}button{font-size:15px}.cohort label{flex:1 1 100px}output span{display:inline;margin-left:8px}}
+@page{margin:13mm}
+@media print{
+  body,button,input,h3,output,.small,label,small,.tag{font:10pt/1.3 Arial,sans-serif;color:black}
+  body,section,header,aside,#summary{background:white}
+  main,header div{width:100%}
+  .tools,footer{display:none}
+  header div{padding:0 0 8px}
+  section{margin:0;padding:10px 0;border:none}
+  h1,h2{font-size:19pt;margin-bottom:6px}
+  li h2{font-size:11pt}
+  h3,label,output{font-weight:bold}
+  aside,#summary{margin-top:8px;padding:6px}
+  li{padding:10px 0 10px 34px;break-inside:avoid}
+  li:before{top:9px;background:white;color:black;padding:0}
+  #scores{break-before:page}
+  .cohort{margin:10px 0}
+  .row{padding:7px 0;grid-template-columns:28% 1fr 22%;gap:7px}
+  .inputs{gap:5px}
+  .inputs label{flex:1;min-width:0}
+  input{min-height:0;height:22px;padding:1px 3px;max-width:90px;appearance:textfield}
+  output span{display:block;margin:0}
+}
+</style>
+</head>
+<body>
+<header><div>
+<span class="brand"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 40 40"><path fill="#0B5D66" d="M1 3h36v8H10v9h9v9h18v8H10v-9H1z"/><path fill="#F2C12E" d="M20 13h17v8H20z"/></svg>Stepwell</span>
+<span class="tools"><button id="clear">Clear counts</button><button id="print">Print or save PDF</button></span>
+</div></header>
+<main>
+<section aria-labelledby="guide">
+<p class="tag">Facilitator guide &nbsp; / &nbsp; Four weeks</p>
+<h1 id="guide">Can students use their plan?</h1>
+<p class="lede">Invite five students, two parents and at least one counselor. Check whether each student can find a useful next step, explain it and return on their own. Use the same prompts in each session.</p>
+<aside><b>Before you begin</b><br>Obtain the required permissions and each person’s agreement. Anyone can stop. Use fictional profiles only. Avoid names, student records, income, contact details, browsing history and recordings. Give each student a fresh session without coaching from adults.</aside>
+<ol>
+<li><h2>Observe the usual approach</h2><p>Ask “What makes choosing a course or a program difficult? How would you normally decide?” Keep examples fictional. Listen first. Do not demonstrate Stepwell.</p></li>
+<li><h2>Time the first useful action</h2><p>Ask the student to make a fictional plan. Start a timer at <b>Create my own plan</b>. Stop when they identify an action they would take. Count each start once as independent, assisted or abandoned. A hint counts as help. Use only independent finishes for the median time.</p></li>
+<li><h2>Test understanding with Jordan</h2><p>Load Jordan under Profile. Ask “Which grade could help? How would you check an opportunity, what it costs and when it’s due? What could you do this week?” Listen for the difference between a planned day and a provider date. Ask for every assigned action, one to keep and one to discard.</p></li>
+<li><h2>Compare Riley and Alex</h2><p>Ask “What changed in the recommendations, and why?” Count a correct explanation only when the student connects a specific input to a changed suggestion. Ask parents separately what they would verify before trusting the plan. Count parents raising at least one concern.</p></li>
+<li><h2>Run an independent counselor check</h2><p>Ask each counselor to check a match, a mismatch, a missing eligibility fact and a GPA calculation. Jordan’s unweighted example needs 3.80 across three credits to reach 3.60 after six credits at 3.50. Verify each distinct deadline shown against the current official terms, including the year and deadline type. Ask each counselor for a usefulness score from 0 to 10.</p></li>
+<li><h2>Close the session and measure return</h2><p>Clear the planner and browser on shared devices. Participants may keep a fictional plan on their own device by choice. After week one, tally how many students completed at least one assigned action. Send no reminders during the return period. After week four, ask how many used Stepwell voluntarily during that week. Keep the full initial student group as the denominator.</p></li>
+</ol>
+<p class="small"><b>Pause the pilot</b> for an incorrect eligibility decision, missed deadline, exposed information or inaccessible core task. Resolve the issue and repeat that check before continuing. Five students can reveal problems but cannot establish population-wide retention or fairness.</p>
+</section>
+<section id="scores" aria-labelledby="sheet">
+<p class="tag">Stepwell &nbsp; / &nbsp; Group worksheet</p>
+<h2 id="sheet">What did the group achieve?</h2>
+<p class="small">Report group totals. Count each student once per measure. Leave unknowns blank until observed. Enter zero only after checking. This page sends and saves nothing. Print after each visit and re-enter the totals next time.</p>
+<noscript>Enable JavaScript to display and calculate the worksheet.</noscript>
+<div id="cohort" class="cohort"></div>
+<div id="rows"></div>
+<p class="small">For the median, order the times from fastest to slowest and use the middle value. Average the two middle values for an even count. For week four, count each returning student once. Missing responses leave the true rate uncertain.</p>
+<p id="summary" role="status"></p>
+</section>
+</main>
+<footer class="small">Stepwell &nbsp; / &nbsp; Local pilot worksheet</footer>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const fields = new Map();
+function addInput(parent, id, name, step = 1) {
+  const label = document.createElement("label");
+  label.textContent = name;
+  const input = document.createElement("input");
+  input.type = "number";
+  input.min = 0;
+  input.step = step;
+  input.id = id;
+  input.autocomplete = "off";
+  input.inputMode = step === 1 ? "numeric" : "decimal";
+  input.addEventListener("input", calculate);
+  label.append(input);
+  parent.append(label);
+  fields.set(id,input);
+}
+for(const [id,name] of [["students","Initial students"],["parents","Parents"],["concerns","Parents with concerns"],["counselors","Counselors"]]){
+  addInput(byId("cohort"),id,name);
+}
+const metrics = [
+  ["time","First useful action","Median under 180 seconds", [["median","Median seconds",0.5],["timed","Finishes timed"]]],
+  ["onboarding","Independent finish","At least 90% of starts", [["independent","Independent"],["assisted","Assisted"],["abandoned","Abandoned"]]],
+  ["why","Explanation","At least 90% of students", [["explained","Explained the change"]]],
+  ["clarity","Action clarity","At least 95% of students", [["clearActions","Named every assigned action"]]],
+  ["week","Week one","At least 70% of those assigned work", [["completed","Did one or more"],["assigned","Assigned work"]]],
+  ["return","Week four","At least 50% of initial students", [["returned","Returned voluntarily"],["responded","Responses"]]],
+  ["help","Counselor usefulness","Mean of at least 9 out of 10", [["points","Score total",0.1],["raters","Raters"],["disputes","Disputed facts"]]],
+  ["source","Source integrity","100% of displayed deadlines", [["verified","Confirmed"],["displayed","Displayed"]]],
+  ["safety","Safety","Zero unresolved critical issues", [["issues","Open critical issues after review"]]]
+];
+for(const [id,name,target,inputs] of metrics){
+  const row = document.createElement("div");
+  row.className = "row";
+  row.innerHTML = '<div><h3>'+name+'</h3><small>'+target+'</small></div><div class="inputs"></div><output id="'+id+'" aria-label="'+name+' result"></output>';
+  for(const input of inputs) addInput(row.children[1],...input);
+  byId("rows").append(row);
+}
+function calculate(){
+  const counts = {};
+  const errors = new Set();
+  for(const [id,input] of fields){
+    const value = input.valueAsNumber;
+    counts[id] = Number.isFinite(value) ? value : null;
+    if(!input.validity.valid || value > Number.MAX_SAFE_INTEGER) errors.add(id);
+  }
+  const c = counts;
+  const limit = (id,maximum) => {
+    if(c[id] !== null && maximum !== null && c[id] > maximum) errors.add(id);
+  };
+  for (const id of ["independent","assisted","abandoned","explained","clearActions","assigned","responded","returned","timed"]) limit(id,c.students);
+  limit("timed",c.independent);
+  limit("completed",c.assigned);
+  limit("returned",c.responded);
+  limit("raters",c.counselors);
+  limit("concerns",c.parents);
+  limit("verified",c.displayed);
+  if(c.raters !== null) limit("points",c.raters*10);
+  if(c.timed === 0 && c.median !== null) errors.add("median");
+  if(c.students !== null && c.independent+c.assisted+c.abandoned > c.students){
+    for(const id of ["independent","assisted","abandoned"]) errors.add(id);
+  }
+  for(const [id,input] of fields) input.setAttribute("aria-invalid",String(errors.has(id)));
+  let measured=0,met=0;
+  function result(id,keys,compute){
+    const out=byId(id);
+    const invalid=keys.some(key=>errors.has(key));
+    const incomplete=keys.some(key=>c[key]===null);
+    const [text,pass,note] = invalid ? ["Check counts",null] : incomplete ? [] : compute();
+    out.textContent=text || "Unmeasured";
+    out.className=invalid || pass===false ? "review" : pass===true ? "pass" : "";
+    if(pass!=null){measured++;if(pass)met++;}
+    if(note || pass!=null){
+      const line=document.createElement("span");
+      line.textContent=note || (pass ? "Target met" : "Below target");
+      out.append(line);
+    }
+  }
+  const round = n => +n.toFixed(2);
+  const rate = (n,d,target) => d ? [n+" / "+d+" · "+round(n*100/d)+"%", n*100>=d*target] : [];
+  result("time",["median","timed"],()=>c.timed ? [c.median+" s · n = "+c.timed,c.median<180] : []);
+  result("onboarding",["independent","assisted","abandoned"],()=>rate(c.independent,c.independent+c.assisted+c.abandoned,90));
+  result("why",["explained","students"],()=>rate(c.explained,c.students,90));
+  result("clarity",["clearActions","students"],()=>rate(c.clearActions,c.students,95));
+  result("week",["completed","assigned"],()=>rate(c.completed,c.assigned,70));
+  result("return",["returned","responded","students"],()=> {
+    if(!c.students || !c.responded) return [];
+    if(c.responded<c.students) return [c.returned+" / "+c.students+" · At least "+round(c.returned*100/c.students)+"%",null,c.responded+" of "+c.students+" responded"];
+    return rate(c.returned,c.students,50);
+  });
+  result("help",["points","raters"],()=>c.raters ? [round(c.points/c.raters)+" / 10",c.points>=9*c.raters] : []);
+  result("source",["verified","displayed"],()=>rate(c.verified,c.displayed,100));
+  result("safety",["issues"],()=>[c.issues+" unresolved",c.issues===0,c.issues ? "Pause and resolve" : "Target met"]);
+  const warnings=[];
+  if(c.timed!==null && c.independent!==null && c.timed<c.independent) warnings.push("Some independent finishes were not timed.");
+  if(c.raters!==null && c.counselors!==null && c.raters<c.counselors) warnings.push("Some counselors have not rated the planner.");
+  if(errors.size) {
+    const names=[...errors].map(id=>byId(id).parentElement.textContent);
+    warnings.push("Check "+names.join(", ")+". Use nonnegative counts within their group totals.");
+  }
+  if(c.issues>0) warnings.push("Pause for critical issues.");
+  if(c.disputes>0 || c.concerns>0) warnings.push("Review disputed facts and parent concerns.");
+  if(c.students<5 || c.parents<2 || c.counselors<1) warnings.push("Group target is 5 students, 2 parents and at least 1 counselor.");
+  byId("summary").textContent=measured+" of 9 metrics measured. "+met+" targets met. "+warnings.join(" ");
+}
+byId("print").onclick=()=>window.print();
+byId("clear").onclick=()=>{
+  if(!confirm("Clear all counts from this worksheet?"))return;
+  for(const input of fields.values())input.value="";
+  calculate();
+  byId("students").focus();
+};
+calculate();
+</script>
+</body>
+</html>

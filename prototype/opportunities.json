@@ -1,0 +1,102 @@
+[
+  {
+    "id": "us-afrl-scholars",
+    "title": "Air Force Research Laboratory (AFRL) Scholars Program",
+    "sponsor": "Air Force Research Laboratory",
+    "sponsor_type": "federal",
+    "kind": "internship",
+    "url": "https://afrlscholars.usra.edu/scholarsprogram/",
+    "stages": [
+      "high_school",
+      "college"
+    ],
+    "states": [],
+    "remote": false,
+    "paid": true,
+    "pay_text": "Weekly stipend by school level and site, for example $506.80 a week for high school students",
+    "deadline": {
+      "kind": "date",
+      "date": "2027-01-11"
+    },
+    "who_text": "U.S. citizens at least 16 by the deadline (18 for California sites) who are enrolled at least half-time in high school or college. Must work full-time in summer, get to the base daily, and pass a background check.",
+    "description": "A paid summer internship at Air Force research sites, where upper-level high school students and college students work with AFRL scientists and engineers on research projects. Applications for Summer 2027 open October 12, 2026.",
+    "checked_at": "2026-09-29"
+  },
+  {
+    "id": "us-fermilab-prism",
+    "title": "Fermilab PRISM (Program for Research, Innovation, and STEM Mentorship)",
+    "sponsor": "Fermi National Accelerator Laboratory (U.S. Department of Energy)",
+    "sponsor_type": "federal",
+    "kind": "summer_program",
+    "url": "https://internships.fnal.gov/fermilab-program-for-research-innovation-and-stem-mentorship-prism/",
+    "stages": [
+      "high_school"
+    ],
+    "states": [
+      "IL"
+    ],
+    "remote": false,
+    "paid": true,
+    "pay_text": "$500 weekly",
+    "deadline": {
+      "kind": "date",
+      "date": "2027-03-01"
+    },
+    "who_text": "U.S. citizens who will be high school seniors in the 2027-2028 school year or who graduate high school in 2027.",
+    "description": "A paid four-week summer school at Fermilab, a physics lab near Chicago. Students explore particle physics, quantum science, engineering and artificial intelligence through hands-on activities, talks and lab tours. The 2027 program runs July 12 to August 6.",
+    "checked_at": "2026-09-29"
+  },
+  {
+    "id": "us-cdc-student-worksite-experience",
+    "title": "CDC Student Worksite Experience Program (SWEP)",
+    "sponsor": "Centers for Disease Control and Prevention",
+    "sponsor_type": "federal",
+    "kind": "internship",
+    "url": "https://www.cdc.gov/fellowships/php/opportunities/applying-for-middle-and-high-school-students-opportunities.html",
+    "stages": [
+      "high_school",
+      "college"
+    ],
+    "states": [],
+    "remote": false,
+    "paid": false,
+    "pay_text": null,
+    "deadline": {
+      "kind": "rolling"
+    },
+    "who_text": "High school, college and graduate students.",
+    "description": "An unpaid volunteer program where students work on CDC projects to gain real work experience in public health, for up to 180 days a year. You apply by emailing a resume and an interest form.",
+    "checked_at": "2026-09-29"
+  },
+  {
+    "id": "pv-coca-cola-scholars",
+    "title": "Coca-Cola Scholars Program Scholarship",
+    "sponsor": "Coca-Cola Scholars Foundation",
+    "sponsor_type": "private",
+    "url": "https://www.coca-colascholarsfoundation.org/apply/",
+    "award": {
+      "min": 20000,
+      "max": 20000,
+      "text": "$20,000 for each of 150 Scholars a year"
+    },
+    "deadline": {
+      "kind": "usually",
+      "month_day": "09-30"
+    },
+    "stages": [
+      "high_school"
+    ],
+    "rules": {
+      "state": null,
+      "min_gpa": 3,
+      "fields": [],
+      "citizenship": "citizen_or_eligible_noncitizen",
+      "first_generation": false,
+      "military_family": false,
+      "needs_fafsa": false,
+      "other": "For high school seniors in the 50 states, DC, Puerto Rico or select DoD schools. Children and grandchildren of Coca-Cola company or bottler employees cannot apply. The first round has no essays; semifinalists add essays, a transcript and a recommendation."
+    },
+    "description": "A $20,000 award for high school seniors who lead and serve in their schools and communities. The first online round is short, with no essays. About 1% of applicants move on to a longer second round, then interviews. 150 students are chosen each year. The application is open from early August to the end of September of your senior year.",
+    "checked_at": "2026-10-06"
+  }
+]

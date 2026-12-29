@@ -87,5 +87,5 @@ build step's spec.
 | `SUPABASE_AUTH_CAPTCHA_SECRET` | **no** | Supabase Auth only; the test secret is set by `npm run db:start` |
 
 ## Later
-- AI advisor: server-side Anthropic API calls with tool use over our tables,
+- AI advisor: direct server-side provider calls with tool use over our tables,
   per-user daily caps, and a spending limit (phase 2).

@@ -1,3 +1,4 @@
+import { plannerRoute } from "../planner/routes.mjs";
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { authCookieOptions } from "@/lib/supabase/cookie-options";
@@ -63,7 +64,16 @@ export async function proxy(request: NextRequest) {
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
-  if (!url || !key) return response; // Supabase not configured yet
+  // The standalone HTML has a hash-based CSP and never accesses the backend.
+  // Only the public planner views can replace unconfigured database pages.
+  const path = request.nextUrl.pathname;
+  if (path === "/local-planner" || path === "/opportunities" ||
+      ((!url || !key) && plannerRoute(path))) {
+    return path === "/local-planner"
+      ? NextResponse.next()
+      : NextResponse.rewrite(new URL("/local-planner", request.url));
+  }
+  if (!url || !key) return response;
 
   const supabase = createServerClient(url, key, {
     cookieOptions: authCookieOptions,

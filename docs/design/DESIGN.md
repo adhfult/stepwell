@@ -54,7 +54,7 @@ Rules:
 - Body, labels, numbers, forms: **Atkinson Hyperlegible Next** (from the
   Braille Institute; letters like l, I and 1 are never confused), weights 400
   and 700. Used for every dollar amount and date.
-- Both load once in `src/app/layout.tsx` through `next/font/google`, which
+- Both load once in `src/app/layout.tsx` from Fontsource through `next/font/local`, which
   self-hosts the files: students' browsers never contact Google. `globals.css`
   applies Atkinson to `body` and Bricolage to `h1` to `h4` by default, so pages
   need no font classes (`font-heading` / `font-body` exist for exceptions).

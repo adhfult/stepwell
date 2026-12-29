@@ -67,7 +67,7 @@ secret in GitHub.
 
 
 ## 2026-10-20: AI decision, Supabase grants
-- Decision 0016: AI only through the Anthropic API, server-side; no resellers
+- Decision 0016: direct server-side AI requests only, no resellers
   or gateways. Draft spec `career-summaries.md` (not approved, not built).
   PRODUCT.md and roadmap item 7 updated.
 - Supabase stops auto-granting Data API access to new `public` tables on

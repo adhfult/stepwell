@@ -36,7 +36,7 @@ item gets its own brainstorm when it starts.
    College Board course pages). No copied course text.
 6. **Interactive interest quiz**: card sorts, scenario choices, work values,
    results that explain themselves and lead to next steps.
-7. **AI helper**: chat, helper and study guide through the Anthropic API
+7. **AI helper**: chat, helper and study guide through the approved provider’s API
    (decision 0016: first-party only, no resellers), server-only, per-user
    daily limits, answers grounded in Stepwell's data. After the first round
    of real students. Background AI comes first: career summaries

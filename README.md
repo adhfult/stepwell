@@ -5,7 +5,18 @@ A free web app: interests, careers, programs, colleges, scholarships and a saved
 plan, with no ads and no selling of student data. Built with Next.js, Supabase and
 TypeScript.
 
-## Run it
+## Local student planner
+
+Run `npm ci` and `npm run planner` with Node 24 to try the standalone MVP on port 4174. Open `/gpa` for the cumulative calculator and target-grade solver. Compare 82 program examples, explore 18 competition leads and plan up to three weekly actions. Browse 302 historical high school opportunities, 92 later-stage references, 206 scholarship directories and 3,814 college listings. Verify dates and eligibility at each provider. No account or Supabase configuration is needed for this local version.
+
+Start with **Opportunities → This cycle** for dated listings and organizer signup evidence. See [how to maintain the current catalog](data/discovery/README.md).
+
+See the [walkthrough and limits](planner/README.md) and [quality scorecard](docs/PLANNER_QUALITY.md). The [data access guide](docs/PLANNER_DATA_ACCESS.md) covers federal school profiles, local cost imports, source checks, school credit rules and pilot testing.
+
+## Run the Next.js site
+
+Without Supabase settings, `npm run dev` serves the browser-only planner on its public routes, including `/gpa`, `/programs` and `/opportunities`. The planner also works at `/local-planner` with a configured backend. Browser plans are separate from account data. Restart after editing planner code. For the original database-backed experience, set up Supabase first.
+
 ```bash
 cp .env.example .env.local   # then fill in your Supabase URL and key
 npm install
