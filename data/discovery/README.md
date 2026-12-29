@@ -13,6 +13,8 @@ A report is a research lead. Reporting a future deadline alone does not establis
 
 ## Keep evidence current
 
+In the full repository, open **Actions → Planner source review**. The [read-only workflow](../../.github/workflows/planner-freshness.yml) is scheduled daily at 11:17 UTC and can also run manually. Read the run summary for the review queue. Changed or unavailable source revisions fail the check. A green run can still list urgent provider checks. No workflow step edits the catalog or publishes the app.
+
 Run `npm run planner:freshness` with Git and network access. The command creates the two review CSVs and `build/Stepwell-freshness.md`. The Markdown report links to provider pages in order of urgency and checks five public GitHub revisions against the saved sources. It exits with a failure if a revision changed or could not be read. An unchanged revision establishes only that the saved commit still matches the default branch. The offline command `npm run planner:review` continues to work without Git or a network.
 
 1. Check **Check now** in `build/Stepwell-dates-review.csv` first. Compare the provider's application page, eligibility, fees and exact cutoff time with the listing. Leave the original evidence and check date intact if access fails. For confirmed early closure, use `Closed`.
