@@ -389,6 +389,33 @@ test("local planner in Chromium", async (t) => {
     await button("Clear search").click();
     assert.equal(await page.locator("article").count(), count);
   });
+  await t.test("dated shortlist, local checks and recovery of a hidden listing", async () => {
+    await navigate("Today");
+    await navigate("Opportunities");
+    await page.getByLabel("Order dated opportunities").selectOption("Profile shortlist");
+    await page.getByText("Filter dates and subjects").click();
+    await page.getByLabel("Listed in IL").check();
+    const chicago = page.locator("#cycle-cocoa-chicago");
+    assert.match(await chicago.innerText(), /Listed in IL/);
+    assert.equal(await page.locator("article .warning").filter({ hasText: "Listed grades" }).count(), 0);
+    await chicago.getByText("Record a personal source check").click();
+    await chicago.getByRole("button", { name: "Changed or unavailable" }).click();
+    await page.reload();
+    await page.getByRole("button", { name: /Review flagged listings/ }).click();
+    assert.match(await chicago.innerText(), /You flagged a change/);
+    await chicago.getByText("Record a personal source check").click();
+    await chicago.getByRole("button", { name: "Clear check" }).click();
+    await button("Reset search").click();
+    await page.getByLabel("Find a program or sponsor").fill("Cocoa Chicago");
+    assert.equal(await page.locator("article").count(), 1);
+    await page.getByLabel("Find a program or sponsor").fill("Workhorse");
+    assert.match(await page.locator("article").innerText(), /Listed grades 12/);
+    await page.getByLabel("Order dated opportunities").selectOption("Profile shortlist");
+    assert.equal(await page.locator("article").count(), 0);
+    await button("Show all current dates").click();
+    await page.getByLabel("Order dated opportunities").selectOption("Earliest date");
+    assert.match(await page.locator("article").first().innerText(), /2027-01-01/);
+  });
   await t.test("bad local data is recoverable without displaying it", async () => {
     await navigate("Today");
     await page.evaluate(() => localStorage.setItem("stepwell.planner.2", "bad payload"));

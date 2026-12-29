@@ -2,11 +2,10 @@ import { datedRows, programTypes } from "../src/lib/planner/cycles";
 import { useState } from "react";
 import { fields, states } from "../src/lib/planner/model";
 import { stateName } from "../src/lib/profile/options";
-import { colleges } from "../src/lib/planner/colleges";
+import { schoolDirectory } from "../src/lib/planner/colleges";
 import { matchPrograms, trials } from "../src/lib/planner/paths";
 import { Source, Filter, Save, type Props } from "./ui";
 
-const schools = new Map(colleges.map((c) => [c.name, c]));
 const study = [
   "Statistics, spreadsheets and programming",
   "Economics, accounting and public speaking",
@@ -28,7 +27,7 @@ const checks = {
 };
 type Option = ReturnType<typeof matchPrograms>[number];
 function Details({ x }: { x: Option }) {
-  const school = schools.get(x.school);
+  const school = schoolDirectory().byName.get(x.school);
   const field = fields.indexOf(x.fields[0]);
   return (
     <details>
@@ -65,7 +64,7 @@ function Details({ x }: { x: Option }) {
 }
 export function Programs(props: Props & { anchor?: string }) {
   const { s, anchor } = props;
-  const dated = datedRows(props.today).filter((x) => programTypes.has(x.type));
+  const dated = datedRows(props.today, s).filter((x) => programTypes.has(x.type));
   const list = matchPrograms(s);
   const [filters, set] = useState({
     view: !anchor && list.some((x) => x.recommended) ? "Top matches" : "All programs",

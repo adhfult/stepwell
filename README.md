@@ -9,7 +9,7 @@ TypeScript.
 
 Run `npm ci` and `npm run planner` with Node 24 to try the standalone MVP on port 4174. Open `/gpa` for the cumulative calculator and target-grade solver. Compare 82 program examples, explore 18 competition leads and plan up to three weekly actions. Browse 302 historical high school opportunities, 92 later-stage references, 206 scholarship directories and 3,814 college listings. Verify dates and eligibility at each provider. No account or Supabase configuration is needed for this local version.
 
-Start with **Opportunities → This cycle** for dated listings and organizer signup evidence. See [how to maintain the current catalog](data/discovery/README.md).
+Use **Opportunities → This cycle** to compare 143 dated leads by profile fit or date. Availability changes with the local calendar. Use `npm run planner:review` for the provider review queue. See [how to maintain the current catalog](data/discovery/README.md).
 
 See the [walkthrough and limits](planner/README.md) and [quality scorecard](docs/PLANNER_QUALITY.md). The [data access guide](docs/PLANNER_DATA_ACCESS.md) covers federal school profiles, local cost imports, source checks, school credit rules and pilot testing.
 

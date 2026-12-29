@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { colleges, findSchools } from "./colleges";
+import { schoolDirectory, findSchools } from "./colleges";
 import { allRecords, laterRecords } from "./catalog";
 import { commitments } from "./commitments";
 import { matches } from "./matches";
 import { samples } from "./model";
 import { candidates } from "./week";
+const { colleges } = schoolDirectory();
 
 const day = "2026-12-29";
 describe("college lookup", () => {

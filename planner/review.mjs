@@ -11,7 +11,7 @@ const server = await createServer({
 try {
   const load = (path) => server.ssrLoadModule("/src/lib/" + path + ".ts");
   const { matches, localDay, days, plus } = await load("planner/matches");
-  const { cycles, cycleStatus } = await load("planner/cycles");
+  const { cycles, reviewQueue } = await load("planner/cycles");
   const { blank } = await load("planner/model");
   const { FILES } = await load("scholarships/local");
   const day = process.argv[2] ?? localDay();
@@ -82,7 +82,46 @@ try {
       x.id,
     ]);
   }
-  for (const x of cycles) {
+  const queue = reviewQueue(cycles, day);
+  const audit = [
+    [
+      "Priority",
+      "Review by",
+      "Action",
+      "Listing",
+      "Opening",
+      "Cutoff",
+      "Event",
+      "Status",
+      "Source date",
+      "Reviewed",
+      "Fee",
+      "Cost",
+      "Eligibility",
+      "Official URL",
+      "Evidence",
+      "ID",
+    ],
+  ];
+  for (const { x, status, next, priority, action } of queue) {
+    audit.push([
+      ["Check now", "Within two weeks", "Monitor", "Ended"][priority],
+      priority === 3 ? "" : priority === 0 ? day : next,
+      action,
+      x.title,
+      x.opens,
+      x.deadline,
+      x.event,
+      status,
+      x.sourceDate,
+      x.checked,
+      x.fee,
+      x.cost,
+      x.eligibility,
+      x.url,
+      x.evidence.join(" "),
+      x.id,
+    ]);
     table.push([
       day,
       "Cycle review",
@@ -92,7 +131,7 @@ try {
       x.deadline ? "Listed deadline " + x.deadline : "Event starts " + x.event + " · No deadline supplied",
       x.checked,
       days(x.checked, day),
-      cycleStatus(x, day),
+      status,
       x.eligibility,
       x.url,
       x.id,
@@ -103,9 +142,18 @@ try {
     return '"' + (/^[\s]*[=+@-]/.test(text) ? "'" : "") + text.replaceAll('"', '""') + '"';
   };
   await mkdir("build", { recursive: true });
-  await writeFile(
-    "build/Stepwell-review.csv",
-    "\ufeff" + table.map((row) => row.map(cell).join(",")).join("\r\n") + "\r\n",
+  for (const [name, records] of [
+    ["Stepwell-review", table],
+    ["Stepwell-dates-review", audit],
+  ]) {
+    await writeFile(
+      "build/" + name + ".csv",
+      "\ufeff" + records.map((row) => row.map(cell).join(",")).join("\r\n") + "\r\n",
+    );
+  }
+  console.log(
+    queue.filter((row) => row.priority === 0).length +
+      " dated listings need review now. See build/Stepwell-dates-review.csv.",
   );
   console.log(
     `Review queue for ${day} • ${rows.length + cycles.length} sources • ${rows.filter((x) => x.stage === "High school" && rank(x) === 0).length} high school dates within 30 days. See build/Stepwell-review.csv.`,

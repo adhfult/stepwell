@@ -1,21 +1,36 @@
-import { useState } from "react";
-import { cycles, cycleStatus, datedRows, inCycle, programTypes, type Cycle } from "../src/lib/planner/cycles";
+import { useMemo, useState } from "react";
+import { cycles, cycleStatus, inCycle, programTypes, type Cycle } from "../src/lib/planner/cycles";
+import { byFit, cycleMatcher, type CycleFit } from "../src/lib/planner/cycle-matches";
+import { days } from "../src/lib/planner/matches";
 import { fields } from "../src/lib/planner/model";
+import { SourceCheck } from "./source-check";
 import { Save, Source, type Props } from "./ui";
 
 export function CycleCard({ x, ...props }: Props & { x: Cycle }) {
   const status = cycleStatus(x, props.today);
-  const directory = x.source !== "provider" && x.source !== "cocoa";
+  const directory = !["provider", "cocoa", "tiger"].includes(x.source);
+  const fit = cycleMatcher(props.s, props.today)(x);
+  const until = days(props.today, x.deadline || x.event);
+  const active = inCycle(x, props.today);
   return (
     <article className="sheet" id={x.id}>
       <div className="between">
-        <b className={inCycle(x, props.today) ? "" : "warning"}>{status}</b>
+        <b className={active && !fit.review.disputed ? "listingStatus" : "warning"}>
+          {fit.review.disputed ? "You flagged a change" : status}
+        </b>
         <Save {...props} id={x.id} />
       </div>
       <h2>{x.title}</h2>
       <p>
         {x.provider} · {x.type} · {x.location}
+        {x.format && " · " + x.format}
       </p>
+      {fit.conflicts.length > 0 ? (
+        <p className="warning">{fit.conflicts.join(" · ")}</p>
+      ) : (
+        fit.reasons.length > 0 && <p className="fitReason">{fit.reasons.join(" · ")}</p>
+      )}
+      {fit.notes.length > 0 && <p className="note">{fit.notes.join(" · ")}</p>}
       <dl className="facts">
         {x.opens && (
           <div>
@@ -25,7 +40,15 @@ export function CycleCard({ x, ...props }: Props & { x: Cycle }) {
         )}
         <div>
           <dt>{directory ? "Reported deadline" : "Application deadline"}</dt>
-          <dd>{x.deadline || "No cutoff listed. Check capacity before traveling."}</dd>
+          <dd>
+            {x.deadline || "No cutoff listed. Check capacity before traveling."}
+            {active && x.deadline && until <= 14 && (
+              <b className="warning">
+                {" "}
+                · {until === 0 ? "Today, check cutoff time" : until === 1 ? "Tomorrow" : until + " days left"}
+              </b>
+            )}
+          </dd>
         </div>
         {x.event && (
           <div>
@@ -34,6 +57,10 @@ export function CycleCard({ x, ...props }: Props & { x: Cycle }) {
           </div>
         )}
       </dl>
+      <p className="note">
+        {directory ? "Directory" : "Organizer"} · Reviewed {x.checked}
+        {fit.review.recentlyChecked && " · You checked " + fit.review.review?.day}
+      </p>
       <details>
         <summary>Eligibility, fees and sources</summary>
         <dl className="facts">
@@ -66,19 +93,32 @@ export function CycleCard({ x, ...props }: Props & { x: Cycle }) {
         </div>
       </details>
       <Source href={x.url}>Check with {x.provider}</Source>
+      {(fit.review.review || props.s.saved.includes(x.id)) && <SourceCheck item={fit.review} {...props} />}
     </article>
   );
 }
+
+const defaults = {
+  term: "",
+  type: "All types",
+  status: "Current dates",
+  subject: "",
+  view: "Best fit first",
+  near: false,
+  home: false,
+  free: false,
+  online: false,
+};
+const current = (r: CycleFit) =>
+  ["Signup advertised", "Check availability", "Confirmed open"].includes(r.status) && !r.review.disputed;
 
 export function CycleBrowser({ anchor, ...props }: Props & { anchor?: string }) {
   const { today, s } = props;
   const initial = cycles.find((x) => x.id === anchor);
   const [selected, focus] = useState(initial);
   const [filters, set] = useState({
-    term: "",
+    ...defaults,
     type: anchor === "programs" ? "Programs and experiences" : "All types",
-    status: "Current dates",
-    subject: "",
   });
   const [limit, more] = useState(8);
   function change(part: Partial<typeof filters>) {
@@ -86,22 +126,57 @@ export function CycleBrowser({ anchor, ...props }: Props & { anchor?: string }) 
     focus(undefined);
     more(8);
   }
-  const { term, type, status, subject } = filters;
+  const { term, type, status, subject, view, near, home, free, online } = filters;
   const words = term.trim().toLowerCase().split(/\s+/);
-  const candidates =
-    status === "Current dates" ? datedRows(today) : cycles.filter((x) => cycleStatus(x, today) === status);
+  const matches = useMemo(() => cycles.map(cycleMatcher(s, today)), [s, today]);
+  const candidates = matches.filter((r) =>
+    status === "Flagged by me"
+      ? r.review.disputed
+      : status === "Current dates"
+        ? current(r)
+        : r.status === status && !r.review.disputed,
+  );
   const rows = selected
     ? [selected]
-    : candidates.filter((x) => {
-        const text = [x.title, x.location, x.provider, x.subject, x.eligibility, x.type].join(" ").toLowerCase();
-        return (
-          (type === "All types" ||
-            (type === "Programs and experiences" ? programTypes.has(x.type) : x.type === type)) &&
-          (!subject || subject === x.subject) &&
-          words.every((w) => text.includes(w))
-        );
-      });
-  const confirmed = cycles.filter((x) => cycleStatus(x, today) === "Confirmed open").length;
+    : candidates
+        .filter((r) => {
+          const { x } = r;
+          const text = [x.title, x.location, x.provider, x.subject, x.eligibility, x.type, x.format, ...x.states]
+            .join(" ")
+            .toLowerCase();
+          return (
+            (type === "All types" ||
+              (type === "Programs and experiences" ? programTypes.has(x.type) : x.type === type)) &&
+            (!subject || subject === x.subject) &&
+            (view !== "Profile shortlist" || r.suggested) &&
+            (!near || days(today, x.deadline || x.event) <= 30) &&
+            (!home || r.home) &&
+            (!free || r.free) &&
+            (!online || x.format === "online") &&
+            words.every((w) => text.includes(w))
+          );
+        })
+        .sort(
+          view === "Earliest date"
+            ? (a, b) => (a.x.deadline || a.x.event).localeCompare(b.x.deadline || b.x.event)
+            : byFit,
+        )
+        .map((r) => r.x);
+  const count = (label: string) => matches.filter((r) => !r.review.disputed && r.status === label).length;
+  const confirmed = count("Confirmed open");
+  const flagged = matches.filter((x) => x.review.disputed).length;
+  const anyCurrent = matches.some(current);
+  const summary = [
+    status !== defaults.status && status,
+    type !== defaults.type && type,
+    subject,
+    near && "Next 30 days",
+    home && s.profile.state,
+    online && "Online",
+    free && "No entry fee listed",
+  ]
+    .filter(Boolean)
+    .join(" · ");
   return (
     <>
       <div className="sheet browseTools">
@@ -110,8 +185,8 @@ export function CycleBrowser({ anchor, ...props }: Props & { anchor?: string }) 
           <a href="#Directory">Find local scholarship directories</a>
         </div>
         <p className="note">
-          As of {today}, {confirmed} openings were confirmed by providers in the past week. Check availability and
-          eligibility before applying.
+          {confirmed ? confirmed + " recently confirmed open." : "No openings confirmed in the past week."} Check
+          availability with providers. <a href="#Profile">Edit profile</a>
         </p>
         <div className="searchBar">
           <label>
@@ -127,16 +202,16 @@ export function CycleBrowser({ anchor, ...props }: Props & { anchor?: string }) 
             <button
               className="outline"
               aria-pressed={status === "Signup advertised"}
-              onClick={() => change({ term: "", subject: "", type: "All types", status: "Signup advertised" })}
+              onClick={() => change({ ...defaults, status: "Signup advertised" })}
             >
-              Organizer signups ({cycles.filter((x) => cycleStatus(x, today) === "Signup advertised").length})
+              Organizer signups ({count("Signup advertised")})
             </button>
             <button
               className="outline"
               aria-pressed={status === "Upcoming"}
-              onClick={() => change({ term: "", subject: "", type: "All types", status: "Upcoming" })}
+              onClick={() => change({ ...defaults, status: "Upcoming" })}
             >
-              Opening later ({cycles.filter((x) => cycleStatus(x, today) === "Upcoming").length})
+              Opening later ({count("Upcoming")})
             </button>
           </div>
         </div>
@@ -146,11 +221,16 @@ export function CycleBrowser({ anchor, ...props }: Props & { anchor?: string }) 
             <label>
               Timing or evidence
               <select value={status} onChange={(e) => change({ status: e.target.value })}>
-                {["Current dates", "Confirmed open", "Signup advertised", "Check availability", "Upcoming"].map(
-                  (k) => (
-                    <option key={k}>{k}</option>
-                  ),
-                )}
+                {[
+                  "Current dates",
+                  "Confirmed open",
+                  "Signup advertised",
+                  "Check availability",
+                  "Upcoming",
+                  "Flagged by me",
+                ].map((k) => (
+                  <option key={k}>{k}</option>
+                ))}
               </select>
             </label>
             <label>
@@ -173,28 +253,71 @@ export function CycleBrowser({ anchor, ...props }: Props & { anchor?: string }) 
               </select>
             </label>
           </div>
+          <div className="row">
+            <label className="check">
+              <input type="checkbox" checked={near} onChange={(e) => change({ near: e.target.checked })} />
+              Next 30 days
+            </label>
+            {s.profile.state && (
+              <label className="check">
+                <input type="checkbox" checked={home} onChange={(e) => change({ home: e.target.checked })} />
+                Listed in {s.profile.state}
+              </label>
+            )}
+            <label className="check">
+              <input type="checkbox" checked={online} onChange={(e) => change({ online: e.target.checked })} />
+              Online format
+            </label>
+            <label className="check">
+              <input type="checkbox" checked={free} onChange={(e) => change({ free: e.target.checked })} />
+              Reported free entry
+            </label>
+          </div>
           <p className="note">
-            Current dates exclude passed deadlines, future application starts and records due for review. Listings
-            include all regions and grade levels.
+            Your shortlist uses interests, quiz paths, grades, location and study preferences. Known grade or local
+            conflicts stay out. Unknown rules still need checking. Free entry may involve program or travel costs.
           </p>
         </details>
-        {(status !== "Current dates" || subject || type !== "All types") && (
-          <p className="note">{[status, type, subject].filter(Boolean).join(" · ")}</p>
-        )}
-        <div className="between term">
+        {summary && <p className="note">{summary}</p>}
+        <div className="between term dateResults">
+          <select
+            aria-label="Order dated opportunities"
+            value={view}
+            onChange={(e) => change({ view: e.target.value })}
+          >
+            <option>Best fit first</option>
+            <option>Profile shortlist</option>
+            <option>Earliest date</option>
+          </select>
           <b role="status">
             {selected ? "Selected listing" : rows.length === 1 ? "1 result" : rows.length + " results"}
           </b>
-          <button
-            className="plain"
-            onClick={() => change({ term: "", type: "All types", status: "Current dates", subject: "" })}
-          >
-            Reset search
+          <button className="plain" onClick={() => change(defaults)}>
+            Reset<span className="sr"> search</span>
           </button>
         </div>
+        {flagged > 0 && (
+          <button className="plain" onClick={() => change({ ...defaults, status: "Flagged by me" })}>
+            Review flagged listings ({flagged})
+          </button>
+        )}
         {s.saved.some((id) => id.startsWith("cycle-")) && <a href="#Plan">Review saved dates</a>}
       </div>
-      {!rows.length && <p>No matching listings for that evidence level and search.</p>}
+      {!rows.length && (
+        <p className="sheet">
+          {status === "Confirmed open" && !confirmed
+            ? "No current provider checks confirm an open application."
+            : "No matches for these filters."}{" "}
+          {anyCurrent ? (
+            <button className="plain" onClick={() => change(defaults)}>
+              Show all current dates
+            </button>
+          ) : (
+            "The local catalog needs a fresh review. Check saved links"
+          )}{" "}
+          or <a href="#Directory">check local sources</a>.
+        </p>
+      )}
       <div className="resultsGrid">
         {rows.slice(0, limit).map((x) => (
           <CycleCard key={x.id} x={x} {...props} />

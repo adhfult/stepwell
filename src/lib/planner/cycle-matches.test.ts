@@ -1,0 +1,107 @@
+import { describe, it, expect } from "vitest";
+import { cycles, cycleStatus, cycleReview, datedRows, readCycles, reviewQueue, reviewBy } from "./cycles";
+import { cycleMatcher, byFit } from "./cycle-matches";
+import { samples, blank, states, grades, student } from "./model";
+import { plus } from "./matches";
+import csv from "../../../data/discovery/cycles.csv?raw";
+
+const day = "2026-12-29";
+const [jordan, riley] = samples;
+const workshop = cycles.find((r) => r.id === "cycle-cocoa-chicago")!;
+const scholarship = cycles.find((r) => r.title.startsWith("Peoria Cultivate"))!;
+const trade = cycles.find((r) => r.title.startsWith("Quad City Regional"))!;
+
+describe("Dated opportunity matching", () => {
+  it("separates known location rules from travel and grade restrictions", () => {
+    const senior = { ...jordan, profile: { ...jordan.profile, grade: 12 } };
+    expect(cycleMatcher(jordan, day)(scholarship).suggested).toBe(false);
+    expect(cycleMatcher(senior, day)(scholarship).suggested).toBe(true);
+    expect(cycleMatcher(riley, day)(workshop).conflicts).toEqual([]);
+    for (const st of ["IA", "IL", "OH"]) {
+      const result = cycleMatcher({ ...senior, profile: { ...senior.profile, state: st } }, day)(trade);
+      expect(result.suggested).toBe(st !== "OH");
+    }
+  });
+  it("keeps conflicts out across grades 9–12 and every state including DC", () => {
+    const pool = datedRows(day);
+    let count = 0;
+    for (const grade of grades)
+      for (const state of states) {
+        const student = { ...jordan, profile: { ...jordan.profile, grade, state } };
+        const rows = pool.map(cycleMatcher(student, day)).filter((r) => r.suggested);
+        expect(rows.length).toBeGreaterThan(0);
+        expect(
+          rows.every(
+            ({ x }) =>
+              (!x.localOnly || x.states.includes(state)) && (!x.grades.length || x.grades.includes(grade)),
+          ),
+        ).toBe(true);
+        count++;
+      }
+    expect(count).toBe(204);
+  });
+  it("changes the ranking with interests, quiz answers and remote preferences", () => {
+    const s = blank();
+    const x = { ...workshop, subject: "Skilled trades" as const };
+    expect(cycleMatcher(s, day)(x).suggested).toBe(false);
+    s.answers = [5, 5, 5];
+    expect(cycleMatcher(s, day)(x).reasons.join()).toContain("Related to");
+    expect(cycleMatcher(riley, day)(x).reasons).toContain("Skilled trades interest");
+    s.profile.limits = ["Remote study"];
+    const remote = { ...x, format: "online" as const };
+    expect([x, remote].map(cycleMatcher(s, day)).sort(byFit)[0].x).toBe(remote);
+    expect(cycleMatcher(s, day)({ ...x, fee: "Unverified" }).free).toBe(false);
+  });
+  it("does not imply grade eligibility for missing rules", () => {
+    const fit = cycleMatcher(jordan, day)({ ...workshop, grades: [] });
+    expect(fit.notes).toContain("Confirm grade rules");
+    expect(fit.reasons.join()).not.toContain("Grade");
+  });
+  it("removes disputed items from active dates until the source changes without altering public records", () => {
+    const mark = {
+      day,
+      outcome: "Changed or unavailable",
+      milestone: cycleReview(workshop, jordan, day).milestone,
+      version: workshop.checked,
+    };
+    const s = student.parse({ ...jordan, sourceChecks: { [workshop.id]: mark } });
+    expect(datedRows(day, s)).not.toContain(workshop);
+    expect(datedRows(day, jordan)).toContain(workshop);
+    expect(cycleReview({ ...workshop, event: "2027-01-20" }, s, day).disputed).toBe(false);
+    s.sourceChecks![workshop.id].outcome = "Same details";
+    expect(cycleReview(workshop, s, day).recentlyChecked).toBe(true);
+    expect(cycleReview(workshop, s, plus(day, 8)).recentlyChecked).toBe(false);
+    expect(cycleStatus(workshop, day)).toBe("Signup advertised");
+    expect(datedRows(workshop.event, s)).not.toContain(workshop);
+  });
+});
+
+describe("Freshness review", () => {
+  it("prioritizes expiring evidence, newly opened windows and near cutoffs ahead of archived records", () => {
+    const upcoming = { ...trade, opens: "2027-01-02", deadline: "2027-02-25" };
+    const closed = { ...workshop, status: "Closed" as const };
+    const near = { ...trade, deadline: "2027-01-03" };
+    const queue = reviewQueue([closed, upcoming, near], day);
+    expect(queue.map((r) => r.priority)).toEqual([0, 1, 3]);
+    expect(reviewQueue([upcoming], upcoming.opens)[0].action).toBe("Verify opening");
+    expect(reviewBy(upcoming)).toBe(upcoming.opens);
+    expect(reviewQueue([upcoming], "2027-01-06")[0].priority).toBe(0);
+  });
+  it("rechecking an old invitation cannot extend a signup badge", () => {
+    const stale = { ...workshop, sourceDate: plus(day, -31) };
+    expect(cycleStatus(stale, day)).toBe("Check availability");
+    expect(reviewQueue([stale], day)[0].priority).toBe(0);
+  });
+  it("rejects invalid tags and local requirements without a state", () => {
+    const [header, first] = csv.split("\n");
+    const update = (value: string) =>
+      readCycles(header + "\n" + first.slice(0, first.lastIndexOf(",") + 1) + value);
+    expect(() => update("other")).toThrow();
+    for (const key of ["states", "grades", "localOnly"]) {
+      const bad =
+        first.slice(0, first.lastIndexOf("Reported") + 8) +
+        { states: ",,XX,,", grades: ",13,,,", localOnly: ",,,yes," }[key];
+      expect(() => readCycles(header + "\n" + bad)).toThrow();
+    }
+  });
+});

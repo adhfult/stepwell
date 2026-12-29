@@ -1,7 +1,8 @@
 import { it, expect } from "vitest";
 import { readScorecard } from "./scorecard";
-import { colleges } from "./colleges";
+import { schoolDirectory } from "./colleges";
 import { states } from "./model";
+const { colleges } = schoolDirectory();
 const header = "UNITID,INSTNM,STABBR,TUITIONFEE_IN,TUITIONFEE_OUT,NPT4_PUB,NPT4_PRIV,PCTPELL,C150_4,C150_L4";
 const one = "144865,College of DuPage,IL,1200,3000,0,NULL,0.3,NULL,0.41";
 const two = "166683,Massachusetts Institute of Technology,MA,PrivacySuppressed,NULL,NULL,7400,0.21,0.99,NA";

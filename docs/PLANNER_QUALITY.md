@@ -17,6 +17,18 @@ Measurements used headless Chromium with the fictional Jordan profile on Decembe
 
 Before a wider release, check the closest deadlines at each provider, establish a regular review owner and schedule, and observe people completing the walkthrough without coaching. A working offline copy eventually runs out of dated listings unless the data is refreshed and the file redistributed.
 
+## Local performance check
+
+An offline Chromium comparison alternated ten loads of each standalone file on a 390 × 844 CSS pixel viewport. Median times in this cloud workspace are approximate. Startup includes loading the document and waiting two animation frames. Navigation measures the first opportunity article plus two frames. Search measures each of five edits per run through two frames.
+
+| Task | Previous build | Current build |
+|---|---:|---:|
+| Open Today | 689 ms | 640 ms |
+| Navigate to Opportunities | 117 ms | 91 ms |
+| Search update | 34 ms | 36 ms |
+
+Results varied across runs. These timings do not establish a general speed improvement. The planner now builds the 3,814-school search index on demand and skips historical matching when browsing current dates. Check on physical school devices before considering a language change.
+
 ## Engineering evidence
 
 | Area | Evidence | Remaining gate |
@@ -25,7 +37,7 @@ Before a wider release, check the closest deadlines at each provider, establish 
 | Product vision | Two-way links connect Today, Academics, Explore, Programs, Opportunities and My plan | Students and counselors must be able to explain the plan independently |
 | Working prototype | Clean locked install, local build, browser flow and full repository checks | Check physical devices, screen readers and common school browser settings |
 | Differentiation | Tasks consider time, target feasibility, opportunity dates and saved choices | Compare decisions with a student’s usual workflow |
-| Source trust | 109 dated listings, 302 older high school records and 206 directory pages with provider links and eligibility text, known expired dates excluded, uncertain fees separated | Reopen each live site and check the actual rules for this cycle |
+| Source trust | 143 dated listings, 302 older high school records and 206 directory pages with provider links and eligibility text, known expired dates excluded, uncertain fees separated | Reopen each live site and check the actual rules for this cycle |
 | Personalization | Three fictional fixtures and paired changes to grades, cost, location, training route and available time | Review systematic errors across student situations and additional states |
 | Usability | Keyboard focus, 320 and 1280 CSS pixels, one main title per view, no horizontal document overflow in tests | Measure effort and comprehension with permission |
 | Retention | Monday-based scheduling with completion, replacement, dismissal, snooze and undo | Four-week voluntary return study |
@@ -36,8 +48,8 @@ Before a wider release, check the closest deadlines at each provider, establish 
 
 Use [the local instructions](../planner/README.md). Recorded in the current workspace after a clean locked install.
 
-- `npm run check` runs lint, type checking and 342 passing Vitest tests across 49 files. The planner includes 80 tests including an independent integer threshold sweep across 1,002 target and scale combinations. Those combinations cover a defined two-course example, not every school policy.
-- `npm run planner:test` runs a production client in headless Chromium. Seventeen subtests cover saved counts across collections, date filters, source evidence, credit-weighted summaries, direct routes, program comparisons, competition bookmarks, static-file boundaries, 13 screens at each of two widths with axe WCAG A/AA rules, keyboard navigation, solver edits, personalization, saved costs, deadline and cost filters, returning to a saved result beyond page one, county search, college lookup, CSV import, subject credits, personal source flags, location filters, later-stage saves, local persistence, reset and corrupt data recovery. No automated violations were reported on these views. A separate offline test loads the exact portable file at a simulated loopback origin with networking disabled. The managed browser blocks direct file navigation, so double-click behavior on other machines remains untested. Inactive UI states, assistive technology, comprehension and every browser require separate review.
+- `npm run check` runs lint, type checking and 350 passing Vitest tests across 50 files. The planner includes 88 tests including an independent integer threshold sweep across 1,002 target and scale combinations. Those combinations cover a defined two-course example, not every school policy.
+- `npm run planner:test` runs a production client in headless Chromium. Eighteen subtests cover dated shortlists, personal source flags, saved counts across collections, date filters, source evidence, credit-weighted summaries, direct routes, program comparisons, competition bookmarks, static-file boundaries, 13 screens at each of two widths with axe WCAG A/AA rules, keyboard navigation, solver edits, personalization, saved costs, deadline and cost filters, returning to a saved result beyond page one, county search, college lookup, CSV import, subject credits, personal source flags, location filters, later-stage saves, local persistence, reset and corrupt data recovery. No automated violations were reported on these views. A separate offline test loads the exact portable file at a simulated loopback origin with networking disabled. The managed browser blocks direct file navigation, so double-click behavior on other machines remains untested. Inactive UI states, assistive technology, comprehension and every browser require separate review.
 - `node --test prototype/math.test.mjs` passes the earlier eight math tests. The original prototype runs separately.
 - `npm audit` reported no known dependency vulnerabilities for the installed lockfile. This is a point-in-time dependency check. It does not certify application security.
 - The Next.js production build supports a local planner without environment settings. The separate configured build uses the CI placeholders in `.github/workflows/ci.yml`. It exercises compilation, not authentication or a real Supabase deployment.
@@ -53,7 +65,7 @@ Use [the local instructions](../planner/README.md). Recorded in the current work
 
 ## Additional data and review priorities
 
-The [current cycle table](../data/discovery/README.md) has 109 dated entries from four public sources. None were confirmed through a live application form.
+The [current cycle table](../data/discovery/README.md) has 143 dated entries from five public sources. None were confirmed through a live application form. Of the 143, 132 are directory reports and 11 have organizer signup evidence. There are 141 dates in the current window and two later starts. The 34 additions include eight trade-related awards. Grade tags cover 124 entries and state tags reference 27 states. Nationwide and online options help fill gaps. The matching sweep covers 204 grade and location combinations for the sample profile. This verifies filtering and cannot establish equal local coverage. The next review should start with the 16 records marked **Check now** in the date review file.
 
 - The [college finder](../data/colleges/README.md) includes 3,814 distinct name and website pairs from a secondary distribution of 2024 IPEDS. The tests check HTTPS address format, deduplication, search and 100 exact name links to campus aid pages. The directory cannot verify degree offerings, accreditation, availability or cost.
 - The 92 additional listings are for college, graduate or adult stages. Tests verify source links, dates and separation from current actions, even if all are saved. The 302 high school records stay separate. Searches for TEACH Grant should surface the exact title and show its repayment risk.

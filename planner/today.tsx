@@ -1,11 +1,12 @@
-import { cycles, cycleStatus } from "../src/lib/planner/cycles";
+import { cycles, cycleStatus, cycleReview } from "../src/lib/planner/cycles";
 import { useState } from "react";
 import { challenges } from "../src/lib/planner/challenges";
 import { subjectProgress } from "../src/lib/planner/requirements";
 import { calculate, fmt, goalText } from "../src/lib/planner/academic";
-import { matches, type Match, label, monday, plus } from "../src/lib/planner/matches";
+import { matches, label, monday, plus } from "../src/lib/planner/matches";
 import { rank, matchPrograms } from "../src/lib/planner/paths";
 import { weekly, record, candidates } from "../src/lib/planner/week";
+import { SourceCheck } from "./source-check";
 import { Title, type Props } from "./ui";
 
 function ProviderDate({ milestone, checked }: { milestone: string; checked: string }) {
@@ -167,50 +168,6 @@ export function Today({ s, update, today }: Props) {
   );
 }
 
-function SourceCheck({ item, s, update, today }: Props & { item: Match }) {
-  function setCheck(outcome?: "Same details" | "Changed or unavailable") {
-    const sourceChecks = { ...s.sourceChecks };
-    if (outcome)
-      sourceChecks[item.id] = {
-        day: today,
-        version: item.checked,
-        outcome,
-        milestone: item.milestone ?? item.deadline,
-      };
-    else delete sourceChecks[item.id];
-    update({ ...s, sourceChecks });
-  }
-  return (
-    <div>
-      {item.review && (
-        <p role="status" className={item.disputed ? "warning" : "note"}>
-          Your check / {item.review.day} / {item.review.outcome}
-          {!item.recentlyChecked && !item.disputed && " / Check again for this cycle"}
-        </p>
-      )}
-      <details className="screen-only">
-        <summary>Record a personal source check</summary>
-        <p>
-          Compare the cycle, deadline, fee and eligibility on the official page. A change removes this lead from
-          current suggestions until you clear the flag or the record changes. This note stays on your device.
-        </p>
-        <div className="row">
-          <button className="outline" onClick={() => setCheck("Same details")}>
-            Same details
-          </button>
-          <button className="outline" onClick={() => setCheck("Changed or unavailable")}>
-            Changed or unavailable
-          </button>
-          {item.review && (
-            <button className="plain" onClick={() => setCheck()}>
-              Clear check
-            </button>
-          )}
-        </div>
-      </details>
-    </div>
-  );
-}
 function Comparison({ options }: { options: ReturnType<typeof matchPrograms> }) {
   const [chosen, select] = useState(() => options.slice(0, 3).map((o) => o.id));
   const shown = options.length <= 3 ? options : options.filter((x) => chosen.includes(x.id));
@@ -271,7 +228,9 @@ export function Plan(props: Props) {
   const { s, update, today } = props;
   const programs = matchPrograms(s);
   const savedPrograms = programs.filter((x) => s.saved.includes(x.id));
-  const savedCycles = cycles.filter((x) => s.saved.includes(x.id));
+  const savedCycles = cycles
+    .filter((x) => s.saved.includes(x.id))
+    .sort((a, b) => (a.deadline || a.event).localeCompare(b.deadline || b.event));
   const savedChallenges = challenges.filter((x) => s.saved.includes(x.id));
   const items = [
     ...programs.map((x) => ({ ...x, link: "#Programs/", status: x.school })),
@@ -279,7 +238,7 @@ export function Plan(props: Props) {
   ];
   const saved = items.filter((x) => s.saved.includes(x.id));
   const tasks = candidates(s, today);
-  const actions = weekly(s, today);
+  const actions = weekly(s, today, tasks);
   return (
     <div className="reading">
       <Title
@@ -374,6 +333,7 @@ export function Plan(props: Props) {
               {x.provider}
             </p>
             <p>Check entry rules and availability with the provider. Application fee · {x.fee}</p>
+            <SourceCheck item={cycleReview(x, s, today)} {...props} />
             <button
               className="plain screen-only"
               onClick={() => update({ ...s, saved: s.saved.filter((id) => id !== x.id) })}

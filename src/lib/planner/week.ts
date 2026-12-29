@@ -160,9 +160,9 @@ export function candidates(s: Student, today: string) {
   });
   return tasks;
 }
-export function weekly(s: Student, today: string) {
+export function weekly(s: Student, today: string, tasks = candidates(s, today)) {
   const start = monday(today);
-  const queue = candidates(s, today);
+  const queue = [...tasks];
   const event = (id: string) => s.events.find((e) => e.id === id);
   const weight = (t: Task) => {
     const e = event(t.id);

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { colleges, findSchools } from "../src/lib/planner/colleges";
+import { schoolDirectory, findSchools } from "../src/lib/planner/colleges";
 import { Indicators, ImportScorecard } from "./scorecard";
 import type { ImportResult } from "../src/lib/planner/scorecard";
 import { states } from "../src/lib/planner/model";
@@ -85,7 +85,8 @@ export function Colleges() {
           </label>
         )}
         <p role="status">
-          {list.length.toLocaleString("en-US")} of {colleges.length.toLocaleString("en-US")} listings
+          {list.length.toLocaleString("en-US")} of {schoolDirectory().colleges.length.toLocaleString("en-US")}{" "}
+          listings
         </p>
         <p className="note">
           From the 2024 IPEDS directory via the universities dataset. Only .edu listings are included. State and

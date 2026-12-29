@@ -1,11 +1,10 @@
 import { parse } from "csv-parse/browser/esm";
-import { colleges } from "./colleges";
+import { schoolDirectory } from "./colleges";
 
 // Institution-level bulk file, not the field-of-study release. The release
 // can mix reporting years. Never interpret an unavailable statistic as zero.
 const indicators = ["TUITIONFEE_IN", "TUITIONFEE_OUT", "NPT4_PUB", "NPT4_PRIV", "PCTPELL", "C150_4", "C150_L4"];
 const required = ["UNITID", "INSTNM", "STABBR"];
-const byId = new Map(colleges.filter((x) => x.reference).map((x) => [String(x.reference!.id), x]));
 const normalized = (s: string) => s.trim().toLowerCase().replace(/\s+/g, " ");
 function number(raw: string | undefined, max: number) {
   if (!raw || !/^\d+(?:\.\d+)?$/.test(raw.trim())) return null;
@@ -29,6 +28,11 @@ export type ImportResult = { matched: Map<number, Metrics>; skipped: number };
 
 export async function readScorecard(file: Blob, progress?: (pct: number) => void): Promise<ImportResult> {
   if (!file.size || file.size > 500 * 1024 * 1024) throw Error("Select an unzipped institution CSV up to 500 MB.");
+  const byId = new Map(
+    schoolDirectory()
+      .colleges.filter((x) => x.reference)
+      .map((x) => [String(x.reference!.id), x]),
+  );
   const matched = new Map<number, Metrics>();
   const seen = new Set<string>();
   let total = 0,

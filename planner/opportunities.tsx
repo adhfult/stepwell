@@ -1,4 +1,5 @@
 import { CycleBrowser, CycleCard } from "./cycles";
+import { allRecords, laterRecords } from "../src/lib/planner/catalog";
 import { cycles, datedRows } from "../src/lib/planner/cycles";
 import { useMemo, useState } from "react";
 import {
@@ -295,9 +296,6 @@ const defaults = {
 };
 export function Opportunities({ anchor, ...props }: Props & { anchor?: string }) {
   const { s, today } = props;
-  const data = useMemo(() => matches(s, today, true), [s, today]);
-  const highSchool = data.filter((x) => !x.laterStage);
-  const after = data.length - highSchool.length;
   const competition = challenges.some((c) => c.id === anchor) || anchor === "competitions";
   const initialSection =
     !anchor || anchor.startsWith("cycle-") || anchor === "programs" || anchor === "dates"
@@ -305,7 +303,7 @@ export function Opportunities({ anchor, ...props }: Props & { anchor?: string })
       : competition
         ? "Competitions"
         : anchor
-          ? data.some((x) => x.id === anchor && x.laterStage)
+          ? laterRecords.some((x) => x.id === anchor)
             ? "After high school"
             : "All records"
           : defaults.section;
@@ -329,6 +327,10 @@ export function Opportunities({ anchor, ...props }: Props & { anchor?: string })
     highlight(undefined);
   }
   const { section, term, field, region, kind, free, when, order, paid, covered, fafsa, stage } = filters;
+  const needsCatalog = section !== "This cycle" && section !== "Competitions";
+  const data = useMemo(() => (needsCatalog ? matches(s, today, true) : []), [needsCatalog, s, today]);
+  const highSchool = data.filter((x) => !x.laterStage);
+  const after = data.length - highSchool.length;
   const later = section === "After high school";
   const words = searchText(term).split(/\s+/);
   const rows = data.filter((x) => {
@@ -397,7 +399,7 @@ export function Opportunities({ anchor, ...props }: Props & { anchor?: string })
       })
     : [];
   const savedIds = new Set(s.saved);
-  const savedCount = [data, cycles, challenges].reduce(
+  const savedCount = [allRecords, cycles, challenges].reduce(
     (total, collection) => total + collection.filter((x) => savedIds.has(x.id)).length,
     0,
   );
@@ -448,7 +450,7 @@ export function Opportunities({ anchor, ...props }: Props & { anchor?: string })
         {!saved && (
           <p className="note">
             <a href={anchor === "dates" ? "#Opportunities" : "#Opportunities/dates"}>
-              Browse {datedRows(today).length} current dates and events
+              Browse {datedRows(today, s).length} current dates and events
             </a>
             . Timing in this collection may be unconfirmed.
           </p>

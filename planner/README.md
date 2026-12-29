@@ -22,6 +22,8 @@ In the full repository, `npm run dev` and `npm run build` also embed the planner
 ## New planning tools
 
 - **Opportunities → This cycle** and **Programs → Browse dated programs and events** surface dated leads, organizer invitations and future openings. Follow the [CSV update guide](../data/discovery/README.md). Confirm provider status and costs before acting.
+- **Best fit first** orders dated leads by profile and timing. **Profile shortlist** removes known grade and local conflicts and requires a matching signal. **Earliest date** sorts by cutoff or event. Expand **Filter dates and subjects** for your state, online format, reported free entry or the next 30 days. Grade and location tags come from public descriptions. Unspecified rules and commitments still need to be checked.
+- **Saved dates** support personal checks from My plan and the listing itself. Flagging a change hides the listing from active results. Use **Review flagged listings** to clear the flag. A personal check stays on your device. It never changes the public status, revives an expired date or creates a weekly action.
 
 - **GPA & grades → Cumulative GPA calculator** opens directly at `/gpa` or `#GPA`. Use **Start with blank grades** to clear the draft. Add a prior cumulative GPA once or up to 30 separate periods, then enter only additional classes. Save to keep the results or undo before saving. Six credits at 3.00 and two at 4.00 produce 3.25. A missing weighted value uses that period’s unweighted GPA. GPA credits count attempted work. Only earned credits you enter in the summaries count toward the overall graduation goal. Subject credit requires individual course assignments.
 - **Programs → All programs** shows 82 entries across the US, including 63 additional examples linked to matching school directory records. The directory establishes a school reference only. Confirm actual offerings, credential and current admissions rules. Compare up to three saved programs in **My plan**.
@@ -30,7 +32,7 @@ In the full repository, `npm run dev` and `npm run build` also embed the planner
 - **Programs → Find more colleges and campus scholarships** links to 2,689 historical federal school IDs. The optional College Scorecard institution CSV importer reads an unzipped public file on your device. It clears the figures when you leave the page.
 - **Opportunities → Find internships and research** separates online, home-state, other-state and US sites with no state listed. Results include uncertain eligibility. Check travel and school rules.
 - **My plan → Record a personal source check** lets you flag changed terms and remove a saved lead from current suggestions until you clear it or the source changes.
-- **Source review** runs during the portable build or on demand with `npm run planner:review`. The output is `build/Stepwell-review.csv`. Source records require human review.
+- **Source review** runs during the portable build or on demand with `npm run planner:review`. The outputs are `build/Stepwell-review.csv` for the whole catalog and `build/Stepwell-dates-review.csv` for the priority list of dated sources. Source records require human review.
 - **Usability testing** uses the standalone [pilot worksheet](pilot.html). Its figures are session-only. Print to retain aggregate counts.
 
 See the [data access and refresh guide](../docs/PLANNER_DATA_ACCESS.md) for evidence, limitations and examples.

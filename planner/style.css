@@ -805,3 +805,21 @@ footer a:hover {
   align-items: center;
   grid-template-columns: minmax(0, 1fr) auto;
 }
+.listingStatus {
+  color: var(--water);
+  font-size: 15px;
+}
+.fitReason {
+  border-left: 3px solid var(--water);
+  background: var(--base);
+  padding: 8px 12px;
+  font-size: 16px;
+}
+.dateResults select {
+  width: auto;
+  max-width: 100%;
+  margin: 0;
+}
+.dateResults {
+  font-size: 16px;
+}
