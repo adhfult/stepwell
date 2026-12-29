@@ -27,7 +27,7 @@ export function openReports(dir) {
 }
 
 // Operator access uses the host's filesystem permissions. No public report endpoint.
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const reports = openReports(process.env.BETA_DATA_DIR);
   if (process.argv[2] === "--delete-all") reports.clear();
   else console.log(JSON.stringify(reports.read(), null, 2));

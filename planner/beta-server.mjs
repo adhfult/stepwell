@@ -145,7 +145,7 @@ export function createBetaServer({ origin, code, dir }) {
   return server;
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   process.umask(0o077);
   const origin = process.env.BETA_ORIGIN;
   const server = createBetaServer({ origin, code: process.env.BETA_CODE, dir: process.env.BETA_DATA_DIR });

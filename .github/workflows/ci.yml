@@ -43,3 +43,33 @@ jobs:
         run: node planner/beta-build.mjs && node --test planner/beta.test.mjs
       - name: Check for critical vulnerabilities
         run: npm audit --omit=dev --audit-level=critical
+
+  beta-image:
+    name: Private beta container
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Build and start as the unprivileged app user
+        run: |
+          docker build -f Dockerfile.beta -t stepwell-beta .
+          docker run --rm --network none -i stepwell-beta node --input-type=module <<'JS'
+          import { randomBytes } from "node:crypto";
+          import { once } from "node:events";
+          import { createBetaServer } from "./planner/beta-server.mjs";
+          import assert from "node:assert/strict";
+
+          assert.notEqual(process.getuid(), 0);
+          const server = createBetaServer({
+            origin: "https://beta.example.org",
+            code: randomBytes(24).toString("hex"),
+            dir: process.env.BETA_DATA_DIR
+          });
+          server.listen(0, "127.0.0.1");
+          await once(server, "listening");
+          try {
+            const response = await fetch("http://127.0.0.1:" + server.address().port + "/healthz");
+            assert.equal(response.status, 204);
+          } finally {
+            server.close();
+          }
+          JS
