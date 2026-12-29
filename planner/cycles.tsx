@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { cycles, cycleStatus, inCycle, programTypes, type Cycle } from "../src/lib/planner/cycles";
+import { cycles, cycleStatus, isCurrent, inCycle, programTypes, type Cycle } from "../src/lib/planner/cycles";
 import { byFit, cycleMatcher, type CycleFit } from "../src/lib/planner/cycle-matches";
 import { days } from "../src/lib/planner/matches";
 import { fields } from "../src/lib/planner/model";
@@ -10,12 +10,12 @@ export function CycleCard({ x, ...props }: Props & { x: Cycle }) {
   const status = cycleStatus(x, props.today);
   const directory = !["provider", "cocoa", "tiger"].includes(x.source);
   const fit = cycleMatcher(props.s, props.today)(x);
-  const until = days(props.today, x.deadline || x.event);
+  const until = days(props.today, fit.next.day);
   const active = inCycle(x, props.today);
   return (
     <article className="sheet" id={x.id}>
       <div className="between">
-        <b className={active && !fit.review.disputed ? "listingStatus" : "warning"}>
+        <b className={active && status !== "Date uncertain" && !fit.review.disputed ? "listingStatus" : "warning"}>
           {fit.review.disputed ? "You flagged a change" : status}
         </b>
         <Save {...props} id={x.id} />
@@ -38,17 +38,18 @@ export function CycleCard({ x, ...props }: Props & { x: Cycle }) {
             <dd>{x.opens}</dd>
           </div>
         )}
+        {x.earlyDate && (
+          <div>
+            <dt>{x.earlyKind}</dt>
+            <dd>
+              {x.earlyDate}
+              {x.earlyDate < props.today && " · Passed"}
+            </dd>
+          </div>
+        )}
         <div>
-          <dt>{directory ? "Reported deadline" : "Application deadline"}</dt>
-          <dd>
-            {x.deadline || "No cutoff listed. Check capacity before traveling."}
-            {active && x.deadline && until <= 14 && (
-              <b className="warning">
-                {" "}
-                · {until === 0 ? "Today, check cutoff time" : until === 1 ? "Tomorrow" : until + " days left"}
-              </b>
-            )}
-          </dd>
+          <dt>{x.deadlineKind || (directory ? "Reported deadline" : "Application deadline")}</dt>
+          <dd>{x.deadline || "No cutoff listed. Check capacity before traveling."}</dd>
         </div>
         {x.event && (
           <div>
@@ -57,8 +58,22 @@ export function CycleCard({ x, ...props }: Props & { x: Cycle }) {
           </div>
         )}
       </dl>
+      {active && x.deadline && until <= 14 && (
+        <p className="warning">
+          {until === 0
+            ? "Listed for today. Check the cutoff time and time zone."
+            : status === "Confirmed open"
+              ? fit.next.kind + " in " + until + (until === 1 ? " day." : " days.")
+              : "Check the listed " +
+                fit.next.kind.toLowerCase() +
+                " date with the provider before relying on " +
+                fit.next.day +
+                "."}
+        </p>
+      )}
       <p className="note">
-        {directory ? "Directory" : "Organizer"} · Reviewed {x.checked}
+        {(directory ? "Directory dated " : x.source === "provider" ? "Provider checked " : "Organizer dated ") +
+          x.sourceDate}
         {fit.review.recentlyChecked && " · You checked " + fit.review.review?.day}
       </p>
       <details>
@@ -80,7 +95,7 @@ export function CycleCard({ x, ...props }: Props & { x: Cycle }) {
         <p className="note">
           {directory ? "Directory report" : "Organizer source"} dated {x.sourceDate}. Reviewed {x.checked}.{" "}
           {directory
-            ? "The provider has not confirmed these details to Stepwell."
+            ? "Stepwell has no direct provider confirmation."
             : "Check registration and remaining places directly."}
         </p>
         <div className="row">
@@ -109,8 +124,7 @@ const defaults = {
   free: false,
   online: false,
 };
-const current = (r: CycleFit) =>
-  ["Signup advertised", "Check availability", "Confirmed open"].includes(r.status) && !r.review.disputed;
+const current = (r: CycleFit) => isCurrent(r.status) && !r.review.disputed;
 
 export function CycleBrowser({ anchor, ...props }: Props & { anchor?: string }) {
   const { today, s } = props;
@@ -149,18 +163,14 @@ export function CycleBrowser({ anchor, ...props }: Props & { anchor?: string }) 
               (type === "Programs and experiences" ? programTypes.has(x.type) : x.type === type)) &&
             (!subject || subject === x.subject) &&
             (view !== "Profile shortlist" || r.suggested) &&
-            (!near || days(today, x.deadline || x.event) <= 30) &&
+            (!near || (r.next.day >= today && days(today, r.next.day) <= 30)) &&
             (!home || r.home) &&
             (!free || r.free) &&
             (!online || x.format === "online") &&
             words.every((w) => text.includes(w))
           );
         })
-        .sort(
-          view === "Earliest date"
-            ? (a, b) => (a.x.deadline || a.x.event).localeCompare(b.x.deadline || b.x.event)
-            : byFit,
-        )
+        .sort(view === "Earliest date" ? (a, b) => a.next.day.localeCompare(b.next.day) : byFit)
         .map((r) => r.x);
   const count = (label: string) => matches.filter((r) => !r.review.disputed && r.status === label).length;
   const confirmed = count("Confirmed open");
@@ -226,6 +236,7 @@ export function CycleBrowser({ anchor, ...props }: Props & { anchor?: string }) 
                   "Confirmed open",
                   "Signup advertised",
                   "Check availability",
+                  "Date uncertain",
                   "Upcoming",
                   "Flagged by me",
                 ].map((k) => (
@@ -274,8 +285,9 @@ export function CycleBrowser({ anchor, ...props }: Props & { anchor?: string }) 
             </label>
           </div>
           <p className="note">
-            Your shortlist uses interests, quiz paths, grades, location and study preferences. Known grade or local
-            conflicts stay out. Unknown rules still need checking. Free entry may involve program or travel costs.
+            Your shortlist uses interests, quiz paths, grades, location and study preferences. It leaves out dates
+            marked uncertain by their only source. Known grade or local conflicts stay out. Unknown rules still
+            need checking. Free entry may involve program or travel costs.
           </p>
         </details>
         {summary && <p className="note">{summary}</p>}

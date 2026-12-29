@@ -4,7 +4,7 @@ import csv from "../../../data/discovery/cycles.csv?raw";
 import { fields, states, type Student } from "./model";
 import { days, plus } from "./matches";
 
-const sources: Record<string, string> = {
+export const sources: Record<string, string> = {
   cs: "https://github.com/anudabke/girls-in-cs-website/blob/efa267df31092538c39c797e2c37be841e32d940/docs/assets/data/opportunities.json",
   ny: "https://github.com/sebastian-orozco/nyc-student-opportunities/blob/f77316fcbaefd0f8a3d0ad61d66ee95888573fa0/README.md",
   research:
@@ -29,7 +29,17 @@ const schema = z
     location: text,
     eligibility: text,
     url: secure,
-    source: z.enum(["cs", "ny", "research", "cs+research", "cs+ny", "cocoa", "tiger", "provider"]),
+    source: z.enum([
+      "cs",
+      "ny",
+      "research",
+      "cs+research",
+      "cs+ny",
+      "cs+research+ny",
+      "cocoa",
+      "tiger",
+      "provider",
+    ]),
     sourceDate: z.iso.date(),
     checked: z.iso.date(),
     opens: date,
@@ -52,8 +62,18 @@ const schema = z
       .default("")
       .transform((x) => x === "yes"),
     format: z.enum(["online", "in-person", "hybrid", ""]).default(""),
-    status: z.enum(["Reported", "Signup advertised", "Confirmed open", "Closed"]),
+    earlyDate: date.default(""),
+    earlyKind: z.string().trim().max(70).default(""),
+    deadlineKind: z.string().trim().max(70).default(""),
+    status: z.enum(["Reported", "Uncorroborated", "Signup advertised", "Confirmed open", "Closed"]),
   })
+  .refine(
+    (x) =>
+      !!x.earlyKind === !!x.earlyDate &&
+      (!x.earlyDate || (x.earlyDate < x.deadline && x.earlyDate >= x.opens)) &&
+      (!x.deadlineKind || !!x.deadline),
+    "Earlier milestones need a label and must fall before the main deadline.",
+  )
   .refine((x) => !x.localOnly || x.states.length > 0, "Local restrictions need a state.")
   .refine(
     (x) =>
@@ -84,9 +104,19 @@ export function readCycles(content: string) {
     .min(1)
     .parse(parse(content, { bom: true, columns: true, skip_empty_lines: true, trim: true }));
   const ids = new Set<string>();
+  const seasons = new Map<string, { start: string; end: string }[]>();
   return records.map((x) => {
     if (ids.has(x.id)) throw new Error("Duplicate cycle " + x.id);
     ids.add(x.id);
+    // A provider can reuse a URL. Keep past bookmarks without listing the same window twice.
+    if (x.status !== "Closed") {
+      const windows = seasons.get(x.url) ?? [];
+      const end = x.deadline || x.event;
+      const start = x.opens || (x.checked < end ? x.checked : end);
+      if (windows.some((w) => start <= w.end && end >= w.start)) throw Error("Overlapping cycles for " + x.url);
+      windows.push({ start, end });
+      seasons.set(x.url, windows);
+    }
     const evidence = x.source
       .split("+")
       .map((k) =>
@@ -104,22 +134,40 @@ export function cycleStatus(x: Cycle, today: string) {
   if (x.event && x.event <= today) return "Event started";
   if (age < 0 || age > 90 || days(x.sourceDate, today) > 120) return "Needs new evidence";
   if (x.opens > today) return "Upcoming";
-  if (x.status === "Confirmed open" && age <= 7) return "Confirmed open";
+  if (x.status === "Uncorroborated") return "Date uncertain";
+  if (x.status === "Confirmed open" && age <= 7 && x.deadline > today) return "Confirmed open";
   if (x.status === "Signup advertised" && age <= 30 && days(x.sourceDate, today) <= 30) return "Signup advertised";
   return "Check availability";
 }
-export const inCycle = (x: Cycle, day: string) =>
-  ["Signup advertised", "Check availability", "Confirmed open"].includes(cycleStatus(x, day));
+// An early cutoff can pass while the regular application window remains relevant.
+export function nextDate(x: Cycle, today: string) {
+  if (x.earlyDate && x.earlyDate >= today) return { day: x.earlyDate, kind: x.earlyKind };
+  return x.deadline
+    ? { day: x.deadline, kind: x.deadlineKind || "Deadline" }
+    : { day: x.event, kind: "Event starts" };
+}
+export function isCurrent(status: ReturnType<typeof cycleStatus>) {
+  return ["Signup advertised", "Check availability", "Confirmed open", "Date uncertain"].includes(status);
+}
+export const inCycle = (x: Cycle, day: string) => isCurrent(cycleStatus(x, day));
 export const programTypes = new Set(["Research", "Internship", "Program", "Workshop"]);
 export function datedRows(today: string, student?: Student) {
   return cycles
     .filter((x) => inCycle(x, today) && (!student || !cycleReview(x, student, today).disputed))
-    .sort((a, b) => (a.deadline || a.event).localeCompare(b.deadline || b.event));
+    .sort((a, b) => nextDate(a, today).day.localeCompare(nextDate(b, today).day));
 }
 
 // A personal review is scoped to a particular source version and application window.
 export function cycleReview(x: Cycle, s: Student, today: string) {
-  const milestone = [x.opens, x.deadline, x.event, x.sourceDate, x.status].join("|");
+  const milestone = [
+    x.opens,
+    x.deadline,
+    x.event,
+    x.sourceDate,
+    x.status,
+    ...(x.earlyDate ? [x.earlyDate, x.earlyKind] : []),
+    ...(x.deadlineKind ? [x.deadlineKind] : []),
+  ].join("|");
   const review = s.sourceChecks?.[x.id];
   const current =
     review &&
@@ -138,14 +186,13 @@ export function cycleReview(x: Cycle, s: Student, today: string) {
   };
 }
 
-export function reviewBy(x: Cycle) {
+export function reviewBy(x: Cycle, today = x.checked) {
   // Review before a status change, opening, cutoff, or evidence expiry.
   return [
     plus(x.checked, x.status === "Confirmed open" ? 8 : x.status === "Signup advertised" ? 31 : 91),
     plus(x.sourceDate, x.status === "Signup advertised" ? 31 : 121),
     x.opens > x.checked ? x.opens : "",
-    x.deadline,
-    x.event,
+    plus(nextDate(x, today).day, x.status === "Confirmed open" ? 0 : -14),
   ]
     .filter(Boolean)
     .sort()[0];
@@ -155,10 +202,10 @@ export function reviewQueue(rows: Cycle[], today: string) {
   return rows
     .map((x) => {
       const status = cycleStatus(x, today);
-      const next = reviewBy(x);
+      const milestone = nextDate(x, today);
+      const next = reviewBy(x, today);
       const ended = ["Closed by provider", "Deadline passed", "Event started"].includes(status);
-      const urgent = days(today, x.deadline || x.event) <= 14 && status !== "Confirmed open";
-      const priority = ended ? 3 : next <= today || urgent ? 0 : days(today, next) <= 14 ? 1 : 2;
+      const priority = ended ? 3 : next <= today ? 0 : days(today, next) <= 14 ? 1 : 2;
       const action = ended
         ? "Archive or add next cycle"
         : status === "Needs new evidence"
@@ -167,8 +214,15 @@ export function reviewQueue(rows: Cycle[], today: string) {
             ? "Verify opening"
             : status === "Confirmed open"
               ? "Renew provider confirmation"
-              : "Check provider status, rules and cost";
-      return { x, status, next, priority, action };
+              : status === "Date uncertain"
+                ? "Verify uncertain date and terms with provider"
+                : "Check provider status, rules and cost";
+      return { x, status, next, priority, action, milestone };
     })
-    .sort((a, b) => a.priority - b.priority || a.next.localeCompare(b.next) || a.x.id.localeCompare(b.x.id));
+    .sort(
+      (a, b) =>
+        a.priority - b.priority ||
+        (a.priority === 0 ? a.milestone.day.localeCompare(b.milestone.day) : a.next.localeCompare(b.next)) ||
+        a.x.id.localeCompare(b.x.id),
+    );
 }

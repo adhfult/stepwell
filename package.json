@@ -23,6 +23,7 @@
     "planner:build": "vite build planner --outDir ../build/planner --assetsInlineLimit 0 --emptyOutDir",
     "planner": "npm run planner:build && node planner/serve.mjs",
     "planner:test": "npm run planner:offline && node --test planner/browser.test.mjs",
+    "planner:freshness": "node planner/review.mjs --sources",
     "planner:review": "node planner/review.mjs",
     "planner:embed": "npm run planner:build && node planner/portable.mjs",
     "planner:offline": "npm run planner:embed && npm run planner:review"

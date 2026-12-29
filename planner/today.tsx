@@ -1,4 +1,4 @@
-import { cycles, cycleStatus, cycleReview } from "../src/lib/planner/cycles";
+import { cycles, cycleStatus, nextDate, cycleReview } from "../src/lib/planner/cycles";
 import { useState } from "react";
 import { challenges } from "../src/lib/planner/challenges";
 import { subjectProgress } from "../src/lib/planner/requirements";
@@ -230,7 +230,7 @@ export function Plan(props: Props) {
   const savedPrograms = programs.filter((x) => s.saved.includes(x.id));
   const savedCycles = cycles
     .filter((x) => s.saved.includes(x.id))
-    .sort((a, b) => (a.deadline || a.event).localeCompare(b.deadline || b.event));
+    .sort((a, b) => nextDate(a, today).day.localeCompare(nextDate(b, today).day));
   const savedChallenges = challenges.filter((x) => s.saved.includes(x.id));
   const items = [
     ...programs.map((x) => ({ ...x, link: "#Programs/", status: x.school })),
@@ -329,8 +329,7 @@ export function Plan(props: Props) {
           <div key={x.id} className="history">
             <a href={"#Opportunities/" + x.id}>{x.title}</a>
             <p>
-              {cycleStatus(x, today)} · {x.deadline ? "Listed deadline " + x.deadline : "Event " + x.event} ·{" "}
-              {x.provider}
+              {cycleStatus(x, today)} · {nextDate(x, today).kind} {nextDate(x, today).day} · {x.provider}
             </p>
             <p>Check entry rules and availability with the provider. Application fee · {x.fee}</p>
             <SourceCheck item={cycleReview(x, s, today)} {...props} />

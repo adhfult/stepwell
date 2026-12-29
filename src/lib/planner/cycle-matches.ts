@@ -1,4 +1,4 @@
-import { type Cycle, cycleReview, cycleStatus } from "./cycles";
+import { type Cycle, isCurrent, nextDate, cycleReview, cycleStatus } from "./cycles";
 import { type Student } from "./model";
 import { rank } from "./paths";
 import { days } from "./matches";
@@ -15,7 +15,8 @@ export function cycleMatcher(s: Student, today: string) {
     const conflicts: string[] = [];
     const notes: string[] = [];
     const home = !!p.state && x.states.includes(p.state);
-    const near = days(today, x.deadline || x.event);
+    const next = nextDate(x, today);
+    const near = days(today, next.day);
     const free = x.fee === "No fee advertised" || x.fee.startsWith("Directory lists free");
     let score = 0;
     if (x.localOnly && !p.state) notes.push("Confirm local eligibility");
@@ -71,9 +72,13 @@ export function cycleMatcher(s: Student, today: string) {
     if (!x.grades.length) notes.push("Confirm grade rules");
     if (status === "Confirmed open") score += 5;
     if (status === "Signup advertised") score += 2;
-    if (near >= 0 && near <= 14) score += 2;
-    const suggested = !conflicts.length && personalSignal && score >= 4;
-    return { x, status, home, free, review, score, reasons, conflicts, notes, suggested };
+    if (status === "Date uncertain") {
+      notes.push("Confirm the date before planning");
+      score -= 10;
+    } else if (near >= 0 && near <= 14) score += 2;
+    const suggested =
+      isCurrent(status) && x.status !== "Uncorroborated" && !conflicts.length && personalSignal && score >= 4;
+    return { x, status, next, home, free, review, score, reasons, conflicts, notes, suggested } as const;
   };
 }
 export type CycleFit = ReturnType<ReturnType<typeof cycleMatcher>>;
@@ -81,6 +86,6 @@ export function byFit(a: CycleFit, b: CycleFit) {
   return (
     Number(!!a.conflicts.length) - Number(!!b.conflicts.length) ||
     b.score - a.score ||
-    (a.x.deadline || a.x.event).localeCompare(b.x.deadline || b.x.event)
+    a.next.day.localeCompare(b.next.day)
   );
 }

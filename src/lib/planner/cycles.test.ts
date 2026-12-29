@@ -1,5 +1,6 @@
+import { cycleMatcher } from "./cycle-matches";
 import { describe, it, expect } from "vitest";
-import { cycles, readCycles, cycleStatus, inCycle, datedRows } from "./cycles";
+import { cycles, readCycles, cycleStatus, inCycle, datedRows, nextDate, reviewBy, reviewQueue } from "./cycles";
 import { candidates } from "./week";
 import { samples } from "./model";
 import { allRecords } from "./catalog";
@@ -7,15 +8,23 @@ import csv from "../../../data/discovery/cycles.csv?raw";
 const today = "2026-12-29";
 const row = cycles.find((x) => x.id === "cycle-carnegie-mellon-ai-scholars")!;
 describe("current-cycle dates and evidence", () => {
-  it("requires dated evidence and a distinct URL and ID for each new listing", () => {
+  it("requires dated evidence and distinct links from the historical catalog", () => {
     const urls = new Set(allRecords.map((r) => r.url));
     expect(cycles.length).toBeGreaterThanOrEqual(109);
     for (const x of cycles) {
       expect(urls.has(x.url)).toBe(false);
-      urls.add(x.url);
+
       expect(x.evidence.every((url) => url.startsWith("https://"))).toBe(true);
       expect(x.id.length).toBeLessThanOrEqual(160);
     }
+  });
+  it("allows reusing a provider page for a new season while rejecting overlapping windows", () => {
+    const [header, first] = csv.split("\n");
+    const newId = "second-season" + first.slice(first.indexOf(","));
+    const read = (second: string) => readCycles([header, first, second].join("\n"));
+    expect(() => read(newId)).toThrow("Overlapping");
+    const later = newId.replace("2026-12-29,,2027-03-11", "2027-12-29,,2028-03-11");
+    expect(read(later)).toHaveLength(2);
   });
   it("keeps announced future starts and expired deadlines out of current dates", () => {
     const x = { ...row, opens: "2027-01-04", deadline: "2027-01-31" };
@@ -52,5 +61,62 @@ describe("current-cycle dates and evidence", () => {
     const ids = cycles.map((x) => x.id);
     expect(candidates({ ...samples[0], saved: ids }, today).some((t) => ids.includes(t.id))).toBe(false);
     expect(datedRows(today).every((x) => inCycle(x, today))).toBe(true);
+  });
+});
+
+describe("Multistage dates and evidence", () => {
+  const early = {
+    ...row,
+    earlyDate: "2027-01-10",
+    earlyKind: "Early application",
+    deadline: "2027-03-14",
+    deadlineKind: "Final application",
+  };
+  it("starts the review 14 days ahead and rolls forward only after the early cutoff", () => {
+    expect(reviewBy(early)).toBe("2026-12-27");
+    expect(reviewQueue([early], today)[0].priority).toBe(0);
+    expect(nextDate(early, "2027-01-10")).toEqual({ day: "2027-01-10", kind: "Early application" });
+    expect(nextDate(early, "2027-01-11")).toEqual({ day: "2027-03-14", kind: "Final application" });
+    expect(reviewQueue([early], "2027-01-11")[0].priority).toBe(2);
+  });
+  it("rejects missing labels, missing cutoffs and reversed dates", () => {
+    const [header, first] = csv.split("\n");
+    const prefix = first.split(",").slice(0, -3).join(",");
+    for (const extra of ["2027-01-01,,Final", ",Early,Final", "2027-03-12,Early,Final"]) {
+      expect(() => readCycles(header + "\n" + prefix + "," + extra)).toThrow();
+    }
+    expect(() => readCycles(header + "\n" + first.replace("2027-03-11", ""))).toThrow();
+  });
+  it("exposes uncertain leads for inspection only, even with matching preferences", () => {
+    const x = {
+      ...early,
+      subject: "Engineering" as const,
+      grades: [],
+      states: [],
+      localOnly: false,
+      format: "online" as const,
+    };
+    const fit = cycleMatcher(
+      { ...samples[0], profile: { ...samples[0].profile, interests: ["Engineering"], limits: ["Remote study"] } },
+      today,
+    );
+    expect(fit(x).suggested).toBe(true);
+    const unsure = { ...x, status: "Uncorroborated" as const };
+    expect(inCycle(unsure, today)).toBe(true);
+    expect(fit(unsure).suggested).toBe(false);
+    expect(fit({ ...x, deadline: "2026-12-28", earlyDate: "", earlyKind: "" }).suggested).toBe(false);
+    expect(fit({ ...x, opens: "2027-01-01" }).suggested).toBe(false);
+  });
+  it("does not promise availability throughout the final calendar day", () => {
+    const x = {
+      ...row,
+      source: "provider" as const,
+      status: "Confirmed open" as const,
+      sourceDate: today,
+      deadline: "2026-12-30",
+    };
+    expect(cycleStatus(x, today)).toBe("Confirmed open");
+    expect(cycleStatus(x, x.deadline)).toBe("Check availability");
+    expect(cycleStatus(x, "2026-12-31")).toBe("Deadline passed");
   });
 });

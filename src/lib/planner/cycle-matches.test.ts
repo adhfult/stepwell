@@ -93,15 +93,41 @@ describe("Freshness review", () => {
     expect(reviewQueue([stale], day)[0].priority).toBe(0);
   });
   it("rejects invalid tags and local requirements without a state", () => {
-    const [header, first] = csv.split("\n");
-    const update = (value: string) =>
-      readCycles(header + "\n" + first.slice(0, first.lastIndexOf(",") + 1) + value);
-    expect(() => update("other")).toThrow();
-    for (const key of ["states", "grades", "localOnly"]) {
-      const bad =
-        first.slice(0, first.lastIndexOf("Reported") + 8) +
-        { states: ",,XX,,", grades: ",13,,,", localOnly: ",,,yes," }[key];
-      expect(() => readCycles(header + "\n" + bad)).toThrow();
+    const header = csv.split("\n")[0];
+    const row: Record<string, string> = {
+      id: "test",
+      title: "Example",
+      provider: "School",
+      type: "Research",
+      subject: "General",
+      location: "US",
+      eligibility: "Grades 9–12",
+      url: "https://example.org",
+      source: "cs",
+      sourceDate: day,
+      checked: day,
+      deadline: "2027-01-12",
+      fee: "Unverified",
+      cost: "Unknown",
+      status: "Reported",
+    };
+    const parse = (fields: Record<string, string>) =>
+      readCycles(
+        header +
+          "\n" +
+          header
+            .split(",")
+            .map((key) => fields[key] ?? "")
+            .join(","),
+      );
+    expect(parse(row)).toHaveLength(1);
+    for (const invalid of [
+      { format: "other" },
+      { states: "XX" },
+      { grades: "13" },
+      { localOnly: "yes" },
+    ] as Record<string, string>[]) {
+      expect(() => parse({ ...row, ...invalid })).toThrow();
     }
   });
 });

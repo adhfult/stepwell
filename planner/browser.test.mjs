@@ -414,7 +414,8 @@ test("local planner in Chromium", async (t) => {
     assert.equal(await page.locator("article").count(), 0);
     await button("Show all current dates").click();
     await page.getByLabel("Order dated opportunities").selectOption("Earliest date");
-    assert.match(await page.locator("article").first().innerText(), /2027-01-01/);
+    assert.match(await page.locator("article").first().innerText(), /2026-12-31/);
+    assert.match(await page.locator("article").first().innerText(), /2027-01-19/);
   });
   await t.test("bad local data is recoverable without displaying it", async () => {
     await navigate("Today");

@@ -1,6 +1,8 @@
-// Generate a fresh queue from local public records. This never reads a student
-// plan, contacts a website, changes source data or claims to verify a deadline.
-import { mkdir, writeFile } from "node:fs/promises";
+// Generate a fresh queue from local public records. Only --sources queries GitHub.
+// Neither mode reads student plans or changes catalog data.
+import { appendFile, mkdir, writeFile } from "node:fs/promises";
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
 import { createServer } from "vite";
 
 const server = await createServer({
@@ -11,10 +13,11 @@ const server = await createServer({
 try {
   const load = (path) => server.ssrLoadModule("/src/lib/" + path + ".ts");
   const { matches, localDay, days, plus } = await load("planner/matches");
-  const { cycles, reviewQueue } = await load("planner/cycles");
+  const { cycles, sources, reviewQueue } = await load("planner/cycles");
   const { blank } = await load("planner/model");
   const { FILES } = await load("scholarships/local");
-  const day = process.argv[2] ?? localDay();
+  const withSources = process.argv[2] === "--sources";
+  const day = process.argv[withSources ? 3 : 2] ?? localDay();
   if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || plus(day, 0) !== day) throw Error("Use YYYY-MM-DD");
   const baseline = blank();
   // Review the senior cutoff and the conditional home-school window.
@@ -89,7 +92,12 @@ try {
       "Review by",
       "Action",
       "Listing",
+      "Next date",
+      "Date type",
       "Opening",
+      "Earlier date",
+      "Earlier cutoff type",
+      "Cutoff type",
       "Cutoff",
       "Event",
       "Status",
@@ -103,13 +111,18 @@ try {
       "ID",
     ],
   ];
-  for (const { x, status, next, priority, action } of queue) {
+  for (const { x, status, next, priority, action, milestone } of queue) {
     audit.push([
       ["Check now", "Within two weeks", "Monitor", "Ended"][priority],
       priority === 3 ? "" : priority === 0 ? day : next,
       action,
       x.title,
+      priority === 3 ? "" : milestone.day,
+      priority === 3 ? "" : milestone.kind,
       x.opens,
+      x.earlyDate,
+      x.earlyKind,
+      x.deadlineKind || (x.deadline ? "Deadline" : ""),
       x.deadline,
       x.event,
       status,
@@ -127,8 +140,15 @@ try {
       "Cycle review",
       x.type,
       x.title,
-      x.deadline && x.deadline >= day ? x.deadline : "",
-      x.deadline ? "Listed deadline " + x.deadline : "Event starts " + x.event + " · No deadline supplied",
+      priority === 3 ? "" : milestone.day,
+      [
+        x.earlyDate && x.earlyKind + " " + x.earlyDate,
+        x.deadline
+          ? (x.deadlineKind || "Listed deadline") + " " + x.deadline
+          : "Event starts " + x.event + " · No deadline supplied",
+      ]
+        .filter(Boolean)
+        .join(" · "),
       x.checked,
       days(x.checked, day),
       status,
@@ -158,6 +178,21 @@ try {
   console.log(
     `Review queue for ${day} • ${rows.length + cycles.length} sources • ${rows.filter((x) => x.stage === "High school" && rank(x) === 0).length} high school dates within 30 days. See build/Stepwell-review.csv.`,
   );
+  if (withSources) {
+    const { sourceAudit } = await load("planner/source-audit");
+    const git = promisify(execFile);
+    const report = await sourceAudit(sources, queue, day, async (repo) => {
+      const { stdout } = await git("git", ["ls-remote", "--exit-code", repo + ".git", "HEAD"], {
+        timeout: 15000,
+        env: { ...process.env, GIT_TERMINAL_PROMPT: "0" },
+      });
+      return stdout.split(/\s/)[0];
+    });
+    await writeFile("build/Stepwell-freshness.md", report.markdown);
+    if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY, report.markdown);
+    for (const row of report.results) console.log(row.repo, row.status);
+    if (report.results.some((row) => row.status !== "Unchanged")) process.exitCode = 1;
+  }
 } finally {
   await server.close();
 }
