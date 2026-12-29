@@ -13,6 +13,7 @@ import { Opportunities, Directory } from "./opportunities";
 import "@fontsource-variable/atkinson-hyperlegible-next";
 import "@fontsource-variable/bricolage-grotesque";
 import "./style.css";
+import "./profile.css";
 
 const key = "stepwell.planner.2";
 function load() {

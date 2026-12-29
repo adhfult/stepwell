@@ -1,3 +1,4 @@
+import { directions } from "../src/lib/planner/directions";
 import { datedRows, programTypes } from "../src/lib/planner/cycles";
 import { useState } from "react";
 import { fields, states } from "../src/lib/planner/model";
@@ -13,6 +14,7 @@ const study = [
   "Biology, chemistry and communication",
   "Studio art, visual storytelling and critique",
   "Geometry, technical drawing and shop safety",
+  ...directions.map(d=>d.career[2]),
 ];
 const checks = {
   "Bachelor’s":

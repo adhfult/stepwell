@@ -1,3 +1,5 @@
+import { directions } from "./directions";
+import { plans, strengths, experiences, values } from "./aspirations";
 import { z } from "zod";
 import { COURSE_TYPES, DEFAULT_WEIGHTS, GRADES } from "../gpa/gpa";
 
@@ -8,6 +10,7 @@ export const fields = [
   "Health",
   "Design",
   "Skilled trades",
+  ...directions.map((d) => d.field),
 ] as const;
 export type Field = (typeof fields)[number];
 export const routes = ["Undecided", "Bachelor’s", "Associate", "Certificate", "Apprenticeship"] as const;
@@ -88,27 +91,56 @@ export const academics = z
     message: "Use a target of 4 or lower on the unweighted scale.",
   });
 export type RecordBook = z.infer<typeof academics>;
-export const profile = z.object({
-  name: z.string().trim().max(28),
-  grade: z.number().int().min(9).max(12),
-  year: z.number().int().min(2026).max(2100),
-  state: z.enum(["", ...states]),
-  school: z.enum(schools),
-  route: z.enum(routes),
-  interests: z.array(z.enum(fields)).max(fields.length),
-  limits: z.array(z.enum(constraints)).max(constraints.length),
-  budget: z.number().int().min(0).max(1000000).optional(),
-  minutes: z.number().int().min(5).max(180),
-  strength: z.enum(["Unsure", "Math", "Science", "Communication", "Making things", "Organization"]),
-  age: z.enum(["Skip", "Under 15", "15", "16–17", "18+"]),
-});
+const picks = <T extends readonly string[]>(options: T) =>
+  z
+    .array(z.enum(options))
+    .max(options.length)
+    .refine((items) => new Set(items).size === items.length)
+    .default([]);
+export const ageRanges = ["Skip", "Under 15", "15", "16–17", "18+"] as const;
+export const profile = z
+  .object({
+    name: z.string().trim().max(28),
+    grade: z.number().int().min(9).max(12),
+    year: z.number().int().min(2026).max(2100),
+    state: z.enum(["", ...states]),
+    school: z.enum(schools),
+    route: z.enum(routes),
+    interests: picks(fields),
+    focus: z.enum(fields).optional(),
+    limits: z.array(z.enum(constraints)).max(constraints.length),
+    budget: z.number().int().min(0).max(1000000).optional(),
+    minutes: z.number().int().min(5).max(180),
+    goal: z.string().trim().max(120).default(""),
+    nextStep: z.string().trim().max(90).default(""),
+    plan: z.enum(plans).default("Still exploring"),
+    values: picks(values),
+    experiences: picks(experiences),
+    strengths: picks(strengths),
+    strength: z.enum(["Unsure", ...strengths]).optional(),
+    age: z.enum(ageRanges),
+  })
+  .transform(({ strength, ...p }) => ({
+    ...p,
+    focus: p.focus && p.interests.includes(p.focus) ? p.focus : undefined,
+    // Read older single-strength plans without changing quiz answers or bookmarks.
+    strengths: !p.strengths.length && strength && strength !== "Unsure" ? [strength] : p.strengths,
+  }));
 export type Profile = z.infer<typeof profile>;
 export const outcome = z.enum(["done", "later", "dismiss", "swap"]);
 export type Outcome = z.infer<typeof outcome>;
 export const student = z.object({
   profile,
   book: academics,
-  answers: z.array(z.number().int().min(-1).max(5)).max(8),
+  answers: z
+    .array(
+      z
+        .number()
+        .int()
+        .min(-1)
+        .max(fields.length - 1),
+    )
+    .max(8),
   saved: z.array(z.string().max(160)).max(750),
   sourceChecks: z
     .record(
@@ -138,9 +170,15 @@ export function blank(now = new Date()): Student {
       school: "Skip",
       route: "Undecided",
       interests: [],
+      focus: undefined,
       limits: [],
       minutes: 45,
-      strength: "Unsure",
+      goal: "",
+      nextStep: "",
+      plan: "Still exploring",
+      values: [],
+      strengths: [],
+      experiences: [],
       age: "Skip",
     },
     book: { courses: [], weights: DEFAULT_WEIGHTS, target: 3.5, scale: "unweighted", required: 0, weeklyLimit: 0 },
@@ -183,7 +221,11 @@ export const samples = [
       state: "IL",
       school: "Public",
       age: "16–17",
-      strength: "Math",
+      strengths: ["Math", "Organization"],
+      plan: "Start a business",
+      goal: "Build an affordable way for local shops to track inventory.",
+      values: ["Discovery"],
+      experiences: ["Internship", "Competition"],
       route: "Bachelor’s",
       interests: ["Data & analytics", "Business", "Engineering"],
       limits: ["Lower costs"],
@@ -210,7 +252,9 @@ export const samples = [
       state: "OH",
       age: "15",
       route: "Apprenticeship",
-      strength: "Making things",
+      strengths: ["Making things"],
+      plan: "Train in a trade",
+      goal: "Earn while I learn to repair electrical systems.",
       interests: ["Skilled trades", "Engineering"],
       limits: ["Stay in state", "Flexible hours"],
       minutes: 20,
@@ -229,7 +273,9 @@ export const samples = [
       year: 2027,
       state: "IL",
       age: "18+",
-      strength: "Science",
+      strengths: ["Science"],
+      plan: "Go to college",
+      goal: "Help patients understand their care.",
       route: "Associate",
       interests: ["Health", "Design"],
       limits: ["Remote study", "Lower costs"],

@@ -1,3 +1,4 @@
+import { directions } from "./directions";
 import { commitments } from "./commitments";
 import { records, laterRecords, earlyGuidance, ruleFor, participationCovered } from "./catalog";
 import { calculate } from "./academic";
@@ -121,7 +122,17 @@ const all = [...records, ...laterRecords].map((x) => {
         ? [i]
         : [],
     );
-  return { x, rule, subjects, laterStage: !x.stages.includes("high_school") };
+  const additional = directions.filter(
+    (d) =>
+      d.topics.test(x.title + " " + evidence) ||
+      ("rules" in x && d.codes.some((code) => x.rules.fields.includes(code))),
+  );
+  return {
+    x,
+    rule,
+    subjects: [...subjects, ...additional.map((d) => fields.indexOf(d.field))],
+    laterStage: !x.stages.includes("high_school"),
+  };
 });
 export function matches(s: Student, today: string, includeLater = false) {
   const p = s.profile,

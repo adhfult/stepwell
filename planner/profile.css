@@ -1,0 +1,206 @@
+.profileGrid {
+  display: grid;
+  align-items: start;
+  gap: 0 24px;
+}
+.profileGrid > *,
+.profileGrid .stack,
+.profileGrid .stack > * {
+  min-width: 0;
+}
+.profileGrid h2 {
+  margin: 0;
+  font-size: 25px;
+}
+.profileSections .sheet {
+  padding: clamp(16px, 3vw, 28px);
+  gap: 18px;
+}
+.profileSections .note {
+  margin-top: -10px;
+}
+.profileSections .row {
+  gap: 8px;
+}
+.profileSections .choice {
+  border-radius: 7px;
+  padding: 8px 12px;
+  font-size: 16px;
+}
+.profileSections .choice:has(:checked),
+.interestTiles label:has(:checked) {
+  background: #d9eeea;
+  color: #064f55;
+  border-color: var(--water);
+  box-shadow: inset 0 0 0 1px var(--water);
+}
+.profileSections input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+}
+.interestTiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+.interestTiles label {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fff;
+  font-size: 16px;
+  line-height: 1.15;
+  padding: 12px;
+  cursor: pointer;
+}
+.interestTiles label:hover,
+.profileSections .choice:hover {
+  border-color: var(--water);
+}
+.interestTiles label:focus-within {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+.interestTiles input {
+  position: absolute;
+  top: 13px;
+  right: 12px;
+}
+.interestTiles svg {
+  color: var(--water);
+}
+.profileBadge {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--water) url("./landscape.svg") right bottom / auto 52px no-repeat;
+  padding: 20px 18px 54px;
+  color: white;
+  font-size: 15px;
+}
+.profileBadge h2 {
+  margin-bottom: 4px;
+  font-size: 28px;
+}
+.profileMonogram {
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 54px;
+  height: 54px;
+  background: var(--gold);
+  color: var(--ink);
+  font:
+    750 27px "Bricolage Grotesque Variable",
+    sans-serif;
+}
+.profilePreview .stack {
+  gap: 16px;
+}
+.previewLabel {
+  font-size: 13px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--water);
+}
+.profilePreview h3 {
+  margin-top: 4px;
+}
+.profilePreview ol {
+  margin: 0;
+  padding-left: 22px;
+}
+.profilePreview li {
+  margin-top: 10px;
+}
+.profilePreview li::marker {
+  color: var(--water);
+  font-weight: bold;
+}
+.previewStep {
+  background: #fff3c9;
+  border-left: 4px solid var(--gold);
+  padding: 12px 14px;
+  font-size: 16px;
+}
+.profilePreview .check {
+  line-height: 1.2;
+  font-size: 16px;
+}
+.profilePreview .check + p {
+  margin-top: 6px;
+}
+.quizGrid {
+  display: grid;
+  gap: 10px;
+  margin: 24px 0;
+}
+@media (min-width: 580px) {
+  .interestTiles,
+  .quizGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 900px) {
+  .profileGrid {
+    grid-template-columns: minmax(0, 1fr) 334px;
+  }
+  .profilePreview {
+    position: sticky;
+    top: 12px;
+  }
+}
+@media (max-width: 579px) {
+  .quizGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .quizGrid button {
+    padding: 10px;
+    font-size: 16px;
+  }
+}
+.profileSections textarea {
+  display: block;
+  box-sizing: border-box;
+  font: inherit;
+  font-weight: 400;
+  padding: 8px 12px;
+  width: 100%;
+  margin-top: 4px;
+  border: 1px solid var(--strong);
+  border-radius: 2px;
+  background: white;
+  color: inherit;
+  line-height: 1.35;
+  resize: vertical;
+}
+.profileSections textarea:focus-visible,
+.profilePreview:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+.jumpPreview {
+  display: none;
+  background: white;
+  border-radius: 6px;
+  margin-bottom: 14px;
+}
+@media (max-width: 899px), (max-height: 820px) {
+  .jumpPreview {
+    display: inline-flex;
+  }
+}
+@media (min-width: 900px) and (max-height: 820px) {
+  .profilePreview {
+    position: static;
+  }
+}
+.profilePreview {
+  scroll-margin: 16px;
+}

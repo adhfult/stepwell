@@ -30,7 +30,7 @@ export function Quiz({ s, update }: Props) {
       </div>
       <progress value={index + 1} max="8" aria-label="Question progress" />
       <h1 tabIndex={-1}>{index === 7 ? "Which experiment would you actually try?" : scenarios[index][0]}</h1>
-      <div className="stack">
+      <div className={index === 7 ? "stack" : "quizGrid"}>
         {options.map((n) => (
           <button key={n} className="outline answer" onClick={() => next(n)}>
             {index === 7 ? trials[n] : scenarios[index][n + 1]}
@@ -73,9 +73,10 @@ export function Explore({ s }: Props) {
       <details>
         <summary>How these paths are chosen</summary>
         <p>
-          Each interest adds three points to its field, each answer adds two and a matching strength adds one. Ties
-          follow profile list order. If we lack evidence, we show an example to explore. The last question uses
-          your first seven answers.
+          Each interest adds three points and each matching answer adds two. A related value and a matching
+          strength each add one point per field. Your chosen focus always comes first. Ties follow the field order
+          on your profile. Paths without matching evidence are labeled as examples. Question eight uses your
+          profile and first seven answers.
         </p>
       </details>
       {rank(s).map((path, i) => (

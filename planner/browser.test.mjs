@@ -443,6 +443,51 @@ test("local planner in Chromium", async (t) => {
     assert.match(await unavailable.innerText(), /administration/);
     assert.doesNotMatch(await unavailable.innerText(), /2027-01-08/);
   });
+  await t.test(
+    "custom goals, pinned paths and strengths persist and changing a step resets its completion",
+    async () => {
+      await navigate("Start");
+      await page.getByLabel(/Nickname/).fill("Jo");
+      await page
+        .getByRole("combobox", { name: "After high school", exact: true })
+        .selectOption("Create or perform");
+      await page.getByLabel("A goal in your own words").fill("Play in a jazz ensemble");
+      await page.getByLabel("My first step this week").fill("Plan a short audition");
+      for (const label of [
+        "Business",
+        "Music & performing arts",
+        "Performing",
+        "Writing",
+        "Creativity",
+        "Workshop",
+      ]) {
+        await page.getByRole("checkbox", { name: label, exact: true }).check();
+      }
+      await page.getByLabel("Show this interest first").selectOption("Music & performing arts");
+      const preview = page.getByRole("complementary", { name: "Preview and save" });
+      assert.match(await preview.locator("li").first().innerText(), /Live performance/);
+      await button("Create my plan").click();
+      await page.getByText("Play in a jazz ensemble").waitFor();
+      await page.getByRole("checkbox", { name: "Complete task, Plan a short audition" }).check();
+      await page.reload();
+      await navigate("Profile");
+      assert.equal(await page.getByLabel("Show this interest first").inputValue(), "Music & performing arts");
+      assert.equal(await page.getByLabel("Performing", { exact: true }).isChecked(), true);
+      await page.getByLabel("My first step this week").fill("Find an open mic");
+      await button("Save profile").click();
+      assert.equal(
+        await page.getByRole("checkbox", { name: "Complete task, Find an open mic" }).isChecked(),
+        false,
+      );
+      await navigate("Explore");
+      assert.match(await page.locator("article h2").first().innerText(), /Live performance/);
+      await page.getByRole("link", { name: "Find music & performing arts programs" }).click();
+      await page.getByRole("heading", { name: "Theatre", exact: true }).waitFor();
+      await navigate("Profile");
+      await page.getByLabel("Music & performing arts", { exact: true }).uncheck();
+      assert.equal(await page.getByLabel("Show this interest first").inputValue(), "");
+    },
+  );
   await t.test("bad local data is recoverable without displaying it", async () => {
     await navigate("Today");
     await page.evaluate(() => localStorage.setItem("stepwell.planner.2", "bad payload"));

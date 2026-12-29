@@ -150,6 +150,13 @@ export function Today({ s, update, today }: Props) {
             )}
             <a href="#GPA">Cumulative GPA calculator</a>
           </section>
+          {p.goal && (
+            <section className="sheet">
+              <h2>My goal</h2>
+              <p>{p.goal}</p>
+              <a href="#Profile/ambitions">Edit my goal</a>
+            </section>
+          )}
           <section className="sheet direction">
             <h2>{top.score ? "Top path" : "Your interests"}</h2>
             {top.score ? (

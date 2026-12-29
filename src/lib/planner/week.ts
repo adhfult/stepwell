@@ -1,3 +1,4 @@
+import { nextMoves } from "./aspirations";
 import { subjectProgress } from "./requirements";
 import { calculate, fmt } from "./academic";
 import { matches, monday, days, plus } from "./matches";
@@ -24,6 +25,19 @@ export function candidates(s: Student, today: string) {
     p = s.profile;
   const tasks: Task[] = [];
   const top = rank(s)[0];
+  if (p.nextStep || p.plan !== "Still exploring" || p.goal) {
+    tasks.push({
+      id: p.nextStep ? "personal-step" : "direction-" + p.plan,
+      title: p.nextStep || nextMoves[p.plan],
+      why: p.nextStep
+        ? "You chose this step. Spend five minutes getting started."
+        : "From your profile · " + (p.plan === "Still exploring" ? "Your personal goal" : p.plan),
+      minutes: 5,
+      priority: p.nextStep ? 97 : 86,
+      to: "Profile",
+      anchor: "ambitions",
+    });
+  }
   const gaps = subjectProgress(s.book).rows.filter((x) => x.remaining !== null && x.remaining > 0);
   for (const { subject, remaining } of gaps)
     tasks.push({

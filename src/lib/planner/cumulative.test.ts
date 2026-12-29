@@ -78,7 +78,7 @@ describe("cumulative GPA", () => {
 describe("expanded discovery", () => {
   it("covers every state with unique, savable programs and matching school references", () => {
     const rows = matchPrograms(samples[0]);
-    expect(rows).toHaveLength(82);
+    expect(rows).toHaveLength(106);
     expect(new Set(rows.map((r) => r.id)).size).toEqual(rows.length);
     expect(states.every((st) => rows.some((r) => r.location === st))).toBe(true);
     expect(rows.every((r) => r.id.length <= 100)).toBe(true);

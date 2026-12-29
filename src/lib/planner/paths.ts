@@ -1,7 +1,8 @@
+import { directions } from "./directions";
 import { campusPrograms } from "./campusPrograms";
 import { fields, type Student, type Field, type Profile } from "./model";
 
-export const scenarios = [
+const originalScenarios = [
   [
     "Which club project sounds best?",
     "Analyze game stats",
@@ -66,6 +67,7 @@ export const scenarios = [
     "Physical work",
   ],
 ] as const;
+export const scenarios = originalScenarios.map((row, i) => [...row, ...directions.map((d) => d.quiz[i])]);
 export const trials = [
   "Chart a week of fictional sales and find the busiest day.",
   "Sketch a one-page budget for a school store.",
@@ -73,6 +75,7 @@ export const trials = [
   "Turn a public health fact sheet into three plain sentences.",
   "Redesign a confusing school sign on paper.",
   "Draw a parts list for a small bookshelf.",
+  ...directions.map((d) => d.trial),
 ];
 const careers = [
   [
@@ -129,18 +132,35 @@ const careers = [
     "construction-and-extraction/electricians",
     "Making things",
   ],
-];
+  ...directions.map((d) => d.career),
+] as const;
+const motivations: Record<Profile["values"][number], Field[]> = {
+  Creativity: ["Design", "Music & performing arts", "Writing & media", "Architecture", "Food & hospitality"],
+  "Helping people": ["Health", "Education", "Psychology", "Public service"],
+  Discovery: ["Science & research", "Data & analytics", "Psychology", "Engineering"],
+  "Hands-on work": ["Skilled trades", "Agriculture & animals", "Food & hospitality", "Engineering"],
+  Leadership: ["Business", "Sports & fitness", "Public service"],
+  "Protecting nature": ["Environment", "Agriculture & animals", "Science & research"],
+  Fairness: ["Law & policy", "Public service", "Education"],
+  Teamwork: ["Sports & fitness", "Music & performing arts", "Health", "Business"],
+};
 export function rank({ profile: p, answers }: Student) {
   return fields
     .map((field, i) => {
       const [name, role, courses, training, caution, slug, strength] = careers[i];
       const reasons: string[] = [];
       let score = 0;
+      if (p.focus === field) reasons.push("Your chosen focus");
       if (p.interests.includes(field)) {
         score += 3;
         reasons.push("Interest in " + field.toLowerCase());
       }
-      if (p.strength === strength) {
+      const motivation = p.values.find((v) => motivations[v].includes(field));
+      if (motivation) {
+        score++;
+        reasons.push("You value " + motivation.toLowerCase());
+      }
+      if (p.strengths.includes(strength)) {
         score++;
         reasons.push("Strength in " + strength.toLowerCase());
       }
@@ -163,7 +183,7 @@ export function rank({ profile: p, answers }: Student) {
         score,
       };
     })
-    .sort((a, b) => b.score - a.score)
+    .sort((a, b) => Number(b.field === p.focus) - Number(a.field === p.focus) || b.score - a.score)
     .slice(0, 3);
 }
 export type Program = {
@@ -281,9 +301,10 @@ export const programs: Program[] = [
     focus: "Search for paid local training with an employer. This directory does not guarantee an opening.",
   },
   ...campusPrograms,
+  ...directions.flatMap((d) => d.programs.map(([title, path, focus]) => illinois(title, path, focus, d.field))),
 ];
 // A subject keyword is only a prompt to explore. It cannot satisfy a prerequisite.
-const subjects: Record<Field, RegExp> = {
+const subjects: Partial<Record<Field, RegExp>> = {
   "Data & analytics": /\b(statistics|stats|algebra|calculus|data science)\b/i,
   Business: /\b(economics|business|finance|accounting|marketing)\b/i,
   Engineering: /\b(physics|computer science|programming|robotics|engineering)\b/i,
@@ -302,11 +323,18 @@ export function matchPrograms(s: Student) {
       const fit = top.findIndex((x) => program.fields.includes(x.field) && x.score > 0);
       if (fit >= 0) {
         score += 6 - fit;
+        if (top[fit].field === p.focus) {
+          score += 3;
+          reasons.push("Your chosen focus");
+        }
         reasons.push("Related to " + top[fit].name.toLowerCase());
+      } else if (program.fields.some((f) => p.interests.includes(f))) {
+        score += 3;
+        reasons.push("Matches another interest you chose");
       } else gaps.push("Outside your strongest interests");
-      const related = s.book.courses.find(
-        (c) => c.grade && /^[AB]/.test(c.grade) && subjects[program.fields[0]].test(c.name),
-      );
+      const topic = program.fields[0];
+      const pattern = subjects[topic] ?? directions.find((d) => d.field === topic)?.courses;
+      const related = s.book.courses.find((c) => c.grade && /^[AB]/.test(c.grade) && pattern?.test(c.name));
       if (related) {
         score += 2;
         reasons.push("Builds on your " + related.grade + " in " + related.name);

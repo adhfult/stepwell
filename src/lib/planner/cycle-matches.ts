@@ -1,3 +1,4 @@
+import { directions } from "./directions";
 import { type Cycle, isCurrent, nextDate, cycleReview, cycleStatus } from "./cycles";
 import { type Student } from "./model";
 import { rank } from "./paths";
@@ -33,6 +34,24 @@ export function cycleMatcher(s: Student, today: string) {
         reasons.push("Related to " + path.name.toLowerCase());
         score += 4;
       }
+    }
+    const extra = directions.find(
+      (d) => d.field !== x.subject && p.interests.includes(d.field) && d.topics.test(x.title),
+    );
+    if (extra) {
+      reasons.push(extra.field + " in the listing title");
+      score += 4;
+    }
+    if (
+      p.focus &&
+      (p.focus === x.subject || directions.some((d) => d.field === p.focus && d.topics.test(x.title)))
+    ) {
+      reasons.push("Your chosen focus");
+      score += 3;
+    }
+    if (p.experiences.includes(x.type)) {
+      reasons.push(x.type + " on your wish list");
+      score += 4;
     }
     if (home) {
       reasons.push("Listed in " + p.state);

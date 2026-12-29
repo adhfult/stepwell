@@ -7,7 +7,9 @@ TypeScript.
 
 ## Local student planner
 
-Run `npm ci` and `npm run planner` with Node 24 to try the standalone MVP on port 4174. Open `/gpa` for the cumulative calculator and target-grade solver. Compare 82 program examples, explore 18 competition leads and plan up to three weekly actions. Browse 302 historical high school opportunities, 92 later-stage references, 206 scholarship directories and 3,814 college listings. Verify dates and eligibility at each provider. No account or Supabase configuration is needed for this local version.
+Run `npm ci` and `npm run planner` with Node 24 to try the standalone MVP on port 4174. Open `/gpa` for the cumulative calculator and target-grade solver. Compare 106 program examples, explore 18 competition leads and plan up to three weekly actions. Browse 302 historical high school opportunities, 92 later-stage references, 206 scholarship directories and 3,814 college listings. Verify dates and eligibility at each provider. No account or Supabase configuration is needed for this local version.
+
+Open **Profile** to combine interests across 18 fields, choose a focus, add strengths and values, and preview your paths. A goal in your own words appears on Today. You can add your own first step or explore a suggestion for your plans after high school.
 
 Use **Opportunities → This cycle** to compare current leads by profile fit or date. **Confirmed open** filters for recently verified provider windows. The December 29 reviews cover [114 directory leads](data/discovery/directory-review-2026-12-29.md) and [18 earlier checks](data/discovery/provider-review-2026-12-29.md). Availability changes with the local calendar. Use `npm run planner:review` for the offline provider review queue. Run `npm run planner:freshness` to compare the five saved source revisions with GitHub and generate a linked report. Run `npm run planner:providers` to check provider links and modification dates. GitHub Actions checks a rotating batch daily. See the [availability and fee review](data/discovery/follow-up-2026-12-29.md) and [how to maintain the current catalog](data/discovery/README.md).
 
