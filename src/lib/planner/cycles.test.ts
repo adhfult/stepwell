@@ -6,7 +6,32 @@ import { samples } from "./model";
 import { allRecords } from "./catalog";
 import csv from "../../../data/discovery/cycles.csv?raw";
 const today = "2026-12-29";
-const row = cycles.find((x) => x.id === "cycle-carnegie-mellon-ai-scholars")!;
+// Keep validation and rollover examples independent of catalog order and refreshes.
+const header = csv.split("\n")[0];
+const fields: Record<string, string> = {
+  id: "sample",
+  title: "Example",
+  provider: "College",
+  type: "Program",
+  subject: "Engineering",
+  location: "US",
+  eligibility: "Grades 9–12",
+  url: "https://example.org/",
+  source: "cs",
+  sourceDate: "2026-12-01",
+  checked: today,
+  deadline: "2027-03-11",
+  fee: "Unverified",
+  cost: "Unverified",
+  status: "Reported",
+};
+const fixture = (overrides: Record<string, string> = {}) =>
+  header
+    .split(",")
+    .map((k) => overrides[k] ?? fields[k] ?? "")
+    .join(",");
+const first = fixture();
+const row = readCycles(header + "\n" + first)[0];
 describe("current-cycle dates and evidence", () => {
   it("requires dated evidence and distinct links from the historical catalog", () => {
     const urls = new Set(allRecords.map((r) => r.url));
@@ -19,11 +44,10 @@ describe("current-cycle dates and evidence", () => {
     }
   });
   it("allows reusing a provider page for a new season while rejecting overlapping windows", () => {
-    const [header, first] = csv.split("\n");
     const newId = "second-season" + first.slice(first.indexOf(","));
     const read = (second: string) => readCycles([header, first, second].join("\n"));
     expect(() => read(newId)).toThrow("Overlapping");
-    const later = newId.replace("2026-12-29,,2027-03-11", "2027-12-29,,2028-03-11");
+    const later = fixture({ id: "second-season", checked: "2027-12-29", deadline: "2028-03-11" });
     expect(read(later)).toHaveLength(2);
   });
   it("keeps announced future starts and expired deadlines out of current dates", () => {
@@ -50,7 +74,6 @@ describe("current-cycle dates and evidence", () => {
     expect(inCycle(open, "2026-12-20")).toBe(false);
   });
   it("rejects duplicated rows, unsafe links, unsupported status claims and impossible dates", () => {
-    const [header, first] = csv.split("\n");
     const load = (r: string) => readCycles(header + "\n" + r);
     expect(() => load(first + "\n" + first)).toThrow();
     expect(() => load(first.replace("https://", "http://"))).toThrow();
@@ -79,8 +102,14 @@ describe("Multistage dates and evidence", () => {
     expect(nextDate(early, "2027-01-11")).toEqual({ day: "2027-03-14", kind: "Final application" });
     expect(reviewQueue([early], "2027-01-11")[0].priority).toBe(2);
   });
+  it("advances from early admission to aid and then final admission", () => {
+    const x = { ...early, aidDate: "2027-02-02" };
+    expect(nextDate(x, today).day).toBe(early.earlyDate);
+    expect(nextDate(x, "2027-01-11")).toEqual({ day: "2027-02-02", kind: "Financial aid" });
+    expect(nextDate(x, "2027-02-03").day).toBe(early.deadline);
+    expect(() => readCycles(header + "\n" + fixture({ aidDate: "2027-04-01" }))).toThrow();
+  });
   it("rejects missing labels, missing cutoffs and reversed dates", () => {
-    const [header, first] = csv.split("\n");
     const prefix = first.split(",").slice(0, -3).join(",");
     for (const extra of ["2027-01-01,,Final", ",Early,Final", "2027-03-12,Early,Final"]) {
       expect(() => readCycles(header + "\n" + prefix + "," + extra)).toThrow();

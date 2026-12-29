@@ -31,6 +31,11 @@ export function CycleCard({ x, ...props }: Props & { x: Cycle }) {
         fit.reasons.length > 0 && <p className="fitReason">{fit.reasons.join(" · ")}</p>
       )}
       {fit.notes.length > 0 && <p className="note">{fit.notes.join(" · ")}</p>}
+      {status === "Date uncertain" && (
+        <p className="warning">
+          The provider has not confirmed this date for the current cycle. Check before making plans.
+        </p>
+      )}
       {status === "Unavailable" && <p className="warning">{x.eligibility}</p>}
       {status !== "Unavailable" && (
         <dl className="facts">
@@ -49,6 +54,15 @@ export function CycleCard({ x, ...props }: Props & { x: Cycle }) {
               </dd>
             </div>
           )}
+          {x.aidDate && (
+            <div>
+              <dt>Financial aid</dt>
+              <dd>
+                {x.aidDate}
+                {x.aidDate < props.today && " · Passed"}
+              </dd>
+            </div>
+          )}
           <div>
             <dt>{x.deadlineKind || (directory ? "Reported deadline" : "Application deadline")}</dt>
             <dd>{x.deadline || "No cutoff listed. Check capacity before traveling."}</dd>
@@ -64,7 +78,7 @@ export function CycleCard({ x, ...props }: Props & { x: Cycle }) {
       {x.source === "provider" && active && (
         <p className="note">
           Entry fee · {x.fee === "Unverified" ? "Check with provider" : x.fee}
-          {x.cost.includes("commitment fee") && " · " + x.cost}
+          {x.costType === "charge" && " · " + x.cost}
         </p>
       )}
       {active && x.deadline && until <= 14 && (
@@ -272,6 +286,7 @@ export function CycleBrowser({ anchor, ...props }: Props & { anchor?: string }) 
                   "Date uncertain",
                   "Upcoming",
                   "Unavailable",
+                  "Closed by provider",
                   "Flagged by me",
                 ].map((k) => (
                   <option key={k}>{k}</option>
@@ -320,8 +335,8 @@ export function CycleBrowser({ anchor, ...props }: Props & { anchor?: string }) 
           </div>
           <p className="note">
             Your shortlist uses interests, quiz paths, grades, location and study preferences. It leaves out dates
-            marked uncertain by their only source. Known grade or local conflicts stay out. Unknown rules still
-            need checking. Free entry may involve program or travel costs.
+            marked uncertain and windows that have yet to open. Known grade or local conflicts stay out. Unknown
+            rules still need checking. Free entry may involve program or travel costs.
           </p>
         </details>
         {summary && <p className="note">{summary}</p>}

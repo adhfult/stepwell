@@ -360,11 +360,17 @@ test("local planner in Chromium", async (t) => {
     assert.ok((await page.locator("article").count()) >= 2);
     await button("Reset search").click();
     await page.getByLabel("Find a program or sponsor").fill("LaunchX");
-    assert.match(await page.locator("article").first().innerText(), /2027-03-04/);
+    const launch = page.locator("article").first();
+    for (const date of ["2027-01-21", "2027-03-04", "2027-03-31"])
+      assert.ok((await launch.innerText()).includes(date));
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
     await page.getByText("Filter dates and subjects").click();
     await page.getByLabel("Timing or evidence").selectOption("Confirmed open");
+    assert.match(await launch.innerText(), /Confirmed open/);
+    await page.getByLabel("Find a program or sponsor").fill("Hagan Scholarship");
     assert.equal(await page.locator("article").count(), 0);
+    await page.getByLabel("Timing or evidence").selectOption("Upcoming");
+    assert.match(await page.locator("article").first().innerText(), /2027-01-15/);
   });
   await t.test("saved counts include dates, competitions and profile matches", async () => {
     await collection.selectOption("All records");

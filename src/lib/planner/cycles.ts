@@ -67,6 +67,8 @@ const schema = z
       .default("")
       .transform((value) => (value.trim() ? value.trim().split(/\s+/) : []))
       .pipe(z.array(secure).max(5)),
+    costType: z.enum(["compensated", "covered", "charge", ""]).default(""),
+    aidDate: date.default(""),
     earlyDate: date.default(""),
     earlyKind: z.string().trim().max(70).default(""),
     deadlineKind: z.string().trim().max(70).default(""),
@@ -76,6 +78,7 @@ const schema = z
     (x) =>
       !!x.earlyKind === !!x.earlyDate &&
       (!x.earlyDate || (x.earlyDate < x.deadline && x.earlyDate >= x.opens)) &&
+      (!x.aidDate || (x.aidDate >= x.opens && x.aidDate > x.earlyDate && x.aidDate < x.deadline)) &&
       (!x.deadlineKind || !!x.deadline),
     "Earlier milestones need a label and must fall before the main deadline.",
   )
@@ -141,8 +144,8 @@ export function cycleStatus(x: Cycle, today: string) {
   if (x.deadline && x.deadline < today) return "Deadline passed";
   if (x.event && x.event <= today) return "Event started";
   if (age < 0 || age > 90 || days(x.sourceDate, today) > 120) return "Needs new evidence";
-  if (x.opens > today) return "Upcoming";
   if (x.status === "Uncorroborated") return "Date uncertain";
+  if (x.opens > today) return "Upcoming";
   if (x.status === "Confirmed open" && age <= 7 && x.deadline > today) return "Confirmed open";
   if (x.status === "Signup advertised" && age <= 30 && days(x.sourceDate, today) <= 30) return "Signup advertised";
   return "Check availability";
@@ -151,6 +154,7 @@ export function cycleStatus(x: Cycle, today: string) {
 export function nextDate(x: Cycle, today: string) {
   if (x.status === "Unavailable") return { day: "", kind: "No verified deadline" };
   if (x.earlyDate && x.earlyDate >= today) return { day: x.earlyDate, kind: x.earlyKind };
+  if (x.aidDate && x.aidDate >= today) return { day: x.aidDate, kind: "Financial aid" };
   return x.deadline
     ? { day: x.deadline, kind: x.deadlineKind || "Deadline" }
     : { day: x.event, kind: "Event starts" };
@@ -174,6 +178,7 @@ export function cycleReview(x: Cycle, s: Student, today: string) {
     x.event,
     x.sourceDate,
     x.status,
+    ...(x.aidDate ? [x.aidDate] : []),
     ...(x.earlyDate ? [x.earlyDate, x.earlyKind] : []),
     ...(x.deadlineKind ? [x.deadlineKind] : []),
   ].join("|");

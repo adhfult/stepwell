@@ -97,6 +97,7 @@ try {
       "Opening",
       "Earlier date",
       "Earlier cutoff type",
+      "Financial aid cutoff",
       "Cutoff type",
       "Cutoff",
       "Event",
@@ -122,6 +123,7 @@ try {
       x.opens,
       x.earlyDate,
       x.earlyKind,
+      x.aidDate,
       x.deadlineKind || (x.deadline ? "Deadline" : ""),
       x.deadline,
       x.event,
@@ -145,6 +147,7 @@ try {
         ? "No verified deadline"
         : [
             x.earlyDate && x.earlyKind + " " + x.earlyDate,
+            x.aidDate && "Financial aid " + x.aidDate,
             x.deadline
               ? (x.deadlineKind || "Listed deadline") + " " + x.deadline
               : "Event starts " + x.event + " · No deadline supplied",

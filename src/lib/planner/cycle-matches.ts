@@ -51,18 +51,19 @@ export function cycleMatcher(s: Student, today: string) {
       score -= 6;
     }
     if (p.limits.includes("Lower costs")) {
-      if (x.cost.startsWith("Stipend")) {
-        reasons.push("Stipend listed");
+      // An application can be free even when participation costs money.
+      if (x.costType === "compensated") {
+        reasons.push("Pay or stipend listed");
         score += 3;
-      } else if (x.cost.startsWith("Listed as free") || x.cost === "Free workshop") {
-        reasons.push("Listed as free");
+      } else if (x.costType === "charge") {
+        notes.push("Costs listed");
+        score -= 4;
+      } else if (x.costType === "covered" || (x.type === "Competition" && free)) {
+        reasons.push(x.costType === "covered" ? "Program fee covered" : "Free entry");
         score += 3;
       } else if (x.type === "Funding") {
         reasons.push("Funding option");
         score += 2;
-      } else if (x.cost.startsWith("Paid") || x.cost.startsWith("Tuition") || x.cost.includes("commitment fee")) {
-        notes.push("Costs listed");
-        score -= 4;
       }
     }
     // A convenient date or a broad grade range is insufficient on its own.

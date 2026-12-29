@@ -78,9 +78,13 @@ describe("Dated opportunity matching", () => {
 
 describe("Freshness review", () => {
   it("prioritizes expiring evidence, newly opened windows and near cutoffs ahead of archived records", () => {
-    const upcoming = { ...trade, opens: "2027-01-02", deadline: "2027-02-25" };
+    // An unconfirmed cutoff needs review sooner than a newly checked opening.
+    const report = { ...trade, status: "Reported" as const, opens: "", checked: day, sourceDate: day };
+    const upcoming = { ...report, opens: "2027-01-02", deadline: "2027-02-25" };
     const closed = { ...workshop, status: "Closed" as const };
-    const near = { ...trade, deadline: "2027-01-03" };
+    const near = { ...report, deadline: "2027-01-03" };
+    const confirmed = { ...near, source: "provider" as const, status: "Confirmed open" as const };
+    expect(reviewQueue([confirmed], day)[0]).toMatchObject({ priority: 1, next: near.deadline });
     const queue = reviewQueue([closed, upcoming, near], day);
     expect(queue.map((r) => r.priority)).toEqual([0, 1, 3]);
     expect(reviewQueue([upcoming], upcoming.opens)[0].action).toBe("Verify opening");
@@ -129,5 +133,34 @@ describe("Freshness review", () => {
     ] as Record<string, string>[]) {
       expect(() => parse({ ...row, ...invalid })).toThrow();
     }
+  });
+});
+
+describe("Provider windows and costs", () => {
+  it("separates compensation from participation charges even when applying is free", () => {
+    const s = blank();
+    s.profile.limits = ["Lower costs"];
+    const match = cycleMatcher(s, day);
+    const intern = match(cycles.find((x) => x.id === "cycle-janelia-loudoun-county-summer-internship")!);
+    expect(intern.reasons).toContain("Pay or stipend listed");
+    expect(intern.notes).not.toContain("Costs listed");
+    const camp = match(cycles.find((x) => x.title === "Rose-Hulman Operation Catapult")!);
+    expect(camp.free).toBe(true);
+    expect(camp.notes).toContain("Costs listed");
+  });
+  it("does not turn a verified cutoff or scheduled start into an open badge", () => {
+    const camp = cycles.find((x) => x.title === "Hagan Scholarship")!;
+    const confirmedDate = cycles.find((x) => x.title.includes("ExploraVision"))!;
+    expect(cycleStatus(camp, day)).toBe("Upcoming");
+    expect(cycleStatus(camp, camp.opens)).toBe("Check availability");
+    expect(cycleStatus(confirmedDate, day)).toBe("Check availability");
+    expect(confirmedDate.source).toBe("provider");
+  });
+  it("prefers the current Northeastern application to the older overview", () => {
+    const ysp = cycles.find((x) => x.id === "cycle-research-hsr-037")!;
+    expect(ysp.deadline).toBe("2027-02-17");
+    expect(ysp.url).toMatch(/ysp\/apply\/$/);
+    expect(cycleStatus(ysp, day)).toBe("Confirmed open");
+    expect(datedRows("2027-02-18")).not.toContain(ysp);
   });
 });
