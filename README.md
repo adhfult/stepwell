@@ -5,6 +5,10 @@ A free web app: interests, careers, programs, colleges, scholarships and a saved
 plan, with no ads and no selling of student data. Built with Next.js, Supabase and
 TypeScript.
 
+## Private beta
+
+The [beta guide](docs/PRIVATE_BETA.md) covers local testing, hosting choices, invite codes, feedback review and deletion. Use Node 24 and run `npm run beta:test` after installation with Chromium available. The beta uses a separate server, keeps plans in memory and accepts fixed-choice reports. Use fictional data for the trial. Hosting is a separate deployment step.
+
 ## Local student planner
 
 Run `npm ci` and `npm run planner` with Node 24 to try the standalone MVP on port 4174. Open `/gpa` for the cumulative calculator and target-grade solver. Compare 106 program examples, explore 18 competition leads and plan up to three weekly actions. Browse 302 historical high school opportunities, 92 later-stage references, 206 scholarship directories and 3,814 college listings. Verify dates and eligibility at each provider. No account or Supabase configuration is needed for this local version.

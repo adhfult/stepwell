@@ -1,3 +1,4 @@
+import { ReportListing } from "./feedback";
 import { directions } from "../src/lib/planner/directions";
 import { datedRows, programTypes } from "../src/lib/planner/cycles";
 import { useState } from "react";
@@ -61,6 +62,7 @@ function Details({ x }: { x: Option }) {
           </a>
         ))}
       </div>
+      <ReportListing id={x.id} title={x.school + " · " + x.title} />
     </details>
   );
 }

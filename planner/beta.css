@@ -1,0 +1,109 @@
+.welcome .pair {
+  margin-top: 20px;
+  align-items: stretch;
+}
+.welcome .sheet {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 0;
+  padding-bottom: 32px;
+}
+.welcome .sheet p {
+  margin-top: 0;
+}
+.welcome .button {
+  margin-top: auto;
+}
+.welcomeKicker {
+  font-size: 15px;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+.safety {
+  border-left: 4px solid var(--water);
+  margin-top: 24px;
+  padding: 4px 16px;
+}
+.safety h2 {
+  font-size: 21px;
+  margin: 0;
+}
+.safety p {
+  max-width: 85ch;
+}
+.planBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  padding: 4px 16px;
+  gap: 0 12px;
+  border-left: 4px solid var(--water);
+  background: var(--paper);
+  font-size: 15px;
+}
+.planBar.sample {
+  border-color: #c48a00;
+  background: #fff7d9;
+}
+.planBar .row {
+  gap: 0 16px;
+}
+.planBar span,
+.planBar a {
+  display: inline-block;
+  padding-block: 8px;
+}
+.planBar button,
+.reportLink {
+  color: var(--water);
+  background: transparent;
+  font-size: 15px;
+}
+dialog {
+  width: min(92%, 480px);
+  border: 0;
+  padding: clamp(18px, 4vw, 32px);
+  color: var(--ink);
+  background: var(--paper);
+  border-top: 5px solid var(--gold);
+}
+dialog::backdrop {
+  background: #132a2cb8;
+}
+dialog button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+.feedbackPreview {
+  padding: 12px;
+  background: var(--base);
+  user-select: all;
+}
+.welcomeHeader {
+  padding-block: 14px;
+}
+@media (max-width: 639px) {
+  .welcome .pair {
+    grid-template-columns: 1fr;
+  }
+}
+
+.welcomeHeader .row {
+  gap: 16px;
+  font-size: 15px;
+  color: var(--water);
+}
+@media (min-width: 640px) {
+  .welcome .hero {
+    background-size: 48% auto;
+  }
+  .welcome .hero h1 {
+    font-size: clamp(36px, 4.6vw, 52px);
+  }
+}

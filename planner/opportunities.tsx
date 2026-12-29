@@ -1,3 +1,4 @@
+import { ReportListing } from "./feedback";
 import { CycleBrowser, CycleCard } from "./cycles";
 import { allRecords, laterRecords } from "../src/lib/planner/catalog";
 import { cycles, datedRows } from "../src/lib/planner/cycles";
@@ -132,6 +133,7 @@ export function Directory({ s, today }: Props) {
           </p>
           <h2>{site.name}</h2>
           <p>{site.serves}</p>
+          <ReportListing id={site.id} title={site.name} />
           <Source href={site.url}>Scholarships at {site.name}</Source>
           <p className="note">
             Source checked {site.checked_on}.{" "}
@@ -276,6 +278,7 @@ function Listing({ x, ...props }: Props & { x: Match }) {
           ? "Older record. Recheck all details before relying on them."
           : "Confirm this cycle with the provider."}
       </p>
+      <ReportListing id={x.id} title={x.title} />
       <Source href={x.official}>Official source at {new URL(x.official).hostname}</Source>
     </article>
   );

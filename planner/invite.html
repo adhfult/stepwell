@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Private beta | Stepwell</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #e8eeec;
+        color: #132a2c;
+        font:
+          17px/1.5 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 30rem;
+        width: 92%;
+        margin: 8vh auto;
+        background: #f3f6f5;
+        border-top: 6px solid #f2c12e;
+        padding: clamp(20px, 5vw, 42px);
+        box-shadow: 0 4px 22px #132a2c0d;
+      }
+      b {
+        color: #0b5d66;
+      }
+      h1 {
+        line-height: 1.15;
+        letter-spacing: -0.04em;
+      }
+      input,
+      button {
+        width: 100%;
+        font: inherit;
+        padding: 12px;
+        border: 1px solid #51615f;
+        border-radius: 3px;
+        margin-top: 8px;
+      }
+      button {
+        cursor: pointer;
+        background: #0b5d66;
+        color: white;
+        font-weight: bold;
+        margin-top: 16px;
+      }
+      :focus-visible {
+        outline: 3px solid #132a2c;
+        outline-offset: 3px;
+      }
+      small {
+        display: block;
+        margin-top: 24px;
+        color: #51615f;
+      }
+      [role="alert"] {
+        color: #922431;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <b>Stepwell &nbsp; / &nbsp; Private beta</b>
+      <h1>Welcome to Stepwell</h1>
+      <p>
+        Enter the code from your invitation. This trial is for invited testers aged 13 and up. Use fictional
+        details only.
+      </p>
+      <!--message-->
+      <form method="post" action="/join" autocomplete="off">
+        <label
+          >Invite code<input
+            name="code"
+            type="password"
+            required
+            maxlength="128"
+            autocomplete="off"
+            spellcheck="false"
+        /></label>
+        <button>Join the beta</button>
+      </form>
+      <small
+        >We use a temporary access cookie for up to two hours. Refreshing clears your plan. On a shared device, use
+        a private window and end your session when done.</small
+      >
+    </main>
+  </body>
+</html>

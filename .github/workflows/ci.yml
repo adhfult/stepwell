@@ -39,5 +39,7 @@ jobs:
         env:
           NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
           NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ci-placeholder
+      - name: Check private beta access and feedback
+        run: node planner/beta-build.mjs && node --test planner/beta.test.mjs
       - name: Check for critical vulnerabilities
         run: npm audit --omit=dev --audit-level=critical

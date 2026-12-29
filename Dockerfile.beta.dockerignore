@@ -1,0 +1,10 @@
+**
+!package.json
+!package-lock.json
+!LICENSE
+!tsconfig.json
+!planner/
+!data/
+!src/lib/
+**/.env*
+**/*.sqlite*

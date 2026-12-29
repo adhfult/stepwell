@@ -62,14 +62,6 @@ export function Today({ s, update, today }: Props) {
           </p>
         </div>
       </div>
-      {s.demo && (
-        <div className="demo between">
-          <span>
-            Sample plan for {p.name}, class of {p.year}
-          </span>
-          <a href="#Start">Create my own plan</a>
-        </div>
-      )}
       <div className="columns">
         <section className="sheet tasks">
           <div className="between">

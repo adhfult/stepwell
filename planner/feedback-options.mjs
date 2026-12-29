@@ -1,0 +1,30 @@
+// Shared allowlists. Reports never take a URL, free text, or any planner state.
+export const areas = {
+  Welcome: "Getting started",
+  Today: "Today",
+  Academics: "GPA & grades",
+  Explore: "Explore",
+  Quiz: "Interest quiz",
+  Programs: "Programs",
+  Opportunities: "Opportunities",
+  Directory: "Scholarship directories",
+  Colleges: "Colleges",
+  Plan: "My plan",
+  Profile: "Profile",
+  Start: "New plan",
+  Privacy: "Privacy",
+  Terms: "Terms",
+  Unknown: "Navigation",
+};
+export const issues = [
+  "I didn’t know what to do next",
+  "Something didn’t work",
+  "A result looked wrong",
+  "Hard to read or use",
+  "A listing was outdated",
+  "Wrong deadline",
+  "Wrong cost or fee",
+  "Wrong eligibility",
+  "Broken link",
+  "This helped me decide",
+];

@@ -2,7 +2,7 @@
 
 ## Use the single file
 
-Download `Stepwell.html` and open it in a modern browser that permits local HTML. It includes the app, demonstration records, artwork and fonts. It starts with a fictional profile. No student data is embedded in the file when you use it. Browser storage on file URLs varies and can change when you rename or move the file. Use the server below for a stable storage origin or on managed browsers that block local files.
+Download `Stepwell.html` and open it in a modern browser that permits local HTML. It includes the app, demonstration records, artwork and fonts. On first use, choose Jordan’s fictional plan or create a blank plan. No student data is embedded in the file when you use it. Browser storage on file URLs varies and can change when you rename or move the file. Use the server below for a stable storage origin or on managed browsers that block local files.
 
 To rebuild the portable file after installing dependencies, run `npm run planner:offline`. The output is `build/Stepwell.html`.
 
@@ -18,6 +18,10 @@ npm run planner
 Open http://127.0.0.1:4174 in the same machine’s browser. Stop with Ctrl+C. The command builds the TypeScript client and starts a loopback-only static server. Rerun it after edits. No Supabase instance, login, API keys, system fonts or data imports are needed. Access to provider websites is only needed when following their links.
 
 In the full repository, `npm run dev` and `npm run build` also embed the planner. Without Supabase credentials, public planner routes serve it automatically. With a configured backend, use `/local-planner` to open the separate browser-only plan. Restart after editing the standalone planner. The earlier browser prototype stays in `prototype/` with separate storage. Nothing imports an old student record automatically.
+
+## Private trial and feedback
+
+Use the [private beta guide](../docs/PRIVATE_BETA.md) to run the invite-only version with in-memory plans. In the beta, **Feedback** sends only the selected issue, page and optional public listing ID after confirmation. On a local or offline copy, **Copy summary** prepares text you can share privately. Nothing is sent. **Privacy & data** explains browser storage and lets you clear the plan. Delete exports separately.
 
 ## Personalize your profile
 
@@ -48,7 +52,7 @@ See the [data access and refresh guide](../docs/PLANNER_DATA_ACCESS.md) for evid
 
 ## Ten-minute walkthrough
 
-1. Open **Today**. Jordan is a fictional Illinois junior in the class of 2028 who enjoys STEM and business. Choose **Create my own plan** for a clean start or use **Profile** to load another example.
+1. Choose **Explore Jordan’s sample** to open **Today**. Jordan is a fictional Illinois junior in the class of 2028 who enjoys STEM and business. Choose **Create my own plan** for a clean start or use **Profile** to load another example.
 2. Under **GPA & grades**, Jordan has six completed credits and three planned credits. A 3.60 unweighted goal requires a 3.80 average. Change Chemistry from a B estimate to an A to move the forecast from 3.56 to 3.67. Try changing the school’s AP bonus and switching to weighted GPA. Save before leaving.
 3. Under **Explore**, try the eight questions. The final choice adapts to the top three paths. Review the evidence, a tradeoff, course ideas and a short experiment. Skip questions freely.
 4. Under **Programs**, **Top matches** shows up to eight ranked examples for your current search. Choose **All programs** to search the full list. Save two options. In **My plan**, compare your estimates after grants and scholarships using the same year and expenses. Blank means unknown. Entering an optional annual budget in **Profile** changes the fit reasons. Removing a bookmark leaves its estimate available if you save the program again. Choose **Find more colleges and campus scholarships** to search campus websites by name or domain.

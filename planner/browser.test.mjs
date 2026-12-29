@@ -13,7 +13,8 @@ test("local planner in Chromium", async (t) => {
   const base = "http://127.0.0.1:" + server.address().port;
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || "/usr/bin/chromium" });
   t.after(() => browser.close());
-  const page = await browser.newPage();
+  const context = await browser.newContext();
+  const page = await context.newPage();
   // Evaluate a known application cycle. Separate unit tests advance through expiry.
   await page.clock.setFixedTime(new Date("2026-12-29T12:00:00Z"));
   page.setDefaultTimeout(6000);
@@ -42,6 +43,7 @@ test("local planner in Chromium", async (t) => {
       await page.setViewportSize({ width, height: 850 });
       const issues = [];
       for (const hash of [
+        "Welcome",
         "Today",
         "Academics",
         "Explore",
@@ -56,7 +58,10 @@ test("local planner in Chromium", async (t) => {
         "Privacy",
         "Terms",
       ]) {
-        await navigate(hash);
+        if (hash === "Welcome") {
+          await page.goto(base);
+          await page.getByText("Plan your next step", { exact: true }).waitFor();
+        } else await navigate(hash);
         assert.equal(await page.locator("h1").count(), 1, hash);
         await page.evaluate(() => document.fonts.ready);
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
@@ -103,7 +108,7 @@ test("local planner in Chromium", async (t) => {
     await collection.selectOption("Profile matches");
     const item = page.locator("article").first();
     const title = await item.locator("h2").innerText();
-    await item.locator("button").click();
+    await item.getByRole("button", { name: "Save", exact: true }).click();
     await navigate("Plan");
     await page.getByText("Record a personal source check").first().click();
     await button("Changed or unavailable").first().click();
@@ -124,7 +129,7 @@ test("local planner in Chromium", async (t) => {
     await navigate("Programs");
     const item = page.locator("article").first();
     const title = await item.locator("h2").innerText();
-    await item.locator("button").click();
+    await item.getByRole("button", { name: "Save", exact: true }).click();
     await navigate("Plan");
     await page.getByLabel("Estimated annual net cost ($)").fill("12500");
     await button("Update cost").click();
@@ -155,7 +160,7 @@ test("local planner in Chromium", async (t) => {
     await item.locator("summary").click();
     assert.match(await item.innerText(), /Ohio high school students/);
     const title = await item.locator("h2").innerText();
-    await item.locator("button").click();
+    await item.getByRole("button", { name: "Save", exact: true }).click();
     await navigate("Plan");
     await page.getByRole("link", { name: title, exact: true }).click();
     await page.waitForURL("**/#Opportunities/oh-high-school-tech-internship");
@@ -192,7 +197,7 @@ test("local planner in Chromium", async (t) => {
     const grant = page.locator("#us-teach-grant");
     assert.match(await grant.innerText(), /loan with interest/);
     const title = await grant.locator("h2").innerText();
-    await grant.locator("button").click();
+    await grant.getByRole("button", { name: "Save", exact: true }).click();
     await navigate("Plan");
     await page.getByRole("link", { name: title, exact: true }).click();
     await page.waitForURL("**/#Opportunities/us-teach-grant");
@@ -273,10 +278,15 @@ test("local planner in Chromium", async (t) => {
     await page.getByText(/Snoozed on/).waitFor();
     await navigate("Profile");
     assert.equal(await page.evaluate(() => localStorage.length), 1);
+    const second = await page.context().newPage();
+    await second.goto(base);
+    await second.getByText("Your week, Taylor").waitFor();
     page.once("dialog", (dialog) => dialog.accept());
     await button("Clear planner data").click();
     await page.waitForURL("**/#Today");
     assert.equal(await page.evaluate(() => localStorage.length + sessionStorage.length), 0);
+    await second.getByText("Explore Jordan’s sample").waitFor({ timeout: 5000 });
+    await second.close();
   });
   await t.test("calculator, saved history, navigation and reset on a phone", async () => {
     await page.setViewportSize({ width: 320, height: 760 });
@@ -326,7 +336,7 @@ test("local planner in Chromium", async (t) => {
     assert.equal(await page.getByRole("combobox", { name: "Subject", exact: true }).inputValue(), "Engineering");
     await collection.selectOption("Competitions");
     await page.getByLabel("Search opportunities").fill("Wharton");
-    await page.locator("article").getByRole("button").click();
+    await page.locator("article").getByRole("button", { name: "Save", exact: true }).click();
     await navigate("Plan");
     await page.getByRole("link", { name: /Wharton Global/ }).click();
     await page.waitForURL("**/#Opportunities/challenge-wharton");
@@ -352,7 +362,7 @@ test("local planner in Chromium", async (t) => {
     assert.match(await chicago.innerText(), /Ages 13–18/);
     assert.match(await chicago.innerText(), /Hack Club explicitly offers free signup/);
     assert.match(await chicago.innerText(), /Reviewed 2026-12-29/);
-    await chicago.getByRole("button").click();
+    await chicago.getByRole("button", { name: "Save", exact: true }).click();
     await navigate("Plan");
     await page.getByRole("link", { name: /Cocoa website workshop/ }).click();
     await page.reload();
@@ -522,6 +532,12 @@ test("portable HTML works offline without a server", async (t) => {
     if (m.type() === "error") errors.push(m.text());
   });
   await page.goto(url);
+  await page.getByText("Explore Jordan’s sample").click();
+  await page.getByRole("button", { name: "Feedback" }).click();
+  await page.getByLabel("What happened?").selectOption("Something didn’t work");
+  await page.getByRole("button", { name: "Copy summary" }).waitFor();
+  assert.equal(await page.getByRole("button", { name: "Send feedback" }).count(), 0);
+  await page.keyboard.press("Escape");
   await page.getByText("Your week, Jordan").waitFor();
   await page.getByText("Create my own plan").click();
   await page.getByLabel(/Nickname/).fill("Kai");

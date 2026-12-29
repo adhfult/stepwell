@@ -1,0 +1,21 @@
+FROM node:24-bookworm-slim AS builder
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN --mount=type=secret,id=npm_ca \
+    if [ -f /run/secrets/npm_ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/npm_ca; fi && \
+    npm ci --ignore-scripts --no-audit --no-fund
+COPY LICENSE tsconfig.json ./
+COPY data ./data
+COPY planner ./planner
+COPY src/lib ./src/lib
+RUN npm run beta:build
+
+FROM node:24-bookworm-slim
+WORKDIR /app
+COPY --from=builder /app/build/beta.html /app/build/beta-ids.json ./build/
+COPY --from=builder /app/planner/beta-server.mjs /app/planner/beta-store.mjs /app/planner/invite.html /app/planner/feedback-options.mjs ./planner/
+RUN mkdir /reports && chown node:node /reports && chmod 700 /reports
+ENV PORT=3000 BETA_DATA_DIR=/reports
+USER node
+EXPOSE 3000
+CMD ["node", "planner/beta-server.mjs"]

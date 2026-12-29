@@ -1,3 +1,4 @@
+import { ReportListing } from "./feedback";
 import { useMemo, useState } from "react";
 import { cycles, cycleStatus, isCurrent, inCycle, programTypes, type Cycle } from "../src/lib/planner/cycles";
 import { byFit, cycleMatcher, type CycleFit } from "../src/lib/planner/cycle-matches";
@@ -145,6 +146,7 @@ export function CycleCard({ x, ...props }: Props & { x: Cycle }) {
               </Source>
             ))}
         </div>
+        <ReportListing id={x.id} title={x.title} />
       </details>
       <Source href={x.url}>Check with {x.provider}</Source>
       {(fit.review.review || props.s.saved.includes(x.id)) && <SourceCheck item={fit.review} {...props} />}

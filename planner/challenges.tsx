@@ -1,3 +1,4 @@
+import { ReportListing } from "./feedback";
 import { challengeMatches } from "../src/lib/planner/challenges";
 import { Save, Source, type Props } from "./ui";
 
@@ -50,6 +51,7 @@ export function ChallengeCards({ rows, ...props }: Props & { rows: ReturnType<ty
             <b>Try it first</b> · {x.trial}
           </p>
           <p className="note">Deadline, application fee and current availability unverified.</p>
+          <ReportListing id={x.id} title={x.title} />
           <Source href={x.url}>Check with {x.organizer}</Source>
         </article>
       ))}

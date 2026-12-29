@@ -1,3 +1,4 @@
+import { betaSeconds } from "./feedback";
 import { useRef, useState } from "react";
 import {
   blank,
@@ -16,7 +17,13 @@ import { rank } from "../src/lib/planner/paths";
 import { Choices, Title, navigate, type Props } from "./ui";
 import { InterestPicker } from "./interest-picker";
 
-export function ProfileForm({ s, update, fresh, remember }: Props & { fresh: boolean; remember: boolean }) {
+export function ProfileForm({
+  s,
+  update,
+  fresh,
+  remember,
+  cancel,
+}: Props & { fresh: boolean; remember: boolean; cancel: string }) {
   const [p, set] = useState<Profile>(() => (fresh ? blank().profile : s.profile));
   const preview = useRef<HTMLElement>(null);
   const [error, warn] = useState("");
@@ -49,7 +56,13 @@ export function ProfileForm({ s, update, fresh, remember }: Props & { fresh: boo
   }
   return (
     <>
-      <Title description="Shape your plan around what you want to do. You can change any of this later.">
+      <Title
+        description={
+          betaSeconds
+            ? "Use a fictional nickname, interests and goals for the beta."
+            : "Use a nickname and leave out personal details. You can change your choices later."
+        }
+      >
         {fresh ? "Make your own plan" : "Your profile"}
       </Title>
       <form
@@ -269,20 +282,24 @@ export function ProfileForm({ s, update, fresh, remember }: Props & { fresh: boo
               <b>First step idea</b>
               <p>{p.nextStep.trim() || nextMoves[p.plan]}</p>
             </div>
-            <div>
-              <label className="check">
-                <input type="checkbox" checked={persist} onChange={(e) => keep(e.target.checked)} />
-                Remember this plan on this browser
-              </label>
-              <p className="note">
-                Leave unchecked to keep this plan in this tab only. Anyone sharing your browser profile can read
-                saved plans and grades.
-              </p>
-            </div>
+            {betaSeconds ? (
+              <p className="note">Use fictional details. Refreshing or ending the session clears this plan.</p>
+            ) : (
+              <div>
+                <label className="check">
+                  <input type="checkbox" checked={persist} onChange={(e) => keep(e.target.checked)} />
+                  Remember this plan on this browser
+                </label>
+                <p className="note">
+                  Only remember a plan on a private device. Anyone using this browser can read it. Even unchecked,
+                  tabs may be restored. Clear planner data before leaving.
+                </p>
+              </div>
+            )}
             {error && <p role="alert">{error}</p>}
             <div className="row">
               <button>{fresh ? "Create my plan" : "Save profile"}</button>
-              <a href="#Today">Cancel</a>
+              <a href={cancel}>Cancel</a>
             </div>
           </div>
         </aside>
@@ -313,7 +330,11 @@ export function ProfileForm({ s, update, fresh, remember }: Props & { fresh: boo
           <button
             className="danger"
             onClick={() => {
-              if (confirm("Erase your planner data from this browser and return to the demo?")) {
+              if (
+                confirm(
+                  "Erase the plan and return to the fictional sample? Exported files must be deleted separately.",
+                )
+              ) {
                 update(samples[0], false);
                 navigate("Today");
               }
