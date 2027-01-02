@@ -5,6 +5,7 @@
   "sponsor": "Mississippi Office of Student Financial Aid",
   "sponsor_type": "state",
   "url": "https://www.msfinancialaid.org/programs/help-higher-ed-legislative-plan/",
+  "application_fee_cents": null,
   "award": {
    "min": null,
    "max": null,
@@ -36,6 +37,7 @@
   "sponsor": "Mississippi Office of Student Financial Aid",
   "sponsor_type": "state",
   "url": "https://www.msfinancialaid.org/programs/mtag-mississippi-tuition-assistance-grant/",
+  "application_fee_cents": null,
   "award": {
    "min": null,
    "max": 1000,
@@ -68,6 +70,7 @@
   "sponsor": "Mississippi Office of Student Financial Aid",
   "sponsor_type": "state",
   "url": "https://www.msfinancialaid.org/programs/mesg-mississippi-eminent-scholars-grant/",
+  "application_fee_cents": null,
   "award": {
    "min": null,
    "max": 2500,
@@ -100,6 +103,7 @@
   "sponsor": "Mississippi Office of Student Financial Aid",
   "sponsor_type": "state",
   "url": "https://www.msfinancialaid.org/programs/faith-scholarship/",
+  "application_fee_cents": null,
   "award": {
    "min": null,
    "max": null,
@@ -132,6 +136,7 @@
   "sponsor": "Mississippi Office of Student Financial Aid",
   "sponsor_type": "state",
   "url": "https://www.msfinancialaid.org/programs/upskill/",
+  "application_fee_cents": null,
   "award": {
    "min": null,
    "max": null,

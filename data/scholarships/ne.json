@@ -5,6 +5,7 @@
   "sponsor": "Nebraska Coordinating Commission for Postsecondary Education",
   "sponsor_type": "state",
   "url": "https://ccpe.nebraska.gov/nebraska-opportunity-grant-nog",
+  "application_fee_cents": null,
   "award": {
    "min": null,
    "max": null,
@@ -36,6 +37,7 @@
   "sponsor": "Nebraska Coordinating Commission for Postsecondary Education",
   "sponsor_type": "state",
   "url": "https://ccpe.nebraska.gov/access-college-early-ace-scholarship-program",
+  "application_fee_cents": null,
   "award": {
    "min": null,
    "max": null,
@@ -67,6 +69,7 @@
   "sponsor": "Nebraska Coordinating Commission for Postsecondary Education",
   "sponsor_type": "state",
   "url": "https://ccpe.nebraska.gov/ne-career-scholarship-community-colleges",
+  "application_fee_cents": null,
   "award": {
    "min": null,
    "max": 15000,
@@ -112,6 +115,7 @@
   "sponsor": "Nebraska Coordinating Commission for Postsecondary Education",
   "sponsor_type": "state",
   "url": "https://ccpe.nebraska.gov/gap",
+  "application_fee_cents": null,
   "award": {
    "min": null,
    "max": null,

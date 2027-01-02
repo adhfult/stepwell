@@ -5,6 +5,7 @@
     "sponsor": "Idaho State Board of Education",
     "sponsor_type": "state",
     "url": "https://nextsteps.idaho.gov/scholarship-idaho/idaho-opportunity-scholarship",
+    "application_fee_cents": 0,
     "award": {
       "min": null,
       "max": 3500,
@@ -37,6 +38,7 @@
     "sponsor": "Idaho State Board of Education",
     "sponsor_type": "state",
     "url": "https://nextsteps.idaho.gov/scholarship-idaho/idaho-opportunity-scholarship-for-adult-learners",
+    "application_fee_cents": 0,
     "award": {
       "min": null,
       "max": 3500,
@@ -68,6 +70,7 @@
     "sponsor": "Idaho Workforce Development Council",
     "sponsor_type": "state",
     "url": "https://nextsteps.idaho.gov/launch",
+    "application_fee_cents": 0,
     "award": {
       "min": null,
       "max": 8000,
@@ -99,6 +102,7 @@
     "sponsor": "Idaho State Board of Education",
     "sponsor_type": "state",
     "url": "https://nextsteps.idaho.gov/scholarship-idaho/armed-forces-and-pso-dependent-scholarship",
+    "application_fee_cents": 0,
     "award": {
       "min": null,
       "max": null,

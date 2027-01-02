@@ -1,6 +1,6 @@
 import { WeeklyActions } from "@/components/weekly-actions";
 import { weeklyActions } from "@/lib/plan/weekly";
-import { FeeFlag } from "@/components/fee-flag";
+import { ScholarshipFee } from "@/components/scholarship-fee";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { buttonClass } from "@/components/button-styles";
@@ -190,7 +190,7 @@ function YearSection({
             <p className="text-sm text-muted">Saved scholarship</p>
             <h3 className="font-bold">{s.live?.title ?? s.title}</h3>
             {s.live ? <Deadline s={s.live} today={today} /> : <p className="mt-1 text-muted">No longer listed</p>}
-            {s.live && <FeeFlag cents={s.live.application_fee_cents} />}
+            {s.live && <ScholarshipFee id={s.id} cents={s.live.application_fee_cents} />}
             {s.live && (
               <p className="mt-1">
                 <a href={s.live.url}>Apply on the official site ({domainOf(s.live.url)})</a>

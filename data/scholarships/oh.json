@@ -5,6 +5,7 @@
     "sponsor": "Ohio Department of Higher Education",
     "sponsor_type": "state",
     "url": "https://highered.ohio.gov/students/pay-for-college/ohio-grants-scholarships/ocog/ocog",
+    "application_fee_cents": 0,
     "award": {
       "min": null,
       "max": 5000,
@@ -37,6 +38,7 @@
     "sponsor": "Ohio Department of Higher Education",
     "sponsor_type": "state",
     "url": "https://highered.ohio.gov/students/pay-for-college/ohio-grants-scholarships/gms",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": 5000,
@@ -68,6 +70,7 @@
     "sponsor": "Ohio Department of Higher Education",
     "sponsor_type": "state",
     "url": "https://highered.ohio.gov/students/pay-for-college/ohio-grants-scholarships/choose-ohio-first/cof",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,
@@ -108,6 +111,7 @@
     "sponsor": "Ohio Department of Higher Education",
     "sponsor_type": "state",
     "url": "https://highered.ohio.gov/students/pay-for-college/ohio-grants-scholarships/owrg/owrg",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": 6000,
@@ -139,6 +143,7 @@
     "sponsor": "Ohio Department of Higher Education",
     "sponsor_type": "state",
     "url": "https://highered.ohio.gov/educators/financial-aid/sgs/wos/wos",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,

@@ -5,6 +5,7 @@
     "sponsor": "Indiana Commission for Higher Education",
     "sponsor_type": "state",
     "url": "https://learnmoreindiana.org/scholars/",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,
@@ -36,6 +37,7 @@
     "sponsor": "Indiana Commission for Higher Education",
     "sponsor_type": "state",
     "url": "https://www.in.gov/che/state-financial-aid/state-financial-aid-by-program/frank-obannon-grant",
+    "application_fee_cents": 0,
     "award": {
       "min": null,
       "max": null,
@@ -68,6 +70,7 @@
     "sponsor": "Indiana Commission for Higher Education",
     "sponsor_type": "state",
     "url": "https://www.in.gov/che/state-financial-aid/state-financial-aid-by-program/workforce-ready-grant",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,
@@ -107,6 +110,7 @@
     "sponsor": "Indiana Commission for Higher Education",
     "sponsor_type": "state",
     "url": "https://www.in.gov/che/state-financial-aid/state-financial-aid-by-program/adult-student-grant",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": 2000,
@@ -137,6 +141,7 @@
     "sponsor": "Indiana Commission for Higher Education",
     "sponsor_type": "state",
     "url": "https://www.in.gov/che/state-financial-aid/state-financial-aid-by-program/mitch-daniels-early-graduation-scholarship",
+    "application_fee_cents": null,
     "award": {
       "min": 4000,
       "max": 4000,
@@ -168,6 +173,7 @@
     "sponsor": "Indiana Commission for Higher Education",
     "sponsor_type": "state",
     "url": "https://www.in.gov/che/state-financial-aid/state-financial-aid-by-program/student-teaching-scholarship-for-high-need-fields",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": 4000,

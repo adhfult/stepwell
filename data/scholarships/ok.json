@@ -5,6 +5,7 @@
     "sponsor": "Oklahoma State Regents for Higher Education",
     "sponsor_type": "state",
     "url": "https://okpromise.org/application-requirements/",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,
@@ -36,6 +37,7 @@
     "sponsor": "Oklahoma State Regents for Higher Education",
     "sponsor_type": "state",
     "url": "https://www.okcollegestart.org/Financial_Aid_Planning/Oklahoma_Grants/Oklahoma_Tuition_Aid_Grant.aspx",
+    "application_fee_cents": 0,
     "award": {
       "min": null,
       "max": 3000,
@@ -66,7 +68,8 @@
     "title": "Oklahoma Rising Scholars Award",
     "sponsor": "Oklahoma State Regents for Higher Education",
     "sponsor_type": "state",
-    "url": "https://www.okcollegestart.org/Financial_Aid_Planning/Scholarships/Academic_Scholarships/Academic_Scholars_Program.aspx",
+    "url": "https://www.okcollegestart.org/Financial_Aid_Planning/Scholarships/Academic_Scholarships/Oklahoma_Rising_Scholars_Award.aspx",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,
@@ -97,6 +100,7 @@
     "sponsor": "Oklahoma State Regents for Higher Education",
     "sponsor_type": "state",
     "url": "https://www.okcollegestart.org/Financial_Aid_Planning/Scholarships/Career_Scholarships/Inspired_to_Teach.aspx",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": 2500,
@@ -129,6 +133,7 @@
     "sponsor": "Oklahoma State Regents for Higher Education",
     "sponsor_type": "state",
     "url": "https://www.okcollegestart.org/Financial_Aid_Planning/Scholarships/Scholarship_Workforce_Ready.aspx",
+    "application_fee_cents": null,
     "award": {
       "min": 3000,
       "max": 7000,

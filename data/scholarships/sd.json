@@ -5,6 +5,7 @@
     "sponsor": "South Dakota Board of Regents",
     "sponsor_type": "state",
     "url": "https://tdx.sdbor.edu/TDClient/33/Portal/KB/ArticleDet?ID=287",
+    "application_fee_cents": null,
     "award": {
       "min": 1500,
       "max": 3000,
@@ -37,6 +38,7 @@
     "sponsor": "South Dakota Board of Regents",
     "sponsor_type": "state",
     "url": "https://tdx.sdbor.edu/TDClient/33/Portal/KB/ArticleDet?ID=252",
+    "application_fee_cents": null,
     "award": {
       "min": 1500,
       "max": 1500,
@@ -67,6 +69,7 @@
     "sponsor": "South Dakota Board of Regents",
     "sponsor_type": "state",
     "url": "https://tdx.sdbor.edu/TDClient/33/Portal/KB/ArticleDet?ID=311",
+    "application_fee_cents": 0,
     "award": {
       "min": 500,
       "max": 2000,

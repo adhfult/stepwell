@@ -5,6 +5,7 @@
     "sponsor": "University of Hawaii Community Colleges",
     "sponsor_type": "state",
     "url": "https://uhcc.hawaii.edu/admissions/hawaii-promise.php",
+    "application_fee_cents": 0,
     "award": {
       "min": null,
       "max": null,
@@ -37,6 +38,7 @@
     "sponsor": "University of Hawaii",
     "sponsor_type": "state",
     "url": "https://manoa.hawaii.edu/fas/types-of-aid/scholarships/financial-aid-scholarships/",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": 2000,

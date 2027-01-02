@@ -5,6 +5,7 @@
     "sponsor": "Kansas Board of Regents",
     "sponsor_type": "state",
     "url": "https://www.kansasregents.gov/students/student_financial_aid/scholarships_and_grants",
+    "application_fee_cents": null,
     "award": {
       "min": 100,
       "max": 10000,
@@ -36,6 +37,7 @@
     "sponsor": "Kansas Board of Regents",
     "sponsor_type": "state",
     "url": "https://www.kansasregents.gov/students/student_financial_aid/scholarships_and_grants",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": 1000,
@@ -68,6 +70,7 @@
     "sponsor": "Kansas Board of Regents",
     "sponsor_type": "state",
     "url": "https://www.kansasregents.gov/students/student_financial_aid/scholarships_and_grants",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": 1850,

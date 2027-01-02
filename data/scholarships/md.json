@@ -5,6 +5,7 @@
   "sponsor": "Maryland Higher Education Commission",
   "sponsor_type": "state",
   "url": "https://mhec.maryland.gov/preparing/Pages/FinancialAid/ProgramDescriptions/prog_gagrant.aspx",
+  "application_fee_cents": 0,
   "award": {
    "min": 100,
    "max": 18000,
@@ -37,6 +38,7 @@
   "sponsor": "Maryland Higher Education Commission",
   "sponsor_type": "state",
   "url": "https://mhec.maryland.gov/preparing/Pages/FinancialAid/ProgramDescriptions/prog_ea.aspx",
+  "application_fee_cents": 0,
   "award": {
    "min": 400,
    "max": 3000,
@@ -69,6 +71,7 @@
   "sponsor": "Maryland Higher Education Commission",
   "sponsor_type": "state",
   "url": "https://mhec.maryland.gov/preparing/Pages/FinancialAid/ProgramDescriptions/prog_MDCommunityCollegePromiseScholarship.aspx",
+  "application_fee_cents": null,
   "award": {
    "min": null,
    "max": 5000,
@@ -101,6 +104,7 @@
   "sponsor": "Maryland Higher Education Commission",
   "sponsor_type": "state",
   "url": "https://mhec.maryland.gov/preparing/Pages/FinancialAid/ProgramDescriptions/prog_2_plus_2.aspx",
+  "application_fee_cents": null,
   "award": {
    "min": 1000,
    "max": 2000,
@@ -132,6 +136,7 @@
   "sponsor": "Maryland Higher Education Commission",
   "sponsor_type": "state",
   "url": "https://mhec.maryland.gov/preparing/Pages/FinancialAid/ProgramDescriptions/prog_senatorial.aspx",
+  "application_fee_cents": null,
   "award": {
    "min": 400,
    "max": 14086,
@@ -164,6 +169,7 @@
   "sponsor": "Maryland Higher Education Commission",
   "sponsor_type": "state",
   "url": "https://mhec.maryland.gov/preparing/Pages/FinancialAid/ProgramDescriptions/prog_delegate.aspx",
+  "application_fee_cents": null,
   "award": {
    "min": 200,
    "max": 14086,

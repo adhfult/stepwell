@@ -5,6 +5,7 @@
     "sponsor": "Finance Authority of Maine (FAME)",
     "sponsor_type": "state",
     "url": "https://www.famemaine.com/affording-education/pay-for-school/maine-grant-tuition-programs/maine-state-grant-program/",
+    "application_fee_cents": 0,
     "award": {
       "min": null,
       "max": 2500,
@@ -36,6 +37,7 @@
     "sponsor": "Maine Community College System",
     "sponsor_type": "state",
     "url": "https://www.mccs.me.edu/free-college/",
+    "application_fee_cents": 0,
     "award": {
       "min": null,
       "max": null,
@@ -67,6 +69,7 @@
     "sponsor": "Finance Authority of Maine (FAME)",
     "sponsor_type": "state",
     "url": "https://www.famemaine.com/affording-education/pay-for-school/maine-grant-tuition-programs/tuition-waiver-program/",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,
@@ -98,6 +101,7 @@
     "sponsor": "Finance Authority of Maine (FAME)",
     "sponsor_type": "state",
     "url": "https://www.famemaine.com/affording-education/pay-for-school/maine-grant-tuition-programs/doctors-for-maines-future-scholarship/",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": 25000,

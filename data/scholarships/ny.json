@@ -5,6 +5,7 @@
     "sponsor": "NYS Higher Education Services Corporation (HESC)",
     "sponsor_type": "state",
     "url": "https://hesc.ny.gov/find-aid/nys-grants-scholarships/tuition-assistance-program-tap",
+    "application_fee_cents": null,
     "award": {
       "min": 1000,
       "max": 5665,
@@ -38,6 +39,7 @@
     "sponsor": "NYS Higher Education Services Corporation (HESC)",
     "sponsor_type": "state",
     "url": "https://hesc.ny.gov/find-aid/nys-grants-scholarships/part-time-tuition-assistance-program-tap",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,
@@ -70,6 +72,7 @@
     "sponsor": "NYS Higher Education Services Corporation (HESC)",
     "sponsor_type": "state",
     "url": "https://hesc.ny.gov/find-aid/nys-grants-scholarships/excelsior-scholarship-program",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,
@@ -101,6 +104,7 @@
     "sponsor": "NYS Higher Education Services Corporation (HESC)",
     "sponsor_type": "state",
     "url": "https://hesc.ny.gov/find-aid/nys-grants-scholarships/enhanced-tuition-award-eta",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": 6000,
@@ -132,6 +136,7 @@
     "sponsor": "NYS Higher Education Services Corporation (HESC)",
     "sponsor_type": "state",
     "url": "https://hesc.ny.gov/SAE",
+    "application_fee_cents": null,
     "award": {
       "min": 500,
       "max": 1500,
@@ -162,6 +167,7 @@
     "sponsor": "NYS Higher Education Services Corporation (HESC)",
     "sponsor_type": "state",
     "url": "https://hesc.ny.gov/find-aid/nys-grants-scholarships/nys-science-technology-engineering-and-mathematics-stem-incentive",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,
@@ -204,6 +210,7 @@
     "sponsor": "NYS Higher Education Services Corporation (HESC)",
     "sponsor_type": "state",
     "url": "https://hesc.ny.gov/find-aid/nys-grants-scholarships/nys-math-and-science-teaching-incentive-program",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": 7070,
@@ -237,6 +244,7 @@
     "sponsor": "NYS Higher Education Services Corporation (HESC)",
     "sponsor_type": "state",
     "url": "https://hesc.ny.gov/merit",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,
@@ -269,6 +277,7 @@
     "sponsor": "NYS Higher Education Services Corporation (HESC)",
     "sponsor_type": "state",
     "url": "https://hesc.ny.gov/find-aid/nys-grants-scholarships/nys-memorial-scholarship",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,

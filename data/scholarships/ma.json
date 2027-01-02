@@ -5,6 +5,7 @@
   "sponsor": "Massachusetts Department of Higher Education, Office of Student Financial Assistance",
   "sponsor_type": "state",
   "url": "https://www.mass.edu/osfa/programs/massgrant.asp",
+  "application_fee_cents": 0,
   "award": {
    "min": null,
    "max": null,
@@ -36,6 +37,7 @@
   "sponsor": "Massachusetts Department of Higher Education, Office of Student Financial Assistance",
   "sponsor_type": "state",
   "url": "https://www.mass.edu/osfa/programs/massgrantplus.asp",
+  "application_fee_cents": null,
   "award": {
    "min": null,
    "max": null,
@@ -67,6 +69,7 @@
   "sponsor": "Massachusetts Department of Higher Education, Office of Student Financial Assistance",
   "sponsor_type": "state",
   "url": "https://www.mass.edu/osfa/programs/masseducate.asp",
+  "application_fee_cents": null,
   "award": {
    "min": null,
    "max": null,
@@ -99,6 +102,7 @@
   "sponsor": "Massachusetts Department of Higher Education, Office of Student Financial Assistance",
   "sponsor_type": "state",
   "url": "https://www.mass.edu/osfa/programs/adams.asp",
+  "application_fee_cents": 0,
   "award": {
    "min": null,
    "max": null,
@@ -129,6 +133,7 @@
   "sponsor": "Massachusetts Department of Higher Education, Office of Student Financial Assistance",
   "sponsor_type": "state",
   "url": "https://www.mass.edu/osfa/programs/herter.asp",
+  "application_fee_cents": null,
   "award": {
    "min": null,
    "max": null,
@@ -160,6 +165,7 @@
   "sponsor": "Massachusetts Department of Higher Education, Office of Student Financial Assistance",
   "sponsor_type": "state",
   "url": "https://www.mass.edu/osfa/programs/ccnursingprogram.asp",
+  "application_fee_cents": null,
   "award": {
    "min": null,
    "max": null,

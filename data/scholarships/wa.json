@@ -5,6 +5,7 @@
     "sponsor": "Washington Student Achievement Council",
     "sponsor_type": "state",
     "url": "https://wsac.wa.gov/wcg-awards",
+    "application_fee_cents": 0,
     "award": {
       "min": null,
       "max": 13203,
@@ -37,6 +38,7 @@
     "sponsor": "Washington Student Achievement Council",
     "sponsor_type": "state",
     "url": "https://wsac.wa.gov/college-bound",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": 13703,
@@ -67,6 +69,7 @@
     "sponsor": "Washington Student Achievement Council",
     "sponsor_type": "state",
     "url": "https://wsac.wa.gov/passport/about",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": 2000,
@@ -98,6 +101,7 @@
     "sponsor": "Washington Student Achievement Council",
     "sponsor_type": "state",
     "url": "https://wsac.wa.gov/american-indian-endowed-scholarship",
+    "application_fee_cents": null,
     "award": {
       "min": 500,
       "max": 3000,

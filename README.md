@@ -9,10 +9,10 @@ TypeScript.
 
 The ten-student beta is on hold. See the [approval checklist, demo and legal facts](docs/PHASE_0.md) and [blank metrics sheet](docs/beta-metrics.csv). No live site or invitations are authorized.
 
-Use Git, Node **24** and npm **11**. From the folder containing the local Phase 0 bundle, run the commands below. If you already have this revision checked out, start at the install step in the project root. Keep this checkout free of Supabase environment settings for the demo. A cold install needs access to the npm registry.
+Use Git, Node **24** and npm **11**. Use the repository clone below for the current catalog. The optional Phase 0 bundle is an earlier snapshot. If you already have this revision checked out, start at the install step in the project root. Keep this checkout free of Supabase environment settings for the demo. A cold install needs access to the npm registry.
 
 ```bash
-git clone ./Stepwell.bundle stepwell
+git clone https://github.com/adhfult/stepwell.git stepwell
 cd stepwell
 npm ci --ignore-scripts --no-audit --no-fund
 npm run demo
@@ -53,6 +53,12 @@ npm run build
 ```
 
 The browser suites require Chromium. The production build is local and does not deploy. With Gitleaks v8 installed, run `gitleaks dir . --redact` in a clean source tree and `gitleaks git . --redact` for the available history.
+
+## Scholarship fees
+
+The [January 2, 2027 fee review](data/scholarships/README.md) covers 283 scholarships. Official evidence supports 72 awards with no separate scholarship filing fee. The other 211 remain unknown and are excluded from no-fee results. Open the fee details on a scholarship or saved plan for the evidence and review date. The scholarship fee does not include college admission, tuition, testing, or other expenses.
+
+The standalone planner reads the catalog at build time. A configured Supabase instance needs the plan and fees migration and the regular `official_list` import to reflect these amounts. A Git push alone does not update a database.
 
 ## Separate browser-only trial
 

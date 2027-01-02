@@ -5,6 +5,7 @@
     "sponsor": "Wyoming Department of Education",
     "sponsor_type": "state",
     "url": "https://hathawayscholarship.org/requirements/high-school/",
+    "application_fee_cents": null,
     "award": {
       "min": 2360,
       "max": 4720,
@@ -35,6 +36,7 @@
     "sponsor": "Wyoming Department of Education",
     "sponsor_type": "state",
     "url": "https://hathawayscholarship.org/requirements/needs/",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": 2120,
@@ -66,6 +68,7 @@
     "sponsor": "Wyoming Community College Commission",
     "sponsor_type": "state",
     "url": "https://communitycolleges.wy.edu/wyomings-tomorrow-scholarship",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,

@@ -5,6 +5,7 @@
     "sponsor": "Delaware Department of Education, Higher Education Office (DHEO)",
     "sponsor_type": "state",
     "url": "https://education.delaware.gov/families/college-career-life/college-scholarship-financial-aid/scholarships-and-financial-aid-resources/dheo-scholarships/",
+    "application_fee_cents": null,
     "award": {
       "min": 1000,
       "max": 1000,
@@ -38,6 +39,7 @@
     "sponsor": "Delaware Technical Community College",
     "sponsor_type": "state",
     "url": "https://www.dtcc.edu/admissions-financial-aid/financial-aid-scholarships/types-aid/seed",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,
@@ -70,6 +72,7 @@
     "sponsor": "Delaware State University",
     "sponsor_type": "state",
     "url": "https://www.desu.edu/admissions/financial-aid/scholarships/inspire-scholarship",
+    "application_fee_cents": 0,
     "award": {
       "min": null,
       "max": null,
@@ -100,6 +103,7 @@
     "sponsor": "Delaware Department of Education, Higher Education Office (DHEO)",
     "sponsor_type": "state",
     "url": "https://education.delaware.gov/families/college-career-life/college-scholarship-financial-aid/scholarships-and-financial-aid-resources/dheo-scholarships/",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,
@@ -138,6 +142,7 @@
     "sponsor": "Delaware Department of Education, Higher Education Office (DHEO)",
     "sponsor_type": "state",
     "url": "https://education.delaware.gov/families/college-career-life/college-scholarship-financial-aid/scholarships-and-financial-aid-resources/dheo-scholarships/",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,
@@ -172,6 +177,7 @@
     "sponsor": "Delaware Department of Education, Higher Education Office (DHEO)",
     "sponsor_type": "state",
     "url": "https://education.delaware.gov/families/college-career-life/college-scholarship-financial-aid/scholarships-and-financial-aid-resources/dheo-scholarships/",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,

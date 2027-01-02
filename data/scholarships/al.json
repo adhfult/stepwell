@@ -5,6 +5,7 @@
     "sponsor": "Alabama Commission on Higher Education (ACHE)",
     "sponsor_type": "state",
     "url": "https://sp.ache.edu/asap/",
+    "application_fee_cents": null,
     "award": {
       "min": 300,
       "max": 5000,
@@ -37,6 +38,7 @@
     "sponsor": "Alabama Commission on Higher Education (ACHE)",
     "sponsor_type": "state",
     "url": "https://sp.ache.edu/asgp/",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": 3000,
@@ -70,6 +72,7 @@
     "sponsor": "Alabama Commission on Higher Education (ACHE)",
     "sponsor_type": "state",
     "url": "https://sp.ache.edu/reengage/",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,
@@ -128,6 +131,7 @@
     "sponsor": "Alabama Commission on Higher Education (ACHE)",
     "sponsor_type": "state",
     "url": "https://sp.ache.edu/law-enforcement-officers-scholarship",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,
@@ -161,6 +165,7 @@
     "sponsor": "Alabama Commission on Higher Education (ACHE)",
     "sponsor_type": "state",
     "url": "https://sp.ache.edu/pofseap/",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,
@@ -193,6 +198,7 @@
     "sponsor": "Alabama Department of Veterans Affairs (ADVA)",
     "sponsor_type": "state",
     "url": "https://va.alabama.gov/education-training/alabama-g-i-dependent-scholarship-program/",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,

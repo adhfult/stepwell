@@ -5,6 +5,7 @@
     "sponsor": "Alaska Commission on Postsecondary Education (ACPE)",
     "sponsor_type": "state",
     "url": "https://acpe.alaska.gov/Funding-Solutions/Alaska-Performance-Scholarship",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": 7000,
@@ -36,6 +37,7 @@
     "sponsor": "Alaska Commission on Postsecondary Education (ACPE)",
     "sponsor_type": "state",
     "url": "https://acpe.alaska.gov/Funding-Solutions/Alaska-Education-Grant",
+    "application_fee_cents": 0,
     "award": {
       "min": 500,
       "max": 4000,

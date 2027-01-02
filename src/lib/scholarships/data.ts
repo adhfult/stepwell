@@ -1,4 +1,5 @@
 import "server-only";
+import { currentFee } from "./reviews";
 import { cache } from "react";
 import { getCurrentUser } from "@/lib/auth/dal";
 import { createClient } from "@/lib/supabase/server";
@@ -16,7 +17,7 @@ export async function matchScholarships(state?: string, stage?: string) {
     ...(stage ? { p_stage: stage } : {}),
   });
   if (error) throw new Error(`Scholarships failed (${error.code})`);
-  return data;
+  return data.map((s) => ({ ...s, application_fee_cents: currentFee(s.id, s.application_fee_cents) }));
 }
 
 export type ScholarshipMatch = Awaited<ReturnType<typeof matchScholarships>>[number];

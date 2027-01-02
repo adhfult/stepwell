@@ -125,6 +125,27 @@ test("local planner in Chromium", async (t) => {
     assert.ok(await page.locator("article").count());
     assert.equal(await page.locator("article").filter({ hasText: "Unverified" }).count(), 0);
   });
+  await t.test("inspect official scholarship fee evidence and filter out unresolved fees", async () => {
+    await collection.selectOption("All records");
+    const search = page.getByLabel("Search opportunities");
+    await search.fill("QuestBridge");
+    const award = page.locator("#pv-questbridge-national-college-match");
+    await award.locator("summary").filter({ hasText: "Fee verified" }).click();
+    assert.match(await award.innerText(), /No application fee/);
+    const source = award.locator("details[open] a").first();
+    assert.equal(new URL(await source.getAttribute("href")).hostname, "www.questbridge.org");
+    const free = page.getByLabel("No fee in record");
+    if (!(await free.isVisible())) await page.getByText("Filters and sort", { exact: true }).click();
+    await free.check();
+    assert.equal(await award.count(), 1);
+    await search.fill("Coca-Cola");
+    assert.equal(await page.locator("#pv-coca-cola-scholars").count(), 0);
+    await free.uncheck();
+    const other = page.locator("#pv-coca-cola-scholars");
+    assert.match(await other.innerText(), /Application fee unknown/);
+    await other.locator("summary").filter({ hasText: "Fee not disclosed" }).click();
+    assert.match(await other.innerText(), /foundation/i);
+  });
   await t.test("save a program, compare cost and reopen the source record", async () => {
     await navigate("Programs");
     const item = page.locator("article").first();

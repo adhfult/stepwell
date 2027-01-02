@@ -4,7 +4,8 @@
     "title": "Arizona Leveraging Educational Assistance Partnership (AzLEAP)",
     "sponsor": "Arizona Board of Regents (ABOR)",
     "sponsor_type": "state",
-    "url": "https://www.azregents.edu/programs/scholarships-assistance/azleap",
+    "url": "https://azregents.edu/azleap/",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": 2500,
@@ -37,6 +38,7 @@
     "sponsor": "Arizona Board of Regents (ABOR)",
     "sponsor_type": "state",
     "url": "https://collegereadyaz.com/promise/",
+    "application_fee_cents": 0,
     "award": {
       "min": null,
       "max": null,
@@ -67,7 +69,8 @@
     "title": "Veteran Spouses Tuition Scholarship",
     "sponsor": "Arizona Board of Regents (ABOR)",
     "sponsor_type": "state",
-    "url": "https://www.azregents.edu/programs/scholarships-assistance/veteran-spouses",
+    "url": "https://azregents.edu/veteran-spouses/",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,
@@ -98,7 +101,8 @@
     "title": "Spouses and Dependents of Law Enforcement and Correctional Officers Tuition Scholarship",
     "sponsor": "Arizona Board of Regents (ABOR)",
     "sponsor_type": "state",
-    "url": "https://www.azregents.edu/law-spousesdependents",
+    "url": "https://azregents.edu/law-spousesdependents/",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,

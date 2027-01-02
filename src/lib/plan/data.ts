@@ -1,4 +1,5 @@
 import "server-only";
+import { currentFee } from "../scholarships/reviews";
 import type { WeeklyPlan } from "./weekly";
 import { cache } from "react";
 import { getCurrentUser } from "@/lib/auth/dal";
@@ -91,7 +92,12 @@ export async function getMyPlan() {
   if (apCourses.error) throw new Error(`AP classes failed (${apCourses.error.code})`);
   if (programs.error) throw new Error(`Programs failed (${programs.error.code})`);
 
-  const scholarshipById = new Map(scholarships.data.map((row) => [row.id, row]));
+  const scholarshipById = new Map(
+    scholarships.data.map((row) => [
+      row.id,
+      { ...row, application_fee_cents: currentFee(row.id, row.application_fee_cents) },
+    ]),
+  );
   const programById = new Map(programs.data.map((row) => [row.id, row]));
   const internshipById = new Map(internships.data.map((row) => [row.id, row]));
   const collegeById = new Map(colleges.data.map((row) => [row.unitid, row]));

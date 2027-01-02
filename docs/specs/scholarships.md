@@ -170,6 +170,7 @@ An array of entries; unknown facts are `null`, never guessed:
   "sponsor": "California Student Aid Commission",
   "sponsor_type": "state",
   "url": "https://www.csac.ca.gov/cal-grants",
+  "application_fee_cents": 0,
   "award": { "min": null, "max": 14226, "text": "Pays tuition at a University of California campus, up to $14,226" },
   "deadline": { "kind": "date", "date": "2027-03-02" },
   "stages": ["high_school", "college"],
@@ -187,6 +188,7 @@ An array of entries; unknown facts are `null`, never guessed:
   "checked_at": "2026-09-28"
 }
 ```
+- Store the scholarship application fee in whole USD cents. Reserve zero for supported no-fee decisions. Use null for unresolved fees. Record the source and date in the [fee review](../../data/scholarships/README.md).
 - `deadline.kind`: `date` (with `date`), `usually` (with `month_day`,
   "03-02"), `rolling`, or `unknown`.
 - `stages`: any of `high_school` (apply as a high school student),

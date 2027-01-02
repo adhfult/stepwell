@@ -5,6 +5,7 @@
     "sponsor": "U.S. Department of Education",
     "sponsor_type": "federal",
     "url": "https://studentaid.gov/understand-aid/types/grants/pell",
+    "application_fee_cents": 0,
     "award": {
       "min": null,
       "max": 7395,
@@ -37,6 +38,7 @@
     "sponsor": "U.S. Department of Education",
     "sponsor_type": "federal",
     "url": "https://studentaid.gov/understand-aid/types/grants/fseog",
+    "application_fee_cents": 0,
     "award": {
       "min": 100,
       "max": 4000,
@@ -69,6 +71,7 @@
     "sponsor": "U.S. Department of Education",
     "sponsor_type": "federal",
     "url": "https://studentaid.gov/understand-aid/types/grants/teach",
+    "application_fee_cents": 0,
     "award": {
       "min": null,
       "max": 4000,
@@ -102,6 +105,7 @@
     "sponsor": "National Oceanic and Atmospheric Administration (NOAA)",
     "sponsor_type": "federal",
     "url": "https://www.noaa.gov/office-education/hollings-scholarship",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": 9500,
@@ -133,6 +137,7 @@
     "sponsor": "U.S. Department of War (Defense)",
     "sponsor_type": "federal",
     "url": "https://www.smartscholarship.org/smart",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,
@@ -174,6 +179,7 @@
     "sponsor": "U.S. Army",
     "sponsor_type": "federal",
     "url": "https://www.goarmy.com/careers-and-jobs/find-your-path/army-officers/rotc/scholarships",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,
@@ -205,7 +211,8 @@
     "title": "Navy and Marine Corps NROTC Scholarship",
     "sponsor": "U.S. Navy",
     "sponsor_type": "federal",
-    "url": "https://www.netc.navy.mil/Commands/Naval-Service-Training-Command/NROTC/Prospective-Midshipmen/Scholarship-and-Non-Scholarship-Options/Four-Year-National-Scholarship/",
+    "url": "https://www.navy.com/careers-benefits/education/nrotc",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,
@@ -237,6 +244,7 @@
     "sponsor": "U.S. Department of the Air Force",
     "sponsor_type": "federal",
     "url": "https://www.afrotc.com/scholarships/high-school/requirements/",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,
@@ -267,6 +275,7 @@
     "sponsor": "National Science Foundation and U.S. Office of Personnel Management",
     "sponsor_type": "federal",
     "url": "https://sfs.opm.gov/Student/Information",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,
@@ -301,6 +310,7 @@
     "sponsor": "National Institutes of Health",
     "sponsor_type": "federal",
     "url": "https://www.training.nih.gov/research-training/pb/ugsp/",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": 20000,
@@ -337,6 +347,7 @@
     "sponsor": "U.S. Department of Agriculture",
     "sponsor_type": "federal",
     "url": "https://www.usda.gov/usda-1890-national-scholars-program",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,
@@ -374,6 +385,7 @@
     "sponsor": "U.S. Department of State",
     "sponsor_type": "federal",
     "url": "https://www.gilmanscholarship.org/applicants/eligibility/",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": 5000,
@@ -405,6 +417,7 @@
     "sponsor": "U.S. Department of State",
     "sponsor_type": "federal",
     "url": "https://clscholarship.org/",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,
@@ -436,6 +449,7 @@
     "sponsor": "National Security Education Program (U.S. Department of War)",
     "sponsor_type": "federal",
     "url": "https://www.borenawards.org/eligible-programs",
+    "application_fee_cents": null,
     "award": {
       "min": 8000,
       "max": 25000,
@@ -467,6 +481,7 @@
     "sponsor": "Harry S. Truman Scholarship Foundation",
     "sponsor_type": "federal",
     "url": "https://www.truman.gov/apply/applying/eligibility",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": 30000,
@@ -498,6 +513,7 @@
     "sponsor": "Barry Goldwater Scholarship and Excellence in Education Foundation",
     "sponsor_type": "federal",
     "url": "https://goldwaterscholarship.gov/students/overview/",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": 7500,
@@ -534,7 +550,8 @@
     "title": "Udall Undergraduate Scholarship",
     "sponsor": "Udall Foundation",
     "sponsor_type": "federal",
-    "url": "https://www.udall.gov/OurPrograms/Scholarship/Scholarship.aspx",
+    "url": "https://www.udall.gov/OurPrograms/Scholarship/Scholarship",
+    "application_fee_cents": null,
     "award": {
       "min": 7500,
       "max": 7500,
@@ -570,6 +587,7 @@
     "sponsor": "Health Resources and Services Administration (HRSA)",
     "sponsor_type": "federal",
     "url": "https://nhsc.hrsa.gov/scholarships/overview",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,
@@ -602,6 +620,7 @@
     "sponsor": "AmeriCorps",
     "sponsor_type": "federal",
     "url": "https://my.americorps.gov/trust/help/member_portal/eli_segal_americorps_education_award_overview.htm",
+    "application_fee_cents": 0,
     "award": {
       "min": null,
       "max": null,

@@ -5,6 +5,7 @@
     "sponsor": "New Hampshire Department of Education, Division of Educator Support and Higher Education",
     "sponsor_type": "state",
     "url": "https://www.education.nh.gov/who-we-are/division-of-educator-support-and-higher-education/higher-education/higher-education-scholarships-for-orphans-of-veterans",
+    "application_fee_cents": null,
     "award": {"min": null, "max": 2500, "text": "$2,500 for housing, food and books, plus free tuition at NH public colleges"},
     "deadline": {"kind": "unknown"},
     "stages": ["high_school", "college"],

@@ -5,6 +5,7 @@
     "sponsor": "State Council of Higher Education for Virginia",
     "sponsor_type": "state",
     "url": "https://www.schev.edu/financial-aid/financial-aid/federal-state-financial-aid/virginia-guaranteed-assistance-program",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,
@@ -36,6 +37,7 @@
     "sponsor": "State Council of Higher Education for Virginia",
     "sponsor_type": "state",
     "url": "https://www.schev.edu/financial-aid/financial-aid/federal-state-financial-aid/virginia-commonwealth-award",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,
@@ -67,6 +69,7 @@
     "sponsor": "State Council of Higher Education for Virginia",
     "sponsor_type": "state",
     "url": "https://www.schev.edu/financial-aid/financial-aid/federal-state-financial-aid/virginia-tuition-assistance-grant-program",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": 5250,
@@ -100,6 +103,7 @@
     "sponsor": "State Council of Higher Education for Virginia",
     "sponsor_type": "state",
     "url": "https://www.schev.edu/financial-aid/financial-aid/federal-state-financial-aid/two-year-college-transfer-grant",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,
@@ -130,6 +134,7 @@
     "sponsor": "State Council of Higher Education for Virginia",
     "sponsor_type": "state",
     "url": "https://www.schev.edu/financial-aid/financial-aid/federal-state-financial-aid/workforce-credential-grant",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,

@@ -5,6 +5,7 @@
     "sponsor": "Pennsylvania Higher Education Assistance Agency (PHEAA)",
     "sponsor_type": "state",
     "url": "https://www.pheaa.org/grants/state-grant-program",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": 6000,
@@ -38,6 +39,7 @@
     "sponsor": "Pennsylvania Higher Education Assistance Agency (PHEAA)",
     "sponsor_type": "state",
     "url": "https://www.pheaa.org/funding-opportunities/other-educational-aid/rtss",
+    "application_fee_cents": 0,
     "award": {
       "min": 500,
       "max": 3000,
@@ -68,6 +70,7 @@
     "sponsor": "Pennsylvania Higher Education Assistance Agency (PHEAA)",
     "sponsor_type": "state",
     "url": "https://www.pheaa.org/funding-opportunities/pa-tip",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": 6000,
@@ -111,6 +114,7 @@
     "sponsor": "Pennsylvania Higher Education Assistance Agency (PHEAA)",
     "sponsor_type": "state",
     "url": "https://www.pheaa.org/funding-opportunities/grow-pa-scholarship-grant-program",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": 5000,
@@ -174,6 +178,7 @@
     "sponsor": "Pennsylvania Higher Education Assistance Agency (PHEAA)",
     "sponsor_type": "state",
     "url": "https://www.pheaa.org/funding-opportunities/other-educational-aid/path",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": 5000,
@@ -204,6 +209,7 @@
     "sponsor": "Pennsylvania Higher Education Assistance Agency (PHEAA) for the PA Department of Human Services",
     "sponsor_type": "state",
     "url": "https://www.pheaa.org/funding-opportunities/other-educational-aid/chafee-program",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": 5000,
@@ -236,6 +242,7 @@
     "sponsor": "Pennsylvania Higher Education Assistance Agency (PHEAA)",
     "sponsor_type": "state",
     "url": "https://www.pheaa.org/funding-opportunities/other-educational-aid/postsecondary-educational-gratuity",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,
@@ -268,6 +275,7 @@
     "sponsor": "Pennsylvania Higher Education Assistance Agency (PHEAA) with the PA Department of Military and Veterans Affairs",
     "sponsor_type": "state",
     "url": "https://www.pheaa.org/funding-opportunities/aid-for-military-national-guard/military-family-education",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,

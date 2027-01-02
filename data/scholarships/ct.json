@@ -5,6 +5,7 @@
     "sponsor": "Connecticut Office of Higher Education (OHE)",
     "sponsor_type": "state",
     "url": "https://portal.ct.gov/ohe/knowledge-base/articles/for-students/connecticut-student-aid-programs",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": 5250,
@@ -37,6 +38,7 @@
     "sponsor": "Connecticut Office of Higher Education (OHE)",
     "sponsor_type": "state",
     "url": "https://portal.ct.gov/ohe/knowledge-base/articles/for-students/connecticut-student-aid-programs",
+    "application_fee_cents": 0,
     "award": {
       "min": null,
       "max": 4500,
@@ -69,6 +71,7 @@
     "sponsor": "Connecticut Office of Higher Education (OHE)",
     "sponsor_type": "state",
     "url": "https://portal.ct.gov/ohe/-/media/ohe-beta/pdf/sfa-pdfs/mtipoverview.pdf",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": 5000,
@@ -102,6 +105,7 @@
     "sponsor": "CT State Community College",
     "sponsor_type": "state",
     "url": "https://ctstate.edu/free-tuition",
+    "application_fee_cents": 0,
     "award": {
       "min": null,
       "max": null,
@@ -135,6 +139,7 @@
     "sponsor": "Connecticut Higher Education Supplemental Loan Authority (CHESLA)",
     "sponsor_type": "state",
     "url": "https://chesla.org/undergraduate-scholarship/",
+    "application_fee_cents": null,
     "award": {
       "min": 1500,
       "max": 3000,
@@ -166,6 +171,7 @@
     "sponsor": "Connecticut Higher Education Supplemental Loan Authority (CHESLA)",
     "sponsor_type": "state",
     "url": "https://chesla.org/certificate-scholarship/",
+    "application_fee_cents": null,
     "award": {
       "min": 1250,
       "max": 1250,

@@ -5,6 +5,7 @@
     "sponsor": "South Carolina Commission on Higher Education",
     "sponsor_type": "state",
     "url": "https://www.che.sc.gov/students-families-and-military/scholarships-and-grants-sc-residents",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": 7500,
@@ -36,6 +37,7 @@
     "sponsor": "South Carolina Commission on Higher Education",
     "sponsor_type": "state",
     "url": "https://www.che.sc.gov/students-families-and-military/scholarships-and-grants-sc-residents",
+    "application_fee_cents": 0,
     "award": {
       "min": null,
       "max": 5000,
@@ -67,6 +69,7 @@
     "sponsor": "South Carolina Commission on Higher Education",
     "sponsor_type": "state",
     "url": "https://www.che.sc.gov/students-families-and-military/scholarships-and-grants-sc-residents",
+    "application_fee_cents": 0,
     "award": {
       "min": null,
       "max": 2800,
@@ -97,6 +100,7 @@
     "sponsor": "South Carolina Commission on Higher Education",
     "sponsor_type": "state",
     "url": "https://www.che.sc.gov/students-families-and-military/scholarships-and-grants-sc-residents",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": 3500,
@@ -128,6 +132,7 @@
     "sponsor": "South Carolina Tuition Grants Commission",
     "sponsor_type": "state",
     "url": "https://sctuitiongrants.org/eligibility/",
+    "application_fee_cents": 0,
     "award": {
       "min": null,
       "max": 5000,
@@ -160,6 +165,7 @@
     "sponsor": "SC Technical College System",
     "sponsor_type": "state",
     "url": "https://www.sctechsystem.edu/sc-wins/",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": 5000,

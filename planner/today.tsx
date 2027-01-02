@@ -1,3 +1,4 @@
+import { FeeEvidence } from "../src/components/fee-evidence";
 import { cycles, cycleStatus, nextDate, cycleReview } from "../src/lib/planner/cycles";
 import { useState } from "react";
 import { challenges } from "../src/lib/planner/challenges";
@@ -402,6 +403,7 @@ export function Plan(props: Props) {
                 checked {x.checked}.
               </p>
             )}
+            {"feeReview" in x && <FeeEvidence review={x.feeReview} />}
             {"official" in x && <SourceCheck item={x} {...props} />}
             <button
               className="plain screen-only"

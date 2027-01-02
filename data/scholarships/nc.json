@@ -5,6 +5,7 @@
     "sponsor": "North Carolina State Education Assistance Authority (NCSEAA)",
     "sponsor_type": "state",
     "url": "https://www.cfnc.org/pay-for-college/next-nc-scholarship/",
+    "application_fee_cents": 0,
     "award": {
       "min": null,
       "max": null,
@@ -37,6 +38,7 @@
     "sponsor": "North Carolina State Education Assistance Authority (NCSEAA)",
     "sponsor_type": "state",
     "url": "https://www.cfnc.org/pay-for-college/apply-for-financial-aid/nc-need-based-scholarship-for-private-college-students/",
+    "application_fee_cents": 0,
     "award": {
       "min": null,
       "max": null,
@@ -67,7 +69,8 @@
     "title": "North Carolina Scholarship for Children of Wartime Veterans",
     "sponsor": "North Carolina Department of Military and Veterans Affairs",
     "sponsor_type": "state",
-    "url": "https://www.milvets.nc.gov/benefits-services/scholarships",
+    "url": "https://www.milvets.nc.gov/scholarships/scholarship-application-process",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,

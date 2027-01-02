@@ -5,6 +5,7 @@
   "sponsor": "MI Student Aid, Michigan Department of Lifelong Education, Advancement, and Potential (MiLEAP)",
   "sponsor_type": "state",
   "url": "https://www.michigan.gov/mistudentaid/programs/michigan-achievement-scholarship/college-and-university",
+  "application_fee_cents": 0,
   "award": {
    "min": null,
    "max": 5500,
@@ -36,6 +37,7 @@
   "sponsor": "MI Student Aid, Michigan Department of Lifelong Education, Advancement, and Potential (MiLEAP)",
   "sponsor_type": "state",
   "url": "https://www.michigan.gov/mistudentaid/programs/michigan-achievement-scholarship/community-college-guarantee",
+  "application_fee_cents": 0,
   "award": {
    "min": null,
    "max": null,
@@ -67,6 +69,7 @@
   "sponsor": "MI Student Aid, Michigan Department of Lifelong Education, Advancement, and Potential (MiLEAP)",
   "sponsor_type": "state",
   "url": "https://www.michigan.gov/mistudentaid/programs/michigan-achievement-scholarship/career-training",
+  "application_fee_cents": null,
   "award": {
    "min": null,
    "max": 2000,
@@ -98,6 +101,7 @@
   "sponsor": "MI Student Aid, Michigan Department of Lifelong Education, Advancement, and Potential (MiLEAP)",
   "sponsor_type": "state",
   "url": "https://www.michigan.gov/mistudentaid/programs/tuition-incentive-program",
+  "application_fee_cents": 0,
   "award": {
    "min": null,
    "max": null,
@@ -129,6 +133,7 @@
   "sponsor": "MI Student Aid, Michigan Department of Lifelong Education, Advancement, and Potential (MiLEAP)",
   "sponsor_type": "state",
   "url": "https://www.michigan.gov/mistudentaid/programs/fostering-futures-scholarship",
+  "application_fee_cents": null,
   "award": {
    "min": null,
    "max": 5000,
@@ -162,6 +167,7 @@
   "sponsor": "Michigan Department of Lifelong Education, Advancement, and Potential (MiLEAP)",
   "sponsor_type": "state",
   "url": "https://www.michigan.gov/reconnect/community-college",
+  "application_fee_cents": null,
   "award": {
    "min": null,
    "max": null,

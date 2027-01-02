@@ -4,7 +4,8 @@
     "title": "Colorado Student Grant",
     "sponsor": "Colorado Department of Higher Education (CDHE)",
     "sponsor_type": "state",
-    "url": "https://cdhe.colorado.gov/state-aid-available",
+    "url": "https://highered.colorado.gov/state-aid-available",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,
@@ -36,7 +37,8 @@
     "title": "College Opportunity Fund (COF) Stipend",
     "sponsor": "Colorado Department of Higher Education (CDHE)",
     "sponsor_type": "state",
-    "url": "https://cdhe.colorado.gov/the-college-opportunity-fund",
+    "url": "https://highered.colorado.gov/the-college-opportunity-fund",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,
@@ -68,7 +70,8 @@
     "title": "Dependent Tuition Assistance Program (DTAP)",
     "sponsor": "Colorado Department of Higher Education (CDHE)",
     "sponsor_type": "state",
-    "url": "https://cdhe.colorado.gov/dependent-tuition-assistance-program",
+    "url": "https://highered.colorado.gov/dependent-tuition-assistance-program",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,
@@ -100,7 +103,8 @@
     "title": "FosterEd",
     "sponsor": "Colorado Department of Higher Education (CDHE)",
     "sponsor_type": "state",
-    "url": "https://cdhe.colorado.gov/fostered",
+    "url": "https://highered.colorado.gov/fostered",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,

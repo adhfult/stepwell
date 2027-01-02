@@ -5,6 +5,7 @@
     "sponsor": "Louisiana Office of Student Financial Assistance (LOSFA)",
     "sponsor_type": "state",
     "url": "https://mylosfa.la.gov/tops/",
+    "application_fee_cents": 0,
     "award": {
       "min": null,
       "max": null,
@@ -35,6 +36,7 @@
     "sponsor": "Louisiana Office of Student Financial Assistance (LOSFA)",
     "sponsor_type": "state",
     "url": "https://mylosfa.la.gov/tops/tops-tech/",
+    "application_fee_cents": 0,
     "award": {
       "min": null,
       "max": null,
@@ -65,6 +67,7 @@
     "sponsor": "Louisiana Office of Student Financial Assistance (LOSFA)",
     "sponsor_type": "state",
     "url": "https://mylosfa.la.gov/tops/tops-tech-early-start/",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": 600,
@@ -95,6 +98,7 @@
     "sponsor": "Louisiana Office of Student Financial Assistance (LOSFA)",
     "sponsor_type": "state",
     "url": "https://mylosfa.la.gov/paying-for-college/scholarships-grants/go-grant/",
+    "application_fee_cents": null,
     "award": {
       "min": 300,
       "max": 3000,
@@ -127,6 +131,7 @@
     "sponsor": "Louisiana Office of Student Financial Assistance (LOSFA)",
     "sponsor_type": "state",
     "url": "https://mylosfa.la.gov/paying-for-college/scholarships-grants/mjfoster/",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": 6400,
@@ -164,6 +169,7 @@
     "sponsor": "Louisiana Office of Student Financial Assistance (LOSFA)",
     "sponsor_type": "state",
     "url": "https://mylosfa.la.gov/paying-for-college/scholarships-grants/louisiana-geaux-teach-program/",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": 5000,

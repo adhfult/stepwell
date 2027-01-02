@@ -5,6 +5,7 @@
   "sponsor": "Montana University System",
   "sponsor_type": "state",
   "url": "https://www.mus.edu/Prepare/Pay/Scholarships/MUS_Honor_Scholarship.html",
+  "application_fee_cents": null,
   "award": {
    "min": null,
    "max": null,
@@ -36,6 +37,7 @@
   "sponsor": "Montana University System",
   "sponsor_type": "state",
   "url": "https://www.mus.edu/Prepare/Pay/Scholarships/STEM_Scholarship.html",
+  "application_fee_cents": null,
   "award": {
    "min": 1000,
    "max": 2000,
@@ -80,6 +82,7 @@
   "sponsor": "Montana University System",
   "sponsor_type": "state",
   "url": "https://applymontana.mus.edu/paying-for-school/scholarships/2-plus-2-honor-scholarship.html",
+  "application_fee_cents": null,
   "award": {
    "min": null,
    "max": null,
@@ -111,6 +114,7 @@
   "sponsor": "Montana University System",
   "sponsor_type": "state",
   "url": "https://applymontana.mus.edu/paying-for-school/scholarships/gianforte-trade-and-technology-scholarships.html",
+  "application_fee_cents": null,
   "award": {
    "min": 750,
    "max": 1500,

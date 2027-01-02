@@ -5,6 +5,7 @@
     "sponsor": "Coca-Cola Scholars Foundation",
     "sponsor_type": "private",
     "url": "https://www.coca-colascholarsfoundation.org/apply/",
+    "application_fee_cents": null,
     "award": {
       "min": 20000,
       "max": 20000,
@@ -36,6 +37,7 @@
     "sponsor": "The Gates Scholarship",
     "sponsor_type": "private",
     "url": "https://www.thegatesscholarship.org/scholarship/",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,
@@ -66,6 +68,7 @@
     "sponsor": "Jack Kent Cooke Foundation",
     "sponsor_type": "private",
     "url": "https://www.jkcf.org/our-scholarships/college-scholarship-program/",
+    "application_fee_cents": 0,
     "award": {
       "min": null,
       "max": 55000,
@@ -97,6 +100,7 @@
     "sponsor": "Jack Kent Cooke Foundation",
     "sponsor_type": "private",
     "url": "https://www.jkcf.org/our-scholarships/undergraduate-transfer-scholarship/",
+    "application_fee_cents": 0,
     "award": {
       "min": null,
       "max": 55000,
@@ -128,6 +132,7 @@
     "sponsor": "QuestBridge",
     "sponsor_type": "private",
     "url": "https://www.questbridge.org/apply-to-college/programs/national-college-match",
+    "application_fee_cents": 0,
     "award": {
       "min": null,
       "max": null,
@@ -158,6 +163,7 @@
     "sponsor": "Burger King Foundation",
     "sponsor_type": "private",
     "url": "https://www.burgerkingfoundation.org/programs/burger-king-sm-scholars",
+    "application_fee_cents": null,
     "award": {
       "min": 1000,
       "max": 60000,
@@ -189,6 +195,7 @@
     "sponsor": "Elks National Foundation",
     "sponsor_type": "private",
     "url": "https://www.elks.org/scholars/scholarships/mvs.cfm",
+    "application_fee_cents": null,
     "award": {
       "min": 4000,
       "max": 30000,
@@ -220,6 +227,7 @@
     "sponsor": "Ron Brown Scholar Program",
     "sponsor_type": "private",
     "url": "https://ronbrown.org/ron-brown-scholarship/",
+    "application_fee_cents": null,
     "award": {
       "min": 40000,
       "max": 40000,
@@ -251,6 +259,7 @@
     "sponsor": "Hispanic Scholarship Fund",
     "sponsor_type": "private",
     "url": "https://www.hsf.net/scholarship/",
+    "application_fee_cents": null,
     "award": {
       "min": 500,
       "max": 5000,
@@ -283,6 +292,7 @@
     "sponsor": "APIA Scholars",
     "sponsor_type": "private",
     "url": "https://apiascholars.org/scholarships/",
+    "application_fee_cents": null,
     "award": {
       "min": 2500,
       "max": 20000,
@@ -315,6 +325,7 @@
     "sponsor": "Cobell Scholarship",
     "sponsor_type": "private",
     "url": "https://cobellscholar.org/scholarships/undergraduate/",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": 8000,
@@ -346,6 +357,7 @@
     "sponsor": "Jackie Robinson Foundation",
     "sponsor_type": "private",
     "url": "https://jackierobinson.org/apply/",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,
@@ -377,6 +389,7 @@
     "sponsor": "Equitable Foundation",
     "sponsor_type": "private",
     "url": "https://equitable.com/foundation/equitable-excellence-scholarship",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": 20000,
@@ -407,6 +420,7 @@
     "sponsor": "Davidson Institute",
     "sponsor_type": "private",
     "url": "https://www.davidsongifted.org/gifted-programs/fellows-scholarship/",
+    "application_fee_cents": null,
     "award": {
       "min": 25000,
       "max": 100000,
@@ -437,6 +451,7 @@
     "sponsor": "American Indian College Fund",
     "sponsor_type": "private",
     "url": "https://collegefund.org/students/scholarships/",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,
@@ -469,6 +484,7 @@
     "sponsor": "Veterans of Foreign Wars (VFW)",
     "sponsor_type": "private",
     "url": "https://www.vfw.org/community/youth-and-education/youth-scholarships",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": 35000,
@@ -500,6 +516,7 @@
     "sponsor": "Folds of Honor",
     "sponsor_type": "private",
     "url": "https://foldsofhonor.org/scholarships/",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,
@@ -534,6 +551,7 @@
     "sponsor": "Point Foundation",
     "sponsor_type": "private",
     "url": "https://pointfoundation.org/scholarships/flagship",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": 15000,
@@ -567,6 +585,7 @@
     "sponsor": "Society for Science",
     "sponsor_type": "private",
     "url": "https://www.societyforscience.org/regeneron-sts/",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": 250000,

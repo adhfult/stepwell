@@ -24,7 +24,7 @@ select lives_ok(
   format($$ select ingest.stage_records(%s, '[
     {"kind":"scholarship","source_record_id":"us-pell","status":"valid","payload":{
       "id":"us-pell","title":"Federal Pell Grant","sponsor":"U.S. Department of Education","sponsor_type":"federal",
-      "url":"https://studentaid.gov/understand-aid/types/grants/pell","application_fee_cents":1250,"award_max":7395,"award_text":"Up to $7,395",
+      "url":"https://studentaid.gov/understand-aid/types/grants/pell","application_fee_cents":0,"award_max":7395,"award_text":"Up to $7,395",
       "deadline_kind":"unknown","stages":["high_school","college","adult"],"needs_fafsa":true,
       "description":"Money for college you don''t pay back.","checked_at":"2026-09-28"}},
     {"kind":"scholarship","source_record_id":"ca-cal-grant-a","status":"valid","payload":{
@@ -40,7 +40,7 @@ select lives_ok(
       "description":"Tuition for STEM majors at SUNY or CUNY.","checked_at":"2026-09-28"}},
     {"kind":"scholarship","source_record_id":"us-military","status":"valid","payload":{
       "id":"us-military","title":"Military Family Grant","sponsor":"U.S. Agency","sponsor_type":"federal",
-      "url":"https://example.gov/grant","deadline_kind":"rolling","stages":["college"],"military_family":true,
+      "url":"https://example.gov/grant","application_fee_cents":1250,"deadline_kind":"rolling","stages":["college"],"military_family":true,
       "description":"For military families.","checked_at":"2026-09-28"}}
   ]'::jsonb) $$, (select run_id from t_run)),
   'importer stages the list'
@@ -53,9 +53,9 @@ select results_eq(
 reset role;
 select results_eq(
   $$select application_fee_cents from public.match_scholarships_with_fees()
-     where id in ('ca-cal-grant-a','us-pell') order by id$$,
-  $$values (null::integer),(1250)$$,
-  'fixture only: missing and nonzero fee survive the importer and match RPC'
+     where id in ('ca-cal-grant-a','us-military','us-pell') order by id$$,
+  $$values (null::integer),(1250),(0)$$,
+  'fixture only: missing, nonzero and zero fees survive the importer and match RPC'
 );
 
 select throws_ok(

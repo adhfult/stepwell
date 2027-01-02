@@ -5,6 +5,7 @@
     "sponsor": "Texas Higher Education Coordinating Board",
     "sponsor_type": "state",
     "url": "https://www.hhloans.com/types-of-financial-aid/toward-excellence-access-and-success-grant-program-texas-grant/",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": 16197,
@@ -37,6 +38,7 @@
     "sponsor": "Texas Higher Education Coordinating Board",
     "sponsor_type": "state",
     "url": "https://www.hhloans.com/types-of-financial-aid/texas-educational-opportunity-grant-program-teog/",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": 11688,
@@ -70,6 +72,7 @@
     "sponsor": "Texas Higher Education Coordinating Board",
     "sponsor_type": "state",
     "url": "https://www.hhloans.com/types-of-financial-aid/tuition-equalization-grant-program-teg/",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": 6405,
@@ -104,6 +107,7 @@
     "sponsor": "Texas Higher Education Coordinating Board",
     "sponsor_type": "state",
     "url": "https://www.highered.texas.gov/the-texas-first-program/",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": 10798,
@@ -134,6 +138,7 @@
     "sponsor": "Texas Veterans Commission",
     "sponsor_type": "state",
     "url": "https://tvc.texas.gov/education/hazlewood/",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,
@@ -166,6 +171,7 @@
     "sponsor": "Texas Higher Education Coordinating Board",
     "sponsor_type": "state",
     "url": "https://www.highered.texas.gov/student-financial-aid-programs/work-study-scholarships/",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,
@@ -199,6 +205,7 @@
     "sponsor": "Texas Higher Education Coordinating Board",
     "sponsor_type": "state",
     "url": "https://www.hhloans.com/types-of-financial-aid/tuition-exemptions-related-to-individuals-currently-or-formerly-in-foster-care-in-texas/",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,

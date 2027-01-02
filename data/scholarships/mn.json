@@ -5,6 +5,7 @@
   "sponsor": "Minnesota Office of Higher Education",
   "sponsor_type": "state",
   "url": "https://ohe.mn.gov/grant-scholarship/minnesota-state-grant",
+  "application_fee_cents": null,
   "award": {
    "min": 100,
    "max": null,
@@ -36,6 +37,7 @@
   "sponsor": "Minnesota Office of Higher Education",
   "sponsor_type": "state",
   "url": "https://ohe.mn.gov/northstarpromise",
+  "application_fee_cents": 0,
   "award": {
    "min": null,
    "max": null,
@@ -68,6 +70,7 @@
   "sponsor": "Minnesota Office of Higher Education",
   "sponsor_type": "state",
   "url": "https://ohe.mn.gov/indianscholarship",
+  "application_fee_cents": null,
   "award": {
    "min": null,
    "max": 6000,
@@ -101,6 +104,7 @@
   "sponsor": "Minnesota Office of Higher Education",
   "sponsor_type": "state",
   "url": "https://ohe.mn.gov/minnesota-student-teacher-grant",
+  "application_fee_cents": null,
   "award": {
    "min": null,
    "max": 7500,
@@ -135,6 +139,7 @@
   "sponsor": "Minnesota Office of Higher Education",
   "sponsor_type": "state",
   "url": "https://ohe.mn.gov/grant-scholarship/fostering-independence-higher-education-grants",
+  "application_fee_cents": 0,
   "award": {
    "min": null,
    "max": null,

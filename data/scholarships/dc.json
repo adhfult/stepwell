@@ -5,6 +5,7 @@
     "sponsor": "DC Office of the State Superintendent of Education (OSSE)",
     "sponsor_type": "state",
     "url": "https://osse.dc.gov/dctag",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": 10000,
@@ -37,6 +38,7 @@
     "sponsor": "DC Office of the State Superintendent of Education (OSSE)",
     "sponsor_type": "state",
     "url": "https://osse.dc.gov/page/dc-mayors-scholars-information-students",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": 4000,

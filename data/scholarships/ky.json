@@ -5,6 +5,7 @@
     "sponsor": "Kentucky Higher Education Assistance Authority (KHEAA)",
     "sponsor_type": "state",
     "url": "https://www.kheaa.com/web/scholarships-grants.faces",
+    "application_fee_cents": 0,
     "award": {
       "min": null,
       "max": null,
@@ -36,6 +37,7 @@
     "sponsor": "Kentucky Higher Education Assistance Authority (KHEAA)",
     "sponsor_type": "state",
     "url": "https://www.kheaa.com/web/scholarships-grants.faces",
+    "application_fee_cents": 0,
     "award": {
       "min": null,
       "max": 5300,
@@ -67,6 +69,7 @@
     "sponsor": "Kentucky Higher Education Assistance Authority (KHEAA)",
     "sponsor_type": "state",
     "url": "https://www.kheaa.com/web/scholarships-grants.faces",
+    "application_fee_cents": 0,
     "award": {
       "min": null,
       "max": 3300,
@@ -98,6 +101,7 @@
     "sponsor": "Kentucky Higher Education Assistance Authority (KHEAA)",
     "sponsor_type": "state",
     "url": "https://www.kheaa.com/web/scholarships-grants.faces",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,
@@ -138,6 +142,7 @@
     "sponsor": "Kentucky Higher Education Assistance Authority (KHEAA)",
     "sponsor_type": "state",
     "url": "https://www.kheaa.com/web/scholarships-grants.faces",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,
@@ -168,6 +173,7 @@
     "sponsor": "Kentucky Higher Education Assistance Authority (KHEAA)",
     "sponsor_type": "state",
     "url": "https://www.kheaa.com/web/scholarships-grants.faces",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,

@@ -1,3 +1,4 @@
+import { FeeEvidence } from "../src/components/fee-evidence";
 import { ReportListing } from "./feedback";
 import { CycleBrowser, CycleCard } from "./cycles";
 import { allRecords, laterRecords } from "../src/lib/planner/catalog";
@@ -257,7 +258,10 @@ function Listing({ x, ...props }: Props & { x: Match }) {
         </div>
         <div>
           <dt>Application fee</dt>
-          <dd className={x.feeKind === "zero" ? undefined : "warning"}>{x.fee}</dd>
+          <dd>
+            <span className={x.feeKind === "zero" ? undefined : "warning"}>{x.fee}</span>
+            <FeeEvidence review={x.feeReview} />
+          </dd>
         </div>
         <div>
           <dt>Check first</dt>

@@ -5,6 +5,7 @@
     "sponsor": "Vermont Student Assistance Corporation (VSAC)",
     "sponsor_type": "state",
     "url": "https://www.vsac.org/pay/student-aid-options/grants",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,
@@ -36,6 +37,7 @@
     "sponsor": "Vermont Student Assistance Corporation (VSAC)",
     "sponsor_type": "state",
     "url": "https://www.vsac.org/free-tuition-community-college-vermont",
+    "application_fee_cents": 0,
     "award": {
       "min": null,
       "max": null,
@@ -68,6 +70,7 @@
     "sponsor": "Vermont Student Assistance Corporation (VSAC)",
     "sponsor_type": "state",
     "url": "https://www.vsac.org/freedom-unity-free-tuition-vermont-state-university",
+    "application_fee_cents": 0,
     "award": {
       "min": null,
       "max": null,
@@ -100,6 +103,7 @@
     "sponsor": "Vermont Student Assistance Corporation (VSAC)",
     "sponsor_type": "state",
     "url": "https://www.vsac.org/pay/student-aid-options/grants",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,

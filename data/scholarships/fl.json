@@ -5,6 +5,7 @@
     "sponsor": "Florida Department of Education, Office of Student Financial Assistance",
     "sponsor_type": "state",
     "url": "https://www.floridastudentfinancialaidsg.org/PDF/FAS-FMS.pdf",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,
@@ -36,6 +37,7 @@
     "sponsor": "Florida Department of Education, Office of Student Financial Assistance",
     "sponsor_type": "state",
     "url": "https://www.floridastudentfinancialaidsg.org/PDF/FAS-FMS.pdf",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,
@@ -67,6 +69,7 @@
     "sponsor": "Florida Department of Education, Office of Student Financial Assistance",
     "sponsor_type": "state",
     "url": "https://www.floridastudentfinancialaidsg.org/PDF/GSV.pdf",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,
@@ -98,6 +101,7 @@
     "sponsor": "Florida Department of Education, Office of Student Financial Assistance",
     "sponsor_type": "state",
     "url": "https://www.floridastudentfinancialaidsg.org/PDF/GSC.pdf",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,
@@ -129,6 +133,7 @@
     "sponsor": "Florida Department of Education, Office of Student Financial Assistance",
     "sponsor_type": "state",
     "url": "https://www.floridastudentfinancialaidsg.org/PDF/factsheets/FSAG.pdf",
+    "application_fee_cents": null,
     "award": {
       "min": 200,
       "max": null,
@@ -161,6 +166,7 @@
     "sponsor": "Florida Department of Education, Office of Student Financial Assistance",
     "sponsor_type": "state",
     "url": "https://www.floridastudentfinancialaidsg.org/PDF/factsheets/BSP.pdf",
+    "application_fee_cents": 0,
     "award": {
       "min": null,
       "max": null,
@@ -191,6 +197,7 @@
     "sponsor": "Florida Department of Education, Office of Student Financial Assistance",
     "sponsor_type": "state",
     "url": "https://www.floridastudentfinancialaidsg.org/PDF/factsheets/EASE.pdf",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,
@@ -223,6 +230,7 @@
     "sponsor": "Florida Department of Education, Office of Student Financial Assistance",
     "sponsor_type": "state",
     "url": "https://www.floridastudentfinancialaidsg.org/PDF/factsheets/CSDDV.pdf",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,

@@ -1,0 +1,2149 @@
+{
+  "ak-alaska-education-grant": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://acpe.alaska.gov/Funding-Solutions/Alaska-Education-Grant",
+    "extra": "https://www.usa.gov/fafsa",
+    "note": "Alaska explicitly identifies the FAFSA as the grant application. List a qualifying Alaska institution."
+  },
+  "ak-alaska-performance-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://acpe.alaska.gov/Funding-Solutions/Alaska-Performance-Scholarship",
+    "note": "Alaska accepts FAFSA or an alternative APS application for non-Title IV schools. A fee for the alternative route is unconfirmed."
+  },
+  "al-alabama-student-assistance-program": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://sp.ache.edu/asap/",
+    "note": "Colleges use FAFSA data to determine eligibility. Alabama refers students to their financial aid office and does not confirm a uniform fee."
+  },
+  "al-alabama-student-grant-program": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://sp.ache.edu/asgp/",
+    "extra": "https://archive.ache.edu/sp/Grants/ALA-STUDENT-GRANT-PROG-FORM-2027-2028.pdf",
+    "note": "The Student Grant form goes to the participating college. The form does not specify a filing fee."
+  },
+  "al-gi-dependent-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://va.alabama.gov/education-training/alabama-g-i-dependent-scholarship-program/",
+    "extra": "https://va.alabama.gov/wp-content/uploads/2025/12/GI-Bill-Pamphlet-2024-November-2024.pdf",
+    "note": "Students submit their own veterans benefits application in addition to the FAFSA. Its filing cost is unstated."
+  },
+  "al-law-enforcement-officers-family-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://sp.ache.edu/law-enforcement-officers-scholarship",
+    "extra": "https://archive.ache.edu/sp/grants/law-enforcement-appl.pdf",
+    "note": "The award covers tuition and mandatory fees. The officer family application does not specify the filing price."
+  },
+  "al-police-firefighters-survivors-educational-assistance": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://sp.ache.edu/pofseap/",
+    "extra": "https://archive.ache.edu/sp/Grants/POFSEAP-Initial-Appl.pdf",
+    "note": "The initial survivor assistance form does not specify the submission fee. Covered student expenses are a different cost."
+  },
+  "al-reengage-alabama-grant": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://sp.ache.edu/reengage/",
+    "extra": "https://archive.ache.edu/sp/ReEngage-AL/(Re)Engage_Student_Application.pdf",
+    "note": "The ReEngage form goes to the institution, which may require additional steps. No filing fee is specified."
+  },
+  "ar-academic-challenge-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://sams.adhe.edu/Scholarship/Details/ACST",
+    "extra": "https://sams.adhe.edu/File/Applicant_UserGuide_CMS_2026.pdf",
+    "note": "Academic Challenge requires a state scholarship submission and a FAFSA. The SAMS applicant guide does not confirm the state filing cost."
+  },
+  "ar-access-to-acceleration-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://sams.adhe.edu/Scholarship/Details/A2A",
+    "extra": "https://sams.adhe.edu/Scholarship/Page/A2A/FAQ",
+    "note": "The Arkansas FAQ says students do not apply through SAMS. Their institution submits eligible students on its roster."
+  },
+  "ar-governors-distinguished-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://sams.adhe.edu/Scholarship/Details/GDS",
+    "extra": "https://sams.adhe.edu/FAQ",
+    "note": "Arkansas explains when to submit a new SAMS application for an improved score. It does not state a fee."
+  },
+  "ar-governors-scholars-achievement": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://sams.adhe.edu/Scholarship/Details/GS",
+    "extra": "https://sams.adhe.edu/File/Applicant_UserGuide_CMS_2026.pdf",
+    "note": "Some applicants must apply through Academic Challenge. The state does not state a scholarship filing fee for these routes."
+  },
+  "ar-heroes-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://sams.adhe.edu/Scholarship/Details/HEROES",
+    "extra": "https://sams.adhe.edu/File/Applicant_UserGuide_CMS_2026.pdf",
+    "note": "The Heroes checklist requires an application and supporting records. No scholarship submission fee is specified."
+  },
+  "ar-workforce-challenge-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://sams.adhe.edu/Scholarship/Details/AWC",
+    "extra": "https://sams.adhe.edu/File/6CARpt.403%20AWC.pdf",
+    "note": "Arkansas describes eligible workforce programs and funding limits. Neither the program page nor the rules specify an application fee."
+  },
+  "az-arizona-promise-program": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://collegereadyaz.com/promise/",
+    "extra": "https://www.usa.gov/fafsa",
+    "note": "The Arizona Promise FAQ says eligible students receive funding automatically after admission application and FAFSA, with no separate scholarship application."
+  },
+  "az-azleap": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://azregents.edu/azleap/",
+    "note": "Arizona identifies automatic consideration at some colleges and directs other students to their campus. A uniform fee is unconfirmed."
+  },
+  "az-law-enforcement-spouses-dependents-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://azregents.edu/law-spousesdependents/",
+    "note": "The regents link a dedicated scholarship form. The page describes tuition benefits without specifying a fee to apply."
+  },
+  "az-veteran-spouses-tuition-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://azregents.edu/veteran-spouses/",
+    "extra": "https://azregents.edu/policy/4-405-spouses-of-military-veterans-tuition-scholarship/",
+    "note": "The regents require FAFSA, proof of spousal status and a records release. No scholarship filing cost is stated."
+  },
+  "ca-bsn-nursing-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://hcai.ca.gov/workforce/financial-assistance/scholarships/bsnsp/",
+    "extra": "https://hcai.ca.gov/wp-content/uploads/2026/08/BSNSP-FY-26-27-Grant-Guide.pdf",
+    "note": "The nursing grant guide mentions a licensure surcharge as program funding. It does not specify the scholarship application fee."
+  },
+  "ca-cal-grant-a": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://www.csac.ca.gov/cal-grant/award-types",
+    "extra": "https://www.csac.ca.gov/cal-grant/faq",
+    "note": "California considers students for the appropriate Cal Grant using FAFSA or CADAA and a verified GPA. There is no individual application for this award."
+  },
+  "ca-cal-grant-b": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://www.csac.ca.gov/cal-grant/award-types",
+    "extra": "https://www.csac.ca.gov/cal-grant/faq",
+    "note": "California considers students for the appropriate Cal Grant using FAFSA or CADAA and a verified GPA. There is no individual application for this award."
+  },
+  "ca-cal-grant-c": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.csac.ca.gov/cal-grant/award-types",
+    "extra": "https://www.csac.ca.gov/cal-grant/faq",
+    "note": "Selected applicants must complete a Cal Grant C supplement. The commission does not specify the supplement filing cost."
+  },
+  "ca-chafee-grant": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.csac.ca.gov/chafee",
+    "extra": "https://www.csac.ca.gov/sites/default/files/2024-11/chafee_faq_student.pdf",
+    "note": "California requires a separate one-time Chafee application in addition to annual financial aid forms. Its filing cost is unstated."
+  },
+  "ca-college-promise-grant": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://icangotocollege.com/financial-aid/california-college-promise-grant",
+    "extra": "https://www.usa.gov/fafsa",
+    "note": "California Community Colleges directs students to apply through FAFSA or CADAA for grant consideration. The enrollment fee waiver is a separate benefit."
+  },
+  "ca-golden-state-teacher-grant": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.csac.ca.gov/gstg",
+    "extra": "https://www.csac.ca.gov/sites/default/files/2026-07/gstg-frequently-asked-questions_july-2026.pdf",
+    "note": "The teacher grant requires a separate application after FAFSA or CADAA. The FAQ does not specify a filing charge."
+  },
+  "ca-middle-class-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://www.csac.ca.gov/middle-class-scholarship",
+    "note": "The commission explicitly says no separate application is required. Timely FAFSA or CADAA submission triggers consideration."
+  },
+  "co-college-opportunity-fund": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://highered.colorado.gov/the-college-opportunity-fund",
+    "extra": "https://cof.college-assist.org/Home/Faq",
+    "note": "Colorado directs students to the COF portal. The stipend per credit is a benefit, and the portal FAQ does not specify a filing fee."
+  },
+  "co-colorado-student-grant": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://highered.colorado.gov/state-aid-available",
+    "note": "Colorado lists the Student Grant as need-based and directs students to participating institutions for application details. No statewide fee is specified."
+  },
+  "co-dependent-tuition-assistance-program": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://highered.colorado.gov/dependent-tuition-assistance-program",
+    "note": "DTAP requires a separate application with supporting records. Its discussion of covered costs does not specify an application fee."
+  },
+  "co-fostered": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://highered.colorado.gov/fostered",
+    "note": "Colorado requires a FosterEd application each year beginning in 2026–27. No cost to submit that form is stated."
+  },
+  "ct-chesla-certificate-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://chesla.org/certificate-scholarship/",
+    "note": "CHESLA links a certificate scholarship application. The published dollar figure is the award and the submission cost is unspecified."
+  },
+  "ct-chesla-undergraduate-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://chesla.org/undergraduate-scholarship/",
+    "note": "CHESLA lists Pell eligibility and a separate scholarship application window. The application cost is unstated."
+  },
+  "ct-mary-ann-handley-award": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://ctstate.edu/free-tuition",
+    "extra": "https://www.usa.gov/fafsa",
+    "note": "CT State directs students to apply for admission, register and submit the free FAFSA for funding. College expenses are separate."
+  },
+  "ct-minority-teacher-incentive-program": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://portal.ct.gov/ohe/-/media/ohe-beta/pdf/sfa-pdfs/mtipoverview.pdf",
+    "note": "The student and college official complete a nomination form for the CT Scholars portal. The state does not specify a filing cost."
+  },
+  "ct-roberta-b-willis-need-based-grant": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://portal.ct.gov/ohe/knowledge-base/articles/for-students/connecticut-student-aid-programs",
+    "extra": "https://www.usa.gov/fafsa",
+    "note": "Connecticut explicitly says the need-based grant has no program application. Students submit the FAFSA."
+  },
+  "ct-roberta-b-willis-need-merit-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://portal.ct.gov/ohe/knowledge-base/articles/for-students/connecticut-student-aid-programs",
+    "note": "The need and merit scholarship requires a counselor application as well as FAFSA. Connecticut does not specify the application fee."
+  },
+  "dc-mayors-scholars-undergraduate-program": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://osse.dc.gov/page/dc-mayors-scholars-information-students",
+    "note": "OSSE requires a separate Mayor’s Scholars application and documentation. It does not state a filing fee."
+  },
+  "dc-tuition-assistance-grant": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://osse.dc.gov/dctag",
+    "extra": "https://osse.dc.gov/sites/default/files/dc/sites/osse/service_content/attachments/DCTAG%202026-27%20Supporting%20Documents%20Checklist.pdf",
+    "note": "OSSE requires an annual DC OneApp. The application page and supporting document checklist do not state a fee."
+  },
+  "de-career-based-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://education.delaware.gov/families/college-career-life/college-scholarship-financial-aid/scholarships-and-financial-aid-resources/dheo-scholarships/",
+    "extra": "https://education.delaware.gov/families/college-career-life/college-scholarship-financial-aid/scholarships-and-financial-aid-resources/financial-aid-portal/",
+    "note": "Delaware requires an online application in its higher education portal. The state portal instructions do not confirm a fee."
+  },
+  "de-children-of-deceased-veterans-and-others": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://education.delaware.gov/families/college-career-life/college-scholarship-financial-aid/scholarships-and-financial-aid-resources/dheo-scholarships/",
+    "extra": "https://education.delaware.gov/families/college-career-life/college-scholarship-financial-aid/scholarships-and-financial-aid-resources/financial-aid-portal/",
+    "note": "Delaware requires an online application in its higher education portal. The state portal instructions do not confirm a fee."
+  },
+  "de-educator-support-scholarship-undergraduate": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://education.delaware.gov/families/college-career-life/college-scholarship-financial-aid/scholarships-and-financial-aid-resources/dheo-scholarships/",
+    "extra": "https://education.delaware.gov/families/college-career-life/college-scholarship-financial-aid/scholarships-and-financial-aid-resources/financial-aid-portal/",
+    "note": "Delaware requires an online application in its higher education portal. The state portal instructions do not confirm a fee."
+  },
+  "de-inspire-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://www.desu.edu/admissions/financial-aid/scholarships/inspire-scholarship",
+    "extra": "https://www.usa.gov/fafsa",
+    "note": "Delaware State reviews eligibility after admission and FAFSA filing, then notifies the student. The zero applies only to the scholarship."
+  },
+  "de-scholarship-incentive-program": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://education.delaware.gov/families/college-career-life/college-scholarship-financial-aid/scholarships-and-financial-aid-resources/dheo-scholarships/",
+    "extra": "https://education.delaware.gov/families/college-career-life/college-scholarship-financial-aid/scholarships-and-financial-aid-resources/financial-aid-portal/",
+    "note": "Delaware requires an online application in its higher education portal. The state portal instructions do not confirm a fee."
+  },
+  "de-seed-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.dtcc.edu/admissions-financial-aid/financial-aid-scholarships/types-aid/seed",
+    "extra": "https://www.dtcc.edu/admissions-financial-aid/financial-aid-scholarships/types-aid/seed/steps-apply/",
+    "note": "Delaware Tech lists a SEED interest and consent form and separate workforce instructions. It does not confirm a uniform application fee."
+  },
+  "fl-benacquisto-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://www.floridastudentfinancialaidsg.org/PDF/factsheets/BSP.pdf",
+    "note": "Florida’s 2026–27 Benacquisto fact sheet explicitly says an initial application is not required."
+  },
+  "fl-bright-futures-academic-scholars": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.floridastudentfinancialaidsg.org/PDF/FAS-FMS.pdf",
+    "extra": "https://www.floridastudentfinancialaidsg.org/PDF/FFAA%20Guide.pdf",
+    "note": "Florida requires the state Financial Aid Application (FFAA). The state guide does not specify a fee for that form."
+  },
+  "fl-bright-futures-gold-seal-cape": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.floridastudentfinancialaidsg.org/PDF/GSC.pdf",
+    "extra": "https://www.floridastudentfinancialaidsg.org/PDF/FFAA%20Guide.pdf",
+    "note": "Florida requires the state Financial Aid Application (FFAA). The state guide does not specify a fee for that form."
+  },
+  "fl-bright-futures-gold-seal-vocational": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.floridastudentfinancialaidsg.org/PDF/GSV.pdf",
+    "extra": "https://www.floridastudentfinancialaidsg.org/PDF/FFAA%20Guide.pdf",
+    "note": "Florida requires the state Financial Aid Application (FFAA). The state guide does not specify a fee for that form."
+  },
+  "fl-bright-futures-medallion-scholars": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.floridastudentfinancialaidsg.org/PDF/FAS-FMS.pdf",
+    "extra": "https://www.floridastudentfinancialaidsg.org/PDF/FFAA%20Guide.pdf",
+    "note": "Florida requires the state Financial Aid Application (FFAA). The state guide does not specify a fee for that form."
+  },
+  "fl-children-spouses-deceased-disabled-veterans": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.floridastudentfinancialaidsg.org/PDF/factsheets/CSDDV.pdf",
+    "extra": "https://www.floridastudentfinancialaidsg.org/PDF/FFAA%20Guide.pdf",
+    "note": "Florida requires the state Financial Aid Application (FFAA). The state guide does not specify a fee for that form."
+  },
+  "fl-effective-access-to-student-education-grant": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.floridastudentfinancialaidsg.org/PDF/factsheets/EASE.pdf",
+    "note": "The EASE fact sheet leaves application procedures to the participating institution. No statewide filing cost is specified."
+  },
+  "fl-student-assistance-grant": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.floridastudentfinancialaidsg.org/PDF/factsheets/FSAG.pdf",
+    "note": "Florida lets each participating school determine application procedures. Its grant fact sheet does not specify the uniform fee."
+  },
+  "ga-dreams-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.gafutures.org/hope-state-aid-programs/scholarships-grants/dreams/",
+    "extra": "https://www.gafutures.org/hope-state-aid-programs/scholarships-grants/dreams/application-procedure-deadline/",
+    "note": "Georgia requires the FAFSA for DREAMS and authorizes additional institutional applications. It does not specify the uniform fee."
+  },
+  "ga-dual-enrollment": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.gafutures.org/hope-state-aid-programs/scholarships-grants/dual-enrollment/",
+    "extra": "https://www.gafutures.org/hope-state-aid-programs/scholarships-grants/dual-enrollment/application-procedure/",
+    "note": "Georgia separates college admission from the Dual Enrollment funding application. It does not confirm the latter’s filing cost."
+  },
+  "ga-hope-career-grant": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.gafutures.org/hope-state-aid-programs/hope-zell-miller-grants/hope-career-grant/",
+    "extra": "https://www.gafutures.org/hope-state-aid-programs/hope-zell-miller-grants/hope-career-grant/application-procedure-and-deadline/",
+    "note": "Georgia accepts FAFSA or GSFAPP but warns that colleges may require additional applications. A fee across all routes is unconfirmed."
+  },
+  "ga-hope-grant": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.gafutures.org/hope-state-aid-programs/hope-zell-miller-grants/hope-grant/",
+    "extra": "https://www.gafutures.org/hope-state-aid-programs/hope-zell-miller-grants/hope-grant/application-procedure-and-deadline/",
+    "note": "Georgia accepts FAFSA or GSFAPP but warns that colleges may require additional applications. A fee across all routes is unconfirmed."
+  },
+  "ga-hope-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.gafutures.org/hope-state-aid-programs/hope-zell-miller-scholarships/hope-scholarship/",
+    "extra": "https://www.gafutures.org/hope-state-aid-programs/hope-zell-miller-scholarships/hope-scholarship/application-and-deadline/",
+    "note": "Georgia accepts FAFSA or GSFAPP but warns that colleges may require additional applications. A fee across all routes is unconfirmed."
+  },
+  "ga-zell-miller-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.gafutures.org/hope-state-aid-programs/hope-zell-miller-scholarships/zell-miller-scholarship/",
+    "extra": "https://www.gafutures.org/hope-state-aid-programs/hope-zell-miller-scholarships/zell-miller-scholarship/application-procedure-and-deadline/",
+    "note": "Georgia accepts FAFSA or GSFAPP but warns that colleges may require additional applications. A fee across all routes is unconfirmed."
+  },
+  "hi-b-plus-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://manoa.hawaii.edu/fas/types-of-aid/scholarships/financial-aid-scholarships/",
+    "extra": "https://hawaii.edu/costs/financial-aid",
+    "note": "The university directs B Plus applicants to campus scholarship procedures, which may involve another form. No uniform fee is stated."
+  },
+  "hi-hawaii-promise": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://uhcc.hawaii.edu/admissions/hawaii-promise.php",
+    "extra": "https://www.usa.gov/fafsa",
+    "note": "Hawaiʻi Promise lists two steps for consideration, filing the FAFSA and enrolling in classes. The FAFSA is the only listed application for aid."
+  },
+  "ia-all-iowa-opportunity-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://educate.iowa.gov/higher-ed/financial-aid/scholarships-grants/aios",
+    "extra": "https://icaps.iowacollegeaid.gov/ICAPS/ApplicationProcess/ApplicationMainPage",
+    "note": "First-time applicants must complete both the FAFSA and Iowa Financial Aid Application. The state form has no confirmed filing price."
+  },
+  "ia-future-ready-iowa-grant": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://educate.iowa.gov/higher-ed/financial-aid/scholarships-grants/future-ready-iowa-grant",
+    "extra": "https://icaps.iowacollegeaid.gov/ICAPS/ApplicationProcess/ApplicationMainPage",
+    "note": "First-time applicants must complete both the FAFSA and Iowa Financial Aid Application. The state form has no confirmed filing price."
+  },
+  "ia-iowa-tuition-grant": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://educate.iowa.gov/higher-ed/financial-aid/scholarships-grants/iowa-tuition-grant",
+    "extra": "https://www.usa.gov/fafsa",
+    "note": "The Iowa Department of Education lists the FAFSA as the sole required application for this award."
+  },
+  "ia-kibbie-grant": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://educate.iowa.gov/higher-ed/financial-aid/scholarships-grants/kibbie-grant",
+    "extra": "https://www.usa.gov/fafsa",
+    "note": "The Iowa Department of Education lists the FAFSA as the sole required application for this award."
+  },
+  "ia-last-dollar-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://educate.iowa.gov/higher-ed/financial-aid/scholarships-grants/last-dollar",
+    "extra": "https://www.usa.gov/fafsa",
+    "note": "The Iowa Department of Education lists the FAFSA as the sole required application for this award."
+  },
+  "ia-robert-d-blue-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://educate.iowa.gov/higher-ed/financial-aid/scholarships-grants/robert-d-blue-scholarship",
+    "extra": "https://www.rdblue.org/apply-now",
+    "note": "Iowa’s treasurer requires the separate Robert D. Blue application and essay. Its submission cost is unstated."
+  },
+  "id-armed-forces-pso-dependent": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://nextsteps.idaho.gov/scholarship-idaho/armed-forces-and-pso-dependent-scholarship",
+    "extra": "https://scholarships.idaho.gov/",
+    "note": "The program uses Scholarship Idaho. The official portal FAQ explicitly confirms students pay nothing to submit an application."
+  },
+  "id-launch": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://nextsteps.idaho.gov/launch",
+    "extra": "https://scholarships.idaho.gov/",
+    "note": "The program uses Scholarship Idaho. The official portal FAQ explicitly confirms students pay nothing to submit an application."
+  },
+  "id-opportunity-adult-learners": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://nextsteps.idaho.gov/scholarship-idaho/idaho-opportunity-scholarship-for-adult-learners",
+    "extra": "https://scholarships.idaho.gov/",
+    "note": "The program uses Scholarship Idaho. The official portal FAQ explicitly confirms students pay nothing to submit an application."
+  },
+  "id-opportunity-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://nextsteps.idaho.gov/scholarship-idaho/idaho-opportunity-scholarship",
+    "extra": "https://scholarships.idaho.gov/",
+    "note": "The program uses Scholarship Idaho. The official portal FAQ explicitly confirms students pay nothing to submit an application."
+  },
+  "il-aim-high-grant": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.isac.org/students/during-college/types-of-financial-aid/grants/aim-high.html",
+    "note": "ISAC directs applicants to check for additional university applications beyond FAFSA or the Illinois alternative. It does not specify the uniform fee."
+  },
+  "il-map-grant": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://www.isac.org/students/during-college/types-of-financial-aid/grants/monetary-award-program/",
+    "extra": "https://www.isac.org/paying-college/apply-financial-aid/alternative-application-illinois-financial-aid",
+    "note": "ISAC states that MAP eligibility is determined automatically from FAFSA or the Illinois Alternative Application. No separate MAP application is required."
+  },
+  "il-veterans-dependents-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.isac.org/students/during-college/types-of-financial-aid/scholarships/mia-pow-scholarship.html",
+    "extra": "https://veterans.illinois.gov/services-benefits/education/mia-pow-scholarship.html",
+    "note": "IDVA excludes institutional application fees from covered costs. It does not state a price to apply for the scholarship itself."
+  },
+  "in-21st-century-scholars": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://learnmoreindiana.org/scholars/",
+    "extra": "https://learnmoreindiana.org/resource-hub/faq/",
+    "note": "Indiana auto-enrolls eligible lunch-program students. Families outside that route use ScholarTrack, whose application fee is unspecified."
+  },
+  "in-adult-student-grant": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.in.gov/che/state-financial-aid/state-financial-aid-by-program/adult-student-grant",
+    "note": "An Adult Student Grant application through ScholarTrack is required in addition to FAFSA. No submission price is listed."
+  },
+  "in-frank-obannon-grant": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://www.in.gov/che/state-financial-aid/state-financial-aid-by-program/frank-obannon-grant",
+    "extra": "https://www.usa.gov/fafsa",
+    "note": "The commission lists submitting the FAFSA as the entire grant application step."
+  },
+  "in-mitch-daniels-early-graduation": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.in.gov/che/state-financial-aid/state-financial-aid-by-program/mitch-daniels-early-graduation-scholarship",
+    "note": "The 2027 graduate instructions require a ScholarTrack application alongside FAFSA. The application cost is unspecified."
+  },
+  "in-student-teaching-high-need": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.in.gov/che/state-financial-aid/state-financial-aid-by-program/student-teaching-scholarship-for-high-need-fields",
+    "note": "The commission requires a separate student teaching application in ScholarTrack. It does not state a fee."
+  },
+  "in-workforce-ready-grant": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.in.gov/che/state-financial-aid/state-financial-aid-by-program/workforce-ready-grant",
+    "note": "Indiana directs applicants to training providers and requires FAFSA for credit-bearing programs. It does not specify an application fee."
+  },
+  "ks-comprehensive-grant": {
+    "checked_on": "2027-01-02",
+    "status": "unavailable",
+    "cents": null,
+    "source": "https://www.k-state.edu/sfa/scholarships-aid/grants/kansas-comprehensive.html",
+    "extra": "https://www.ksrevisor.gov/statutes/chapters/ch74/074_032_0125.html",
+    "note": "Kansas State lists a FAFSA priority date. The statute requires an application but does not confirm that FAFSA alone suffices statewide or specify a fee."
+  },
+  "ks-education-opportunity-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "unavailable",
+    "cents": null,
+    "source": "https://www.ksrevisor.gov/statutes/chapters/ch74/074_032_0088.html",
+    "extra": "https://sfa.kansasregents.gov/login.jsp",
+    "note": "The statute calls for a Kansas Education Opportunity Scholarship application. Neither it nor the state aid portal states the fee."
+  },
+  "ks-state-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "unavailable",
+    "cents": null,
+    "source": "https://www.ksrevisor.gov/statutes/chapters/ch74/074_032_0238.html",
+    "extra": "https://sfa.kansasregents.gov/login.jsp",
+    "note": "Kansas requires a state scholarship application and annual financial needs statement. The statute and state aid portal do not specify a filing price."
+  },
+  "ky-cap-grant": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://www.kheaa.com/web/resources/pubs/gettingin/GI_Ch2pt2.pdf",
+    "extra": "https://www.usa.gov/fafsa",
+    "note": "KHEAA’s financial aid guide lists FAFSA as the sole CAP Grant application."
+  },
+  "ky-dual-credit-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.kheaa.com/web/scholarships-grants.faces",
+    "note": "The ban on admission and application fees applies to participating colleges. KHEAA does not separately price the scholarship form."
+  },
+  "ky-kees": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://www.kheaa.com/web/resources/pubs/gettingin/GI_Ch2pt2.pdf",
+    "note": "KHEAA’s Class of 2027 financial aid guide explicitly lists no application for KEES. Test fees are separate."
+  },
+  "ky-kentucky-tuition-grant": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://www.kheaa.com/web/resources/pubs/gettingin/GI_Ch2pt2.pdf",
+    "extra": "https://www.usa.gov/fafsa",
+    "note": "KHEAA’s financial aid guide lists FAFSA as the sole Kentucky Tuition Grant application."
+  },
+  "ky-work-ready-dual-credit": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.kheaa.com/web/scholarships-grants.faces",
+    "note": "The prohibition on extra dual-credit fees applies to colleges. No scholarship filing fee is specified."
+  },
+  "ky-work-ready-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.kheaa.com/web/scholarships-grants.faces",
+    "note": "Both FAFSA and a separate Work Ready Kentucky application are required. KHEAA lists no fee for the latter."
+  },
+  "la-geaux-teach": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://mylosfa.la.gov/paying-for-college/scholarships-grants/louisiana-geaux-teach-program/",
+    "note": "Applicants submit the Geaux Teach form through the program provider. LOSFA does not state an application fee."
+  },
+  "la-go-grant": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://mylosfa.la.gov/paying-for-college/scholarships-grants/go-grant/",
+    "note": "The Go Grant rules require FAFSA and campus assessment. They do not expressly establish a single application route or fee."
+  },
+  "la-mj-foster-promise": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://mylosfa.la.gov/paying-for-college/scholarships-grants/mjfoster/",
+    "note": "LOSFA requires a separate M.J. Foster Promise application. No submission fee is stated."
+  },
+  "la-tops": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://losfa.laregents.edu/tops/applying-for-tops/",
+    "extra": "https://www.usa.gov/fafsa",
+    "note": "LOSFA confirms the FAFSA suffices for TOPS. No TOPS Online Application is needed on that route."
+  },
+  "la-tops-tech": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://losfa.laregents.edu/tops/applying-for-tops/",
+    "extra": "https://www.usa.gov/fafsa",
+    "note": "LOSFA expressly includes TOPS Tech in the FAFSA route, with no separate TOPS application needed."
+  },
+  "la-tops-tech-early-start": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://losfa.laregents.edu/wp-content/uploads/documents/TTES-Application-August-20-2026.pdf",
+    "note": "The official Tech Early Start application sets out the required certifications but does not specify a filing charge."
+  },
+  "ma-community-college-nursing-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.mass.edu/osfa/programs/ccnursingprogram.asp",
+    "extra": "https://www.mass.edu/osfa/documents/publications/2026/OSFA-2026-2027-Guidelines/26-27-Community-College-Nursing-Scholarship-Program-Guidelines-Final.pdf",
+    "note": "Applicants are directed to the college financial aid office after FAFSA or MASFA. The nursing scholarship guidelines do not specify a filing charge."
+  },
+  "ma-herter-memorial-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.mass.edu/osfa/programs/herter.asp",
+    "note": "Students complete the Herter application after nomination. No price is stated for that submission."
+  },
+  "ma-john-and-abigail-adams-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://www.mass.edu/osfa/programs/adams.asp",
+    "note": "Massachusetts explicitly states there is no Adams scholarship application process. Eligible students are notified in their senior year."
+  },
+  "ma-masseducate-free-community-college": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.mass.edu/osfa/programs/masseducate.asp",
+    "extra": "https://www.mass.edu/osfa/documents/publications/2026/OSFA-2026-2027-Guidelines/26-27-Free-Community-College-Guidelines-Final.pdf",
+    "note": "The benefit covers college costs. State guidance lists FAFSA or MASFA and directs applicants to their campus for further steps without specifying an application fee."
+  },
+  "ma-massgrant": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://www.mass.edu/osfa/programs/massgrant.asp",
+    "extra": "https://www.mass.edu/osfa/students/faq.asp",
+    "note": "The application instructions specify FAFSA or MASFA. The state FAQ directs students to submit only one aid application. No separate MASSGrant form is required."
+  },
+  "ma-massgrant-plus": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.mass.edu/osfa/programs/massgrantplus.asp",
+    "extra": "https://www.mass.edu/osfa/documents/publications/2026/OSFA-2026-2027-Guidelines/26-27-MASSGrant-Plus-Program-Guidelines-Final.pdf",
+    "note": "Massachusetts lists FAFSA or MASFA and refers applicants to their campus for further application details. A separate fee is not addressed."
+  },
+  "md-2-plus-2-transfer-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://mhec.maryland.gov/preparing/Pages/FinancialAid/ProgramDescriptions/prog_2_plus_2.aspx",
+    "extra": "https://mhec.maryland.gov/preparing/Documents/2026-2027%202+2%20Transfer%20Scholarship%20FAQs.pdf",
+    "note": "Maryland requires an initial 2+2 application. The renewal exemption does not establish the cost of filing initially."
+  },
+  "md-community-college-promise": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://mhec.maryland.gov/preparing/Pages/FinancialAid/ProgramDescriptions/prog_MDCommunityCollegePromiseScholarship.aspx",
+    "note": "Maryland requires contact with the local college after filing for aid. Application requirements vary by enrollment route and no universal fee is stated."
+  },
+  "md-delegate-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://mhec.maryland.gov/preparing/Pages/FinancialAid/ProgramDescriptions/prog_delegate.aspx",
+    "note": "The local delegate provides application instructions. The state page does not specify a fee."
+  },
+  "md-educational-assistance-grant": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://mhec.maryland.gov/preparing/Pages/FinancialAid/ProgramDescriptions/prog_ea.aspx",
+    "note": "Maryland says MDCAPS automatically considers eligible students after FAFSA or One-App. Supporting documents may be requested."
+  },
+  "md-guaranteed-access-grant": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://mhec.maryland.gov/preparing/Pages/FinancialAid/ProgramDescriptions/prog_gagrant.aspx",
+    "note": "Maryland says MDCAPS automatically considers eligible students after FAFSA or One-App. Supporting documents may be requested."
+  },
+  "md-senatorial-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://mhec.maryland.gov/preparing/Pages/FinancialAid/ProgramDescriptions/prog_senatorial.aspx",
+    "note": "The local senator provides application instructions. The state page does not specify a fee."
+  },
+  "me-doctors-for-maines-future": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.famemaine.com/affording-education/pay-for-school/maine-grant-tuition-programs/doctors-for-maines-future-scholarship/",
+    "note": "Each participating medical school provides its own application instructions. FAME does not state a uniform fee."
+  },
+  "me-free-college-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://www.mccs.me.edu/free-college/",
+    "note": "Maine community colleges automatically consider applicants and explicitly say there is no separate scholarship application."
+  },
+  "me-maine-state-grant": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://www.famemaine.com/affording-education/pay-for-school/maine-grant-tuition-programs/maine-state-grant-program/",
+    "extra": "https://www.usa.gov/fafsa",
+    "note": "FAME confirms automatic consideration after the FAFSA and explicitly says no other forms are required."
+  },
+  "me-tuition-waiver-foster-care": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.famemaine.com/affording-education/pay-for-school/maine-grant-tuition-programs/tuition-waiver-program/",
+    "note": "FAME describes a separate waiver application. A free postal postmark does not establish the application price."
+  },
+  "mi-achievement-scholarship-university": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://www.michigan.gov/mistudentaid/programs/michigan-achievement-scholarship/college-and-university/frequently-asked-questions/for-students-and-families/eligibility",
+    "extra": "https://www.usa.gov/fafsa",
+    "note": "Michigan confirms there is no separate Achievement Scholarship application. Students complete the FAFSA."
+  },
+  "mi-achievement-skills-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.michigan.gov/mistudentaid/programs/michigan-achievement-scholarship/career-training",
+    "extra": "https://www.michigan.gov/mistudentaid/programs/michigan-achievement-scholarship/career-training/frequently-asked-questions",
+    "note": "The distinct Skills Scholarship requires a MiSSG application. No filing fee is stated."
+  },
+  "mi-community-college-guarantee": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://www.michigan.gov/mistudentaid/programs/michigan-achievement-scholarship/community-college-guarantee/frequently-asked-questions/for-students-and-families/eligibility",
+    "extra": "https://www.usa.gov/fafsa",
+    "note": "The Community College Guarantee FAQ confirms the FAFSA is sufficient without a separate Achievement Scholarship form."
+  },
+  "mi-fostering-futures-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.michigan.gov/mistudentaid/programs/fostering-futures-scholarship",
+    "note": "Michigan requires a Fostering Futures application even though it only needs to be filed once. No submission price is given."
+  },
+  "mi-reconnect": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.michigan.gov/reconnect/community-college",
+    "extra": "https://www.michigan.gov/reconnect/faqs",
+    "note": "Reconnect has a separate application. Its FAQ addresses college application costs but gives no price for applying to Reconnect."
+  },
+  "mi-tuition-incentive-program": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://www.michigan.gov/mistudentaid/-/media/Project/Websites/mistudentaid/Manuals/State_Programs_Procedures_Manual_2026-27.pdf",
+    "extra": "https://www.usa.gov/fafsa",
+    "note": "The Michigan manual states that FAFSA serves as the application. A separate TIP form applied only to classes before 2020."
+  },
+  "mn-fostering-independence-grant": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://ohe.mn.gov/sites/default/files/2026-11/2026-2027%20FIG%20State%20Financial%20Aid%20Manual_ADA.pdf",
+    "extra": "https://www.usa.gov/fafsa",
+    "note": "The 2026-27 state manual explains that answering the foster care question on FAFSA or the Minnesota alternative aid form triggers eligibility review."
+  },
+  "mn-indian-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://ohe.mn.gov/sites/default/files/2026-12/2026-2027%20FA%20Manual%20MISP_ADA.pdf",
+    "note": "The state manual requires a separate Minnesota Indian Scholarship application and ancestry verification. No filing charge is specified."
+  },
+  "mn-north-star-promise": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://ohe.mn.gov/sites/default/files/2026-09/NSP%20Fact%20Sheet_Sep2026_web_ADA.pdf",
+    "extra": "https://www.mnstate.edu/cost-aid/financial-aid/grants",
+    "note": "The state fact sheet specifies filing FAFSA or the Minnesota alternative aid application. Minnesota State Moorhead explicitly says no additional application is required."
+  },
+  "mn-state-grant": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.revisor.mn.gov/statutes/cite/136A.121",
+    "extra": "https://ohe.mn.gov/sites/default/files/2025-09/2025-2026%20MN%20State%20Grant%20Manual_updated%20092425_ADA.pdf",
+    "note": "The 2025-26 manual describes applying through FAFSA. Current law requires annual filing but does not confirm a fee or sole current application route."
+  },
+  "mn-student-teacher-grant": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://ohe.mn.gov/minnesota-student-teacher-grant",
+    "extra": "https://ohe.mn.gov/student-teacher-grants-faqs",
+    "note": "The state requires a separate teacher grant application. Its FAQ does not specify a submission fee."
+  },
+  "mo-a-plus-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://dhewd.mo.gov/ppc/grants-scholarships/a-plus",
+    "note": "Missouri says no paper application is needed but directs students to their school for additional requirements. It does not state a universal application fee."
+  },
+  "mo-access-missouri-grant": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://dhewd.mo.gov/ppc/grants-scholarships/access-mo",
+    "extra": "https://www.usa.gov/fafsa",
+    "note": "Missouri explicitly says it receives FAFSA data directly and has no separate Access Missouri application."
+  },
+  "mo-advanced-placement-incentive-grant": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://dhewd.mo.gov/ppc/grants-scholarships/advanced-placement",
+    "note": "The department requires its Advanced Placement Incentive Grant form and school certification. No submission price is given."
+  },
+  "mo-bright-flight-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://dhewd.mo.gov/ppc/grants-scholarships/bright-flight",
+    "note": "Missouri confirms there is no Bright Flight application. ACT or SAT testing costs are separate."
+  },
+  "ms-eminent-scholars-grant": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.msfinancialaid.org/programs/mesg-mississippi-eminent-scholars-grant/",
+    "extra": "https://www.msfinancialaid.org/students-parents/application-process/maapp-mississippi-aid-application/",
+    "note": "MESG requires the annual Mississippi Aid Application. No application price is given."
+  },
+  "ms-faith-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.msfinancialaid.org/programs/faith-scholarship/",
+    "extra": "https://www.msfinancialaid.org/students-parents/application-process/maapp-mississippi-aid-application/",
+    "note": "FAITH requires the Mississippi Aid Application and supporting eligibility information. No filing price is stated."
+  },
+  "ms-help-grant": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.msfinancialaid.org/programs/help-higher-ed-legislative-plan/",
+    "extra": "https://www.msfinancialaid.org/students-parents/application-process/maapp-mississippi-aid-application/",
+    "note": "HELP requires the Mississippi Aid Application. Free help completing forms does not establish a filing fee."
+  },
+  "ms-tuition-assistance-grant": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.msfinancialaid.org/programs/mtag-mississippi-tuition-assistance-grant/",
+    "extra": "https://www.msfinancialaid.org/students-parents/application-process/maapp-mississippi-aid-application/",
+    "note": "MTAG requires the Mississippi Aid Application. The filing instructions do not specify the submission price."
+  },
+  "ms-upskill-grant": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.msfinancialaid.org/programs/upskill/",
+    "extra": "https://www.msfinancialaid.org/students-parents/application-process/maapp-mississippi-aid-application/",
+    "note": "UPSKILL requires the Mississippi Aid Application in addition to supporting FAFSA information. The state does not specify a filing fee."
+  },
+  "mt-2-plus-2-honor-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://applymontana.mus.edu/paying-for-school/scholarships/2-plus-2-honor-scholarship.html",
+    "extra": "https://awardmontana.mus.edu/awardmontanafaq.html#scholarship_waiver_faq",
+    "note": "Applicants submit a 2 Plus 2 form through Award Montana. Neither the instructions nor the portal FAQ states its price."
+  },
+  "mt-gianforte-trade-technology-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://applymontana.mus.edu/paying-for-school/scholarships/gianforte-trade-and-technology-scholarships.html",
+    "extra": "https://awardmontana.mus.edu/awardmontanafaq.html#scholarship_waiver_faq",
+    "note": "The Award Montana application is distinct from any FAFSA requirement. Its submission price is not specified."
+  },
+  "mt-mus-honor-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.mus.edu/Prepare/Pay/Scholarships/MUS_Honor_Scholarship.html",
+    "extra": "https://awardmontana.mus.edu/awardmontanafaq.html#scholarship_waiver_faq",
+    "note": "The MUS Honor Scholarship requires a portal application and document uploads. The application price is unspecified."
+  },
+  "mt-stem-healthcare-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.mus.edu/Prepare/Pay/Scholarships/STEM_Scholarship.html",
+    "extra": "https://awardmontana.mus.edu/awardmontanafaq.html#scholarship_waiver_faq",
+    "note": "Montana requires a separate STEM application through Award Montana but does not state a filing fee."
+  },
+  "nc-children-of-wartime-veterans": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.milvets.nc.gov/scholarships/scholarship-application-process",
+    "extra": "https://www.milvets.nc.gov/scholarships",
+    "note": "The agency describes its scholarship portal and required documents. The filing cost is unspecified."
+  },
+  "nc-need-based-scholarship-private-colleges": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://www.cfnc.org/pay-for-college/apply-for-financial-aid/nc-need-based-scholarship-for-private-college-students/",
+    "extra": "https://www.usa.gov/fafsa",
+    "note": "The scholarship page confirms automatic consideration once FAFSA is filed."
+  },
+  "nc-next-nc-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://www.cfnc.org/pay-for-college/next-nc-scholarship/",
+    "extra": "https://www.usa.gov/fafsa",
+    "note": "Next NC explicitly confirms that the FAFSA is sufficient and there are no additional forms."
+  },
+  "nd-native-american-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.ndsu.edu/onestop/finaid/awards/scholarships/resident",
+    "extra": "https://ndlegis.gov/cencode/t15c63.pdf",
+    "note": "North Dakota State University directs students to a separate Native American Scholarship form. Neither it nor the state statute specifies an application fee."
+  },
+  "nd-north-dakota-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.nd.gov/dpi/familiescommunity/students/north-dakota-scholarship",
+    "note": "North Dakota requires a scholarship portal submission. The published directions do not specify the filing price."
+  },
+  "nd-scholars-program": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://www.ndsu.edu/onestop/finaid/awards/scholarships/resident",
+    "extra": "https://ndlegis.gov/cencode/t15c62-5.pdf",
+    "note": "North Dakota State University confirms no separate application is required for the Scholars Program. Standardized test costs are separate."
+  },
+  "nd-state-grant": {
+    "checked_on": "2027-01-02",
+    "status": "unavailable",
+    "cents": null,
+    "source": "https://www.ndsu.edu/onestop/finaid/awards/grants/state",
+    "extra": "https://ndlegis.gov/cencode/t15c62-4.pdf",
+    "note": "The university system page was unavailable. NDSU describes FAFSA-based eligibility and automatic acceptance of awards but does not confirm an application price."
+  },
+  "ne-access-college-early-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://ccpe.nebraska.gov/access-college-early-ace-scholarship-program",
+    "note": "The ACE Student Application is required. Coverage of course tuition and mandatory fees does not establish the application fee."
+  },
+  "ne-career-scholarship-community-colleges": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://ccpe.nebraska.gov/ne-career-scholarship-community-colleges",
+    "note": "Each community college receives and processes its own scholarship applications. No statewide filing price is stated."
+  },
+  "ne-community-college-gap-assistance": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://ccpe.nebraska.gov/gap",
+    "note": "Nebraska distributes funding to six community colleges that select students. The state page does not specify an application price."
+  },
+  "ne-opportunity-grant": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://ccpe.nebraska.gov/nebraska-opportunity-grant-nog",
+    "note": "Nebraska says some schools require their own application in addition to FAFSA. A uniform filing fee is not stated."
+  },
+  "nh-scholarships-for-orphans-of-veterans": {
+    "checked_on": "2027-01-02",
+    "status": "unavailable",
+    "cents": null,
+    "source": "https://gc.nh.gov/rsa/html/XV/193/193-19.htm",
+    "extra": "https://gc.nh.gov/rsa/html/XV/193/193-20.htm",
+    "note": "The education department page denied access. State law addresses tuition and expenses but does not set an application fee."
+  },
+  "nj-community-college-opportunity-grant": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://www.hesaa.org/Pages/CCOG.aspx",
+    "note": "HESAA confirms automatic consideration after FAFSA or the NJ Alternative Financial Aid Application."
+  },
+  "nj-educational-opportunity-fund": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.nj.gov/highereducation/EOF/EOF_Eligibility.shtml",
+    "note": "Campuses manage EOF admission and application procedures. The state does not specify a uniform application fee."
+  },
+  "nj-garden-state-guarantee": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://www.hesaa.org/Pages/gsg.aspx",
+    "note": "HESAA confirms automatic consideration after FAFSA or the NJ Alternative Financial Aid Application."
+  },
+  "nj-governors-urban-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.hesaa.org/Pages/GUS.aspx",
+    "note": "HESAA requires FAFSA or the state alternative form. The instructions do not explicitly rule out additional filing costs."
+  },
+  "nj-stars": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.hesaa.org/Documents/FactSheets/NJSTARS/FactSheetfor2027HSGrad.pdf",
+    "note": "The NJ STARS fact sheet directs students to satisfy county college application rules and complete their state aid record. It does not state a filing fee."
+  },
+  "nj-tuition-aid-grant": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://www.hesaa.org/Documents/TAG_program.pdf",
+    "extra": "https://www.usa.gov/fafsa",
+    "note": "HESAA confirms the FAFSA or NJ Alternative Financial Aid Application alone suffices for TAG consideration."
+  },
+  "nm-lottery-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://www.reachhighernm.com/recent-high-school-graduate/",
+    "note": "New Mexico public colleges automatically award eligible students the scholarship at registration. No separate application is required."
+  },
+  "nm-native-american-tuition-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://hed.nm.gov/financial-aid/scholarships/new-mexico-native-american-tuition-scholarship",
+    "note": "The department lists a submission window and account requirement without stating an application fee."
+  },
+  "nm-opportunity-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://www.reachhighernm.com/returning-students/",
+    "note": "New Mexico public colleges automatically award eligible students the scholarship at registration. No separate application is required."
+  },
+  "nm-student-incentive-grant": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://hed.nm.gov/financial-aid/scholarships/student-incentive",
+    "note": "The department directs students to their college financial aid office for application instructions. It gives no fee amount."
+  },
+  "nm-teacher-preparation-affordability-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://hed.nm.gov/financial-aid/scholarships/teacher-preparation-affordability-scholarship-program",
+    "note": "The teacher preparation program handles applications locally. The state lists expenses covered but does not specify the application fee."
+  },
+  "nv-governor-guinn-millennium-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "unavailable",
+    "cents": null,
+    "source": "https://www.csn.edu/millennium-scholarship",
+    "note": "CSN describes high school reporting and award acceptance. It refers other cases, including home schooling, to the treasurer and does not confirm fees for all routes."
+  },
+  "nv-promise-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://nshe.nevada.edu/system-administration/departments/asa/students/financial-aid/nevada-promise-scholarship/",
+    "extra": "https://www.csn.edu/promise",
+    "note": "NSHE describes coverage of registration costs. Neither NSHE nor the CSN application guidance specifies a scholarship application fee."
+  },
+  "nv-silver-state-opportunity-grant": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://nshe.nevada.edu/system-administration/departments/asa/students/financial-aid/silver-state-opportunity-grant/",
+    "note": "NSHE allows FAFSA or an alternative provided by the college. It does not specify filing costs across both routes."
+  },
+  "nv-teach-nevada-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://doe.nv.gov/educator-licensure/nevada-scholarship-opportunities",
+    "note": "Prospective teachers apply through approved preparation programs. Covered tuition and registration costs do not establish the application fee."
+  },
+  "ny-enhanced-tuition-award": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://hesc.ny.gov/find-aid/nys-grants-scholarships/enhanced-tuition-award-eta",
+    "extra": "https://hesc.ny.gov/find-aid/nys-grants-scholarships/enhanced-tuition-award-eta/enhanced-tuition-awards-eta-faqs",
+    "note": "HESC describes the award application and annual aid forms without stating an application fee."
+  },
+  "ny-excelsior-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://hesc.ny.gov/find-aid/nys-grants-scholarships/excelsior-scholarship-program",
+    "extra": "https://hesc.ny.gov/find-aid/nys-grants-scholarships/excelsior-scholarship-program/excelsior-scholarship-faqs",
+    "note": "HESC describes tuition coverage and a separate Excelsior application. The scholarship FAQ does not specify a filing fee."
+  },
+  "ny-math-and-science-teaching-incentive": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://hesc.ny.gov/find-aid/nys-grants-scholarships/nys-math-and-science-teaching-incentive-program",
+    "note": "HESC reports the teaching incentive application closed and does not state a filing fee."
+  },
+  "ny-memorial-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://hesc.ny.gov/find-aid/nys-grants-scholarships/nys-memorial-scholarship",
+    "note": "HESC requires a separate Memorial Scholarship supplement for each applicant and does not state a filing fee."
+  },
+  "ny-merit-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://hesc.ny.gov/merit",
+    "note": "HESC requires the MERIT application and signed web supplement. No fee is specified for this filing."
+  },
+  "ny-part-time-tap": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://hesc.ny.gov/find-aid/nys-grants-scholarships/part-time-tuition-assistance-program-tap",
+    "extra": "https://www.tap.hesc.ny.gov/totw/",
+    "note": "HESC requires a separate TAP application after FAFSA or an alternate pathway. The state payment application page does not specify a filing fee."
+  },
+  "ny-scholarships-for-academic-excellence": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://hesc.ny.gov/SAE",
+    "note": "High schools nominate students. HESC also requests aid paperwork and does not specify whether any application fee applies."
+  },
+  "ny-stem-incentive-program": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://hesc.ny.gov/find-aid/nys-grants-scholarships/nys-science-technology-engineering-and-mathematics-stem-incentive",
+    "extra": "https://hesc.ny.gov/STEM-faqs",
+    "note": "HESC describes a STEM application beyond FAFSA and TAP. The FAQ does not specify the filing price."
+  },
+  "ny-tuition-assistance-program": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://hesc.ny.gov/find-aid/nys-grants-scholarships/tuition-assistance-program-tap",
+    "extra": "https://www.tap.hesc.ny.gov/totw/",
+    "note": "HESC requires a separate TAP application after FAFSA or an alternate pathway. The state payment application page does not specify a filing fee."
+  },
+  "oh-choose-ohio-first": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.cincinnatistate.edu/financial-aid-types/scholarships/choose-ohio-first-scholarship/",
+    "extra": "https://www.shawnee.edu/financial-aid/scholarships/choose-ohio-first/index.html",
+    "note": "Cincinnati State requires a scholarship application. Shawnee State uses the admission application. No statewide fee is established."
+  },
+  "oh-college-opportunity-grant": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://codes.ohio.gov/ohio-administrative-code/rule-3333-1-09.1",
+    "extra": "https://www.usa.gov/fafsa",
+    "note": "Ohio Administrative Code 3333-1-09.1(F) lists FAFSA as the student filing. The state system determines eligibility from each submitted record."
+  },
+  "oh-governors-merit-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "unavailable",
+    "cents": null,
+    "source": "https://codes.ohio.gov/ohio-revised-code/section-3333.1210",
+    "note": "The state program page was unavailable. State law specifies a residency commitment for recipients but does not address application fees."
+  },
+  "oh-war-orphan-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.cincinnatistate.edu/financial-aid-types/grants/",
+    "extra": "https://codes.ohio.gov/ohio-revised-code/chapter-5910",
+    "note": "Cincinnati State specifies an annual application for Ohio War Orphans. Neither the college nor the statute lists a filing fee."
+  },
+  "oh-work-ready-grant": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.clarkstate.edu/community/foundation/ohio-work-ready/",
+    "extra": "https://codes.ohio.gov/ohio-revised-code/section-3333.24",
+    "note": "Clark State automatically considers eligible FAFSA filers. Ohio law leaves the filing process to the chancellor, and the college’s policy does not confirm costs statewide."
+  },
+  "ok-inspired-to-teach": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.okcollegestart.org/Financial_Aid_Planning/Scholarships/Career_Scholarships/Inspired_to_Teach.aspx",
+    "note": "Applicants work through the campus Inspired to Teach program. Its submission instructions do not specify the filing fee."
+  },
+  "ok-oklahomas-promise": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://okpromise.org/application-requirements/",
+    "note": "The Promise application rules cover documentation and submission deadlines without a fee statement."
+  },
+  "ok-rising-scholars-award": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.okcollegestart.org/Financial_Aid_Planning/Scholarships/Academic_Scholarships/Oklahoma_Rising_Scholars_Award.aspx",
+    "note": "The current Rising Scholars page requires an online form even for automatic qualifiers. It does not specify the application fee."
+  },
+  "ok-tuition-aid-grant": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://www.okcollegestart.org/Financial_Aid_Planning/Oklahoma_Grants/OTAG_FAQs.aspx",
+    "extra": "https://www.usa.gov/fafsa",
+    "note": "The state FAQ explicitly confirms automatic consideration through FAFSA with Oklahoma residency reported."
+  },
+  "ok-workforce-ready-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.okcollegestart.org/Financial_Aid_Planning/Scholarships/Scholarship_Workforce_Ready.aspx",
+    "note": "The published application process lists required materials and review steps without an application fee."
+  },
+  "or-opportunity-grant": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://oregonstudentaid.gov/grants/oregon-opportunity-grant/",
+    "extra": "https://oregonstudentaid.gov/media/llkhpidd/orsaa-tip-sheets-2026_english-92926-final.pdf",
+    "note": "Oregon requires only FAFSA or ORSAA for the grant. Its ORSAA instructions explicitly confirm free submission."
+  },
+  "or-oregon-promise-grant": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://oregonstudentaid.gov/grants/oregon-promise-grant/",
+    "note": "Oregon Promise has its own application beyond student aid forms. No fee is specified."
+  },
+  "or-teacher-scholars-program-grant": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://oregonstudentaid.gov/grants/oregon-teacher-scholars-program-grant/",
+    "note": "The Teacher Scholars application is required in addition to FAFSA or ORSAA. No fee is specified for the grant form."
+  },
+  "or-tribal-student-grant": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://oregonstudentaid.gov/grants/oregon-tribal-student-grant/",
+    "note": "Oregon lists a separate Tribal Student Grant application and does not state a filing fee."
+  },
+  "pa-chafee-education-training-grant": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.pheaa.org/funding-opportunities/other-educational-aid/chafee-program",
+    "note": "PHEAA supplies a Chafee education and training grant application without specifying an application fee."
+  },
+  "pa-grow-pa-scholarship-grant": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.pheaa.org/funding-opportunities/grow-pa-scholarship-grant-program",
+    "note": "PHEAA describes an annual Grow PA application and service obligations without stating an application fee."
+  },
+  "pa-national-guard-military-family-education": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.pheaa.org/funding-opportunities/aid-for-military-national-guard/military-family-education",
+    "note": "PHEAA describes applying through Account Access. The service commitment and possible repayment do not establish an application fee."
+  },
+  "pa-path-program": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.pheaa.org/funding-opportunities/other-educational-aid/path",
+    "note": "A participating PATH partner must nominate the student. PHEAA does not specify fees for the underlying partner scholarship process."
+  },
+  "pa-postsecondary-educational-gratuity": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.pheaa.org/funding-opportunities/other-educational-aid/postsecondary-educational-gratuity",
+    "note": "PHEAA describes tuition and other cost waivers and a separate PEGP form. It does not state a filing fee."
+  },
+  "pa-ready-to-succeed-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://www.pheaa.org/funding-opportunities/other-educational-aid/rtss",
+    "note": "PHEAA explicitly states there is no separate RTSS student application. Participating schools nominate students."
+  },
+  "pa-state-grant": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.pheaa.org/grants/state-grant-program",
+    "note": "PHEAA requires state grant forms beyond FAFSA for new applicants. The cost of filing those forms is unspecified."
+  },
+  "pa-targeted-industry-program": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.pheaa.org/funding-opportunities/pa-tip",
+    "note": "PHEAA lists a separate PA-TIP student application and does not specify its filing fee."
+  },
+  "pv-american-indian-college-fund": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://collegefund.org/students/scholarships/",
+    "extra": "https://collegefund.org/students/scholarships/application-faqs/",
+    "note": "One application can cover several awards. The College Fund does not specify the price of that application."
+  },
+  "pv-apia-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://apiascholars.org/scholarships/",
+    "extra": "https://apiascholars.org/scholarships/application-support/faq/",
+    "note": "The application FAQ describes educational fees the award may cover without stating an application charge."
+  },
+  "pv-burger-king-scholars": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.burgerkingfoundation.org/programs/burger-king-sm-scholars",
+    "extra": "https://scholarshipamerica.org/scholarship/burgerking/",
+    "note": "The sponsor and Scholarship America describe how to apply. Neither specifies a charge for submitting the application."
+  },
+  "pv-cobell-undergraduate": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://cobellscholar.org/scholarships/undergraduate/",
+    "extra": "https://cobellscholar.org/how-to-apply/",
+    "note": "Cobell describes its application steps and eligible college expenses without specifying a fee to submit."
+  },
+  "pv-coca-cola-scholars": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.coca-colascholarsfoundation.org/apply/",
+    "extra": "https://www.coca-colascholarsfoundation.org/about/faq",
+    "note": "The foundation links to free search tools. The application instructions and FAQ do not specify a scholarship application fee."
+  },
+  "pv-davidson-fellows": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.davidsongifted.org/gifted-programs/fellows-scholarship/",
+    "extra": "https://www.davidsongifted.org/gifted-programs/fellows-scholarship/eligibility/",
+    "note": "Davidson discusses paid preparation programs. The scholarship application fee is not stated."
+  },
+  "pv-elks-most-valuable-student": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.elks.org/scholars/scholarships/mvs.cfm",
+    "extra": "https://www.elks.org/scholarWeb/resources/mvsFAQ.cfm",
+    "note": "The Elks FAQ covers selection and financial need without specifying a submission fee."
+  },
+  "pv-equitable-excellence": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://equitable.com/foundation/equitable-excellence-scholarship",
+    "extra": "https://scholarshipamerica.org/scholarship/equitableexcellence/",
+    "note": "The sponsor and Scholarship America explain the award and eligibility without stating a fee for submission."
+  },
+  "pv-folds-of-honor": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://foldsofhonor.org/scholarships/",
+    "note": "The FAQ addresses covered tuition and expenses without specifying a fee for the scholarship application."
+  },
+  "pv-gates-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.thegatesscholarship.org/scholarship/",
+    "extra": "https://www.thegatesscholarship.org/help-center/student/eligibility/",
+    "note": "The sponsor explains which expenses the award covers without specifying a fee to apply."
+  },
+  "pv-hispanic-scholarship-fund": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.hsf.net/scholarship/",
+    "extra": "https://www.hsf.net/help-center/student/general/",
+    "note": "HSF requires financial aid information. The FAFSA is free, but the separate scholar application has no published price on this page."
+  },
+  "pv-jack-kent-cooke-college": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://www.jkcf.org/our-scholarships/college-scholarship-program/faqs/",
+    "extra": "https://www.jkcf.org/our-scholarships/college-scholarship-program/",
+    "note": "The Cooke Foundation FAQ explicitly says there is no cost to complete or submit this scholarship application."
+  },
+  "pv-jack-kent-cooke-transfer": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://www.jkcf.org/our-scholarships/undergraduate-transfer-scholarship/faqs/",
+    "extra": "https://www.jkcf.org/our-scholarships/undergraduate-transfer-scholarship/",
+    "note": "The Cooke Foundation FAQ explicitly says there is no cost to complete or submit this scholarship application."
+  },
+  "pv-jackie-robinson-foundation": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://jackierobinson.org/apply/",
+    "extra": "https://jackierobinson.org/apply/application-faqs/",
+    "note": "The foundation lists required application materials and links to college planning resources without disclosing a submission fee."
+  },
+  "pv-point-foundation-flagship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://pointfoundation.org/scholarships/flagship",
+    "extra": "https://pointfoundation.org/scholarships/resources",
+    "note": "Point provides application resources and funding information without specifying a scholarship submission fee."
+  },
+  "pv-questbridge-national-college-match": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://www.questbridge.org/apply-to-college/programs/national-college-match/apply",
+    "extra": "https://www.questbridge.org/apply-to-college/programs/national-college-match",
+    "note": "QuestBridge explicitly describes the National College Match application as free."
+  },
+  "pv-regeneron-science-talent-search": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.societyforscience.org/regeneron-sts/official-rules/",
+    "extra": "https://sspcdn.blob.core.windows.net/files/Documents/SEP/STS/2027/Application/Official-Rules.pdf",
+    "note": "The 2027 rules discuss paid research programs and coaching. They do not state a fee to enter the competition."
+  },
+  "pv-ron-brown-scholar": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://ronbrown.org/ron-brown-scholarship/",
+    "note": "The program publishes its application timeline and instructions without specifying a fee to apply."
+  },
+  "pv-vfw-voice-of-democracy": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.vfw.org/community/youth-and-education/youth-scholarships",
+    "extra": "https://vfw-org-hqagarhxahbybyd9.z01.azurefd.net/-/media/VFWSite/Files/Community/Youth-and-Education/Voice-of-Democracy-Entry-Form-Fillable.pdf?v=1&d=20260410T233747Z&la=en",
+    "note": "The VFW entry form lists the required recording, essay and documents without stating an entry fee."
+  },
+  "ri-hope-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://www.ric.edu/admissions-financial-aid/scholarship-opportunities/hope-scholarship",
+    "note": "Rhode Island College automatically reviews academic records before junior year and explicitly waives the need for a scholarship application."
+  },
+  "ri-rhode-island-promise": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://riopc.edu/policies/rhode-island-promise-scholarship-program-policies-and-procedures/",
+    "note": "The Promise policy requires FAFSA and other financial aid forms where applicable. It does not specify a filing fee."
+  },
+  "sc-hope-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://www.che.sc.gov/sites/che/files/Documents/General%20Public/FAQ_HOPE_2021.pdf",
+    "extra": "https://www.che.sc.gov/students-families-and-military/scholarships-and-grants-sc-residents",
+    "note": "The commission FAQ explicitly requires no HOPE application. Colleges determine eligibility from transcripts."
+  },
+  "sc-life-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://www.che.sc.gov/sites/che/files/Documents/Students%2C%20Families%2C%20Military/Scholarships/FAQ-LIFE-3_2023.pdf",
+    "extra": "https://www.che.sc.gov/students-families-and-military/scholarships-and-grants-sc-residents",
+    "note": "The commission FAQ states there is no LIFE application. Colleges automatically determine eligibility."
+  },
+  "sc-need-based-grant": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.che.sc.gov/sites/che/files/Documents/Students%2C%20Families%2C%20Military/Scholarships/NBG_Q%26A_May_2025_Kathryn%20Harris.pdf",
+    "extra": "https://www.che.sc.gov/students-families-and-military/scholarships-and-grants-sc-residents",
+    "note": "The commission calls FAFSA the first step and directs applicants to their college for any additional requirements. No fee is stated."
+  },
+  "sc-palmetto-fellows": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.che.sc.gov/sites/che/files/Documents/Students%2C%20Families%2C%20Military/Scholarships/UPDATED_PFS_QA_October2022.pdf",
+    "extra": "https://www.che.sc.gov/students-families-and-military/scholarships-and-grants-sc-residents",
+    "note": "The commission describes an application submitted through school officials without specifying a filing fee."
+  },
+  "sc-tuition-grant": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://sctuitiongrants.org/how-to-apply/",
+    "extra": "https://www.usa.gov/fafsa",
+    "note": "The Tuition Grants Commission identifies FAFSA as the application. Listing the participating college sends it to the commission."
+  },
+  "sc-wins": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.sctechsystem.edu/sc-wins/",
+    "note": "The state technical college system specifies covered expenses and refers students to local colleges without listing an application fee."
+  },
+  "sd-jump-start-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://tdx.sdbor.edu/TDClient/33/Portal/KB/ArticleDet?ID=252",
+    "note": "The Board of Regents describes a separate Jump Start portal application without a fee statement."
+  },
+  "sd-needs-based-grant": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://tdx.sdbor.edu/TDClient/33/Portal/KB/ArticleDet?ID=311",
+    "extra": "https://www.usa.gov/fafsa",
+    "note": "The Board of Regents explicitly requires no separate application form. Colleges assess FAFSA and institutional information."
+  },
+  "sd-opportunity-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://tdx.sdbor.edu/TDClient/33/Portal/KB/ArticleDet?ID=287",
+    "note": "The Board of Regents requires a Scholarship Portal application and does not state a filing fee."
+  },
+  "tn-dual-enrollment-grant": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.collegefortn.org/dualenrollment/",
+    "note": "The Dual Enrollment Grant has a separate online application. The instructions do not specify a fee."
+  },
+  "tn-hope-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://www.collegefortn.org/tennessee-hope-scholarship-3/",
+    "extra": "https://www.usa.gov/fafsa",
+    "note": "Tennessee explicitly says completing FAFSA constitutes applying for the HOPE Scholarship."
+  },
+  "tn-promise": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.collegefortn.org/tennessee-promise-scholarship/",
+    "note": "Tennessee requires a separate Promise application in the student portal in addition to FAFSA. No filing fee is stated."
+  },
+  "tn-reconnect-grant": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.collegefortn.org/tennessee-reconnect/",
+    "note": "Tennessee requires a Reconnect application in addition to FAFSA and does not specify a fee for the grant application."
+  },
+  "tn-student-assistance-award": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://www.collegefortn.org/tennessee-financial-aid/tennessee-student-assistance-award/",
+    "extra": "https://www.usa.gov/fafsa",
+    "note": "The award application instructions specify applying by completing FAFSA. The listed application step is the free federal form."
+  },
+  "tx-foster-care-tuition-exemption": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.hhloans.com/types-of-financial-aid/tuition-exemptions-related-to-individuals-currently-or-formerly-in-foster-care-in-texas/",
+    "note": "Texas requires submission of Form 1810 to the college. The exemption page does not specify a filing fee."
+  },
+  "tx-hazlewood-legacy": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://tvc.texas.gov/education/hazlewood/",
+    "note": "The Hazlewood exemption covers specified college charges. The required campus application packet has no published fee amount."
+  },
+  "tx-nursing-students-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.highered.texas.gov/student-financial-aid-programs/work-study-scholarships/",
+    "extra": "https://reportcenter.highered.texas.gov/agency-publication/guidelines-manuals/nursing-students-scholarship-fy-2026-program-guidelines/",
+    "note": "The coordinating board lists nursing scholarship guidance and institutional allocations without specifying a student application fee."
+  },
+  "tx-teog": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.hhloans.com/types-of-financial-aid/texas-educational-opportunity-grant-program-teog/",
+    "note": "Texas directs students to FAFSA or TASFA and asks them to check campus submission requirements. It does not specify fees across all routes."
+  },
+  "tx-texas-first-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.highered.texas.gov/the-texas-first-program/",
+    "note": "Texas describes awards based on early graduation with a Texas First Diploma without explicitly addressing filing costs."
+  },
+  "tx-texas-grant": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.hhloans.com/types-of-financial-aid/toward-excellence-access-and-success-grant-program-texas-grant/",
+    "note": "Texas directs students to FAFSA or TASFA and asks them to check campus submission requirements. It does not specify fees across all routes."
+  },
+  "tx-tuition-equalization-grant": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.hhloans.com/types-of-financial-aid/tuition-equalization-grant-program-teg/",
+    "note": "Texas directs students to FAFSA or TASFA and asks them to check campus submission requirements. It does not specify fees across all routes."
+  },
+  "us-air-force-rotc-high-school-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "unavailable",
+    "cents": null,
+    "source": "https://www.airforce.com/education/college",
+    "extra": "https://afrotc.ufl.edu/scholarships/",
+    "note": "The national high school application page was inaccessible. The Air Force and its Florida detachment describe scholarships without a filing price."
+  },
+  "us-army-rotc-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.goarmy.com/careers-and-jobs/find-your-path/army-officers/rotc/scholarships",
+    "note": "The Army explains what the scholarship pays for and how to apply. It does not specify the application price."
+  },
+  "us-boren-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.borenawards.org/eligible-programs",
+    "extra": "https://www.borenawards.org/application-instructions-boren-scholarships",
+    "note": "The Boren Scholarship instructions cover the application and campus review. They do not disclose an application price."
+  },
+  "us-critical-language-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://clscholarship.org/",
+    "extra": "https://clscholarship.org/applicants/participation-requirements",
+    "note": "The applicant FAQ addresses travel and passport costs without stating an application fee."
+  },
+  "us-cybercorps-scholarship-for-service": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.nsf.gov/funding/opportunities/cyberai-sfs-cyberaicorps-scholarship-service/504991/nsf23-574",
+    "extra": "https://www.nsf.gov/funding/opportunities/cyberai-sfs-cyberaicorps-scholarship-service/504991/nsf23-574/solicitation",
+    "note": "NSF gives participating institutions responsibility for student selection. Check the specific campus for any application charge."
+  },
+  "us-dod-smart-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://dowstem.us/participate/smart/",
+    "note": "The SMART overview lists the application window and tuition benefits. It does not specify a submission fee."
+  },
+  "us-federal-pell-grant": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://www.ecfr.gov/current/title-34/subtitle-B/chapter-VI/part-668/subpart-B/section-668.14",
+    "extra": "https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2026-2027/vol7/ch1-student-eligibility-pell-grants",
+    "note": "Federal rules prohibit schools from charging to process Pell aid eligibility forms under 34 CFR 668.14(b)(3). This does not cover college admission."
+  },
+  "us-fseog": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://www.ecfr.gov/current/title-34/subtitle-B/chapter-VI/part-668/subpart-B/section-668.14",
+    "extra": "https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2026-2027/vol6/ch6-federal-supplemental-educational-opportunity-grant-program",
+    "note": "Federal rules prohibit schools from charging to process FSEOG aid eligibility forms under 34 CFR 668.14(b)(3). This does not cover college admission."
+  },
+  "us-gilman-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.gilmanscholarship.org/applicants/eligibility/",
+    "extra": "https://www.gilmanscholarship.org/applicants/applicants-faq-2/",
+    "note": "The Gilman applicant FAQ describes study abroad expenses. A separate no-fee statement for Gilman-McCain does not establish the fee here."
+  },
+  "us-goldwater-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://goldwaterscholarship.gov/students/overview/",
+    "extra": "https://goldwaterscholarship.gov/students/faq/",
+    "note": "The student FAQ describes the nomination process. The award covers some educational costs but the fee to apply is unspecified."
+  },
+  "us-navy-nrotc-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.navy.com/careers-benefits/education/nrotc",
+    "note": "The Navy describes tuition coverage and the NROTC application process without stating an application fee."
+  },
+  "us-nhsc-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://nhsc.hrsa.gov/scholarships/how-to-apply",
+    "extra": "https://nhsc.hrsa.gov/sites/default/files/nhsc/scholarships/scholarship-application-guidance.pdf",
+    "note": "The application guide explains covered educational fees. It does not specify a charge for submitting the scholarship application."
+  },
+  "us-nih-undergraduate-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.training.nih.gov/research-training/pb/ugsp/",
+    "extra": "https://www.training.nih.gov/faqs/",
+    "note": "NIH lists application materials and service commitments without specifying a scholarship application charge."
+  },
+  "us-noaa-hollings-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.noaa.gov/office-education/hollings-scholarship",
+    "extra": "https://www.noaa.gov/office-education/hollings-scholarship/prospective/faq",
+    "note": "NOAA describes the application and recommendations. Its applicant FAQ does not state an application fee."
+  },
+  "us-segal-americorps-education-award": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://www.ecfr.gov/current/title-45/subtitle-B/chapter-XXV/part-2525",
+    "extra": "https://my.americorps.gov/trust/help/member_portal/eli_segal_americorps_education_award_overview.htm",
+    "note": "Eligible members earn this award through certified service under 45 CFR 2525.10. There is no separate scholarship application. Payment requests are a later step."
+  },
+  "us-teach-grant": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://www.ecfr.gov/current/title-34/subtitle-B/chapter-VI/part-668/subpart-B/section-668.14",
+    "extra": "https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2026-2027/vol9/ch1-eligibility-teach-grants",
+    "note": "Federal rules prohibit schools from charging to process TEACH aid eligibility forms under 34 CFR 668.14(b)(3). This does not cover college admission."
+  },
+  "us-truman-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.truman.gov/apply/applying/eligibility",
+    "extra": "https://www.truman.gov/apply/advice-guidance/frequently-asked-questions-applicants",
+    "note": "Truman explains campus nominations and transcripts without specifying an application charge."
+  },
+  "us-udall-undergraduate-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.udall.gov/OurPrograms/Scholarship/Scholarship",
+    "extra": "https://www.udall.gov/OurPrograms/Scholarship/FAQs",
+    "note": "Udall describes campus nominations and eligible uses of the award without stating an application price."
+  },
+  "us-usda-1890-national-scholars": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.usda.gov/about-usda/working-usda/usda-1890-national-scholars-program",
+    "note": "USDA lists covered school fees and application materials. The cost to submit an application is unspecified."
+  },
+  "ut-adult-learner-grant": {
+    "checked_on": "2027-01-02",
+    "status": "unavailable",
+    "cents": null,
+    "source": "https://ushe.edu/adult-learner-grant-program/",
+    "note": "The Utah system refers applicants to campus financial aid offices and gives no fee amount."
+  },
+  "ut-opportunity-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "unavailable",
+    "cents": null,
+    "source": "https://ushe.edu/state-scholarships-aid/opportunity-scholarship/",
+    "note": "The Utah system describes an online scholarship application and FAFSA without specifying a fee."
+  },
+  "ut-promise-grant": {
+    "checked_on": "2027-01-02",
+    "status": "unavailable",
+    "cents": null,
+    "source": "https://ushe.edu/utah-promise-grant/",
+    "note": "The Utah system directs students to their institution for the full application process and does not specify the fee."
+  },
+  "ut-technical-education-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://ushe.edu/technical-education-scholarship/",
+    "note": "USHE requires FAFSA and directs students to participating institutions for application instructions. No program filing fee is stated."
+  },
+  "va-commonwealth-award": {
+    "checked_on": "2027-01-02",
+    "status": "unavailable",
+    "cents": null,
+    "source": "https://sfs.vcu.edu/financial-aid/types-of-aid/grants/",
+    "extra": "https://www.gmu.edu/financial-aid/types-aid/grants",
+    "note": "The state page denied access. VCU lists FAFSA or VASA for consideration without establishing a statewide application fee."
+  },
+  "va-guaranteed-assistance-program": {
+    "checked_on": "2027-01-02",
+    "status": "unavailable",
+    "cents": null,
+    "source": "https://sfs.vcu.edu/financial-aid/types-of-aid/grants/",
+    "extra": "https://www.gmu.edu/financial-aid/types-aid/grants",
+    "note": "The state page denied access. VCU lists FAFSA or VASA for consideration without establishing a statewide application fee."
+  },
+  "va-tuition-assistance-grant": {
+    "checked_on": "2027-01-02",
+    "status": "unavailable",
+    "cents": null,
+    "source": "https://cicv.org/learn-more/vtag/",
+    "extra": "https://www.liberty.edu/student-financial-services/grants/",
+    "note": "The state page denied access. The Virginia private college council details the tuition grant process but does not specify a filing fee."
+  },
+  "va-two-year-college-transfer-grant": {
+    "checked_on": "2027-01-02",
+    "status": "unavailable",
+    "cents": null,
+    "source": "https://sfs.vcu.edu/financial-aid/types-of-aid/grants/",
+    "extra": "https://www.gmu.edu/financial-aid/types-aid/grants",
+    "note": "The state page denied access. VCU and George Mason require a transfer grant application and do not state a filing fee."
+  },
+  "va-workforce-credential-grant": {
+    "checked_on": "2027-01-02",
+    "status": "unavailable",
+    "cents": null,
+    "source": "https://fastforwardva.org/resources/",
+    "note": "The state page denied access. FastForward describes out-of-pocket training expenses without specifying the grant application fee."
+  },
+  "vt-802opportunity": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://www.vsac.org/free-tuition-community-college-vermont",
+    "note": "VSAC explicitly states there is no separate 802Opportunity application. Other student aid and college admission steps remain."
+  },
+  "vt-advancement-grant": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.vsac.org/pay/student-aid-options/grants",
+    "note": "VSAC directs non-degree applicants to an Advancement Grant form in MyVSAC without specifying filing costs."
+  },
+  "vt-freedom-unity": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://www.vsac.org/freedom-unity-free-tuition-vermont-state-university",
+    "note": "VSAC explicitly states there is no separate Freedom & Unity application. State aid and college admission steps remain."
+  },
+  "vt-vermont-grant": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.vsac.org/pay/student-aid-options/grants",
+    "note": "VSAC requires a Vermont Grant application. Its description of grants as gift aid does not establish submission costs."
+  },
+  "wa-american-indian-endowed-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://wsac.wa.gov/american-indian-endowed-scholarship",
+    "extra": "https://wsac.wa.gov/sites/default/files/2027-28-AIES-Application-Instructions.pdf",
+    "note": "WSAC requires a portal application with attachments. The application instructions do not specify a filing fee."
+  },
+  "wa-college-bound-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://wsac.wa.gov/college-bound",
+    "extra": "https://wsac.wa.gov/sites/default/files/2026-27-CB-Student-Families-FAQs.pdf",
+    "note": "Some students are automatically enrolled. Washington describes separate sign-up paths for others without confirming fees across all routes."
+  },
+  "wa-college-grant": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://wsac.wa.gov/wcg-get-started",
+    "extra": "https://wsac.wa.gov/wasfa",
+    "note": "Washington confirms automatic consideration through the FAFSA or free WASFA. There is no separate WA Grant application."
+  },
+  "wa-passport-to-college": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://wsac.wa.gov/passport/about",
+    "note": "The Passport guide describes eligibility and documentation without specifying an application fee."
+  },
+  "wi-academic-excellence-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://heab.state.wi.us/programs.html",
+    "extra": "https://heab.state.wi.us/features/aes.html",
+    "note": "HEAB lists no application for Academic Excellence. High schools designate recipients by GPA."
+  },
+  "wi-grant-private-nonprofit": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://heab.state.wi.us/faq.html",
+    "extra": "https://www.usa.gov/fafsa",
+    "note": "The Higher Educational Aids Board says FAFSA is the only application students need for the Wisconsin Grant."
+  },
+  "wi-grant-public": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://heab.state.wi.us/faq.html",
+    "extra": "https://www.usa.gov/fafsa",
+    "note": "The Higher Educational Aids Board says FAFSA is the only application students need for the Wisconsin Grant."
+  },
+  "wi-hearing-visually-impaired-grant": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://heab.state.wi.us/programs.html",
+    "note": "HEAB requires a separate Hearing or Visually Impaired Student Grant application in addition to FAFSA and gives no fee amount."
+  },
+  "wi-indian-student-assistance-grant": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://heab.state.wi.us/programs.html",
+    "note": "HEAB requires an Indian Student Assistance Grant application in addition to FAFSA and gives no fee amount."
+  },
+  "wi-talent-incentive-program": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://heab.state.wi.us/programs.html",
+    "extra": "https://heab.state.wi.us/faq.html",
+    "note": "HEAB lists FAFSA and nomination for the Talent Incentive Program and notes that additional forms can come from the school or counselor. No fee is specified."
+  },
+  "wv-heaps-part-time": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.cfwv.com/wp-content/uploads/2025/07/Financial-Aid-Fact-Sheet-2026-2027.pdf",
+    "note": "The HEAPS guide directs part-time applicants to submit FAFSA and ask their institution about further requirements. It does not specify the fee."
+  },
+  "wv-heaps-workforce": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.cfwv.com/wp-content/uploads/2025/07/Financial-Aid-Fact-Sheet-2026-2027.pdf",
+    "note": "The HEAPS workforce component requires an additional WVSAM application. The guide does not specify a filing fee."
+  },
+  "wv-higher-education-grant": {
+    "checked_on": "2027-01-02",
+    "status": "confirmed",
+    "cents": 0,
+    "source": "https://www.cfwv.com/financial-aid/wv-higher-education-grant/faqs/",
+    "extra": "https://www.usa.gov/fafsa",
+    "note": "The grant FAQ states that qualifying West Virginia residents are automatically awarded based on their completed FAFSA."
+  },
+  "wv-promise-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://www.cfwv.com/financial-aid/promise-scholarship/how-it-works/",
+    "extra": "https://www.cfwv.com/financial-aid/promise-scholarship/faqs/",
+    "note": "West Virginia requires a Promise application and FAFSA. The FAQ mentions optional expedited score reporting charges only."
+  },
+  "wy-hathaway-need-based": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://hathawayscholarship.org/requirements/needs/",
+    "extra": "https://hathawayscholarship.org/faq/",
+    "note": "The Hathaway supplement uses FAFSA to assess need. The state does not explicitly confirm the entire filing process is free."
+  },
+  "wy-hathaway-scholarship": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://hathawayscholarship.org/requirements/high-school/",
+    "extra": "https://hathawayscholarship.org/faq/",
+    "note": "The Hathaway FAQ directs students to apply through their Wyoming college and does not specify a statewide application fee."
+  },
+  "wy-wyomings-tomorrow": {
+    "checked_on": "2027-01-02",
+    "status": "undisclosed",
+    "cents": null,
+    "source": "https://communitycolleges.wy.edu/wyomings-tomorrow-scholarship",
+    "note": "The commission describes a four-step process involving college admission, FAFSA and workforce registration. It does not specify the scholarship application fee."
+  }
+}

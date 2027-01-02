@@ -5,6 +5,7 @@
     "sponsor": "Arkansas Division of Higher Education (ADHE)",
     "sponsor_type": "state",
     "url": "https://sams.adhe.edu/Scholarship/Details/ACST",
+    "application_fee_cents": null,
     "award": {
       "min": 2000,
       "max": 5000,
@@ -38,6 +39,7 @@
     "sponsor": "Arkansas Division of Higher Education (ADHE)",
     "sponsor_type": "state",
     "url": "https://sams.adhe.edu/Scholarship/Details/GDS",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": 10000,
@@ -69,6 +71,7 @@
     "sponsor": "Arkansas Division of Higher Education (ADHE)",
     "sponsor_type": "state",
     "url": "https://sams.adhe.edu/Scholarship/Details/GS",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": 5000,
@@ -100,6 +103,7 @@
     "sponsor": "Arkansas Division of Higher Education (ADHE)",
     "sponsor_type": "state",
     "url": "https://sams.adhe.edu/Scholarship/Details/AWC",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": 3000,
@@ -140,6 +144,7 @@
     "sponsor": "Arkansas Division of Higher Education (ADHE)",
     "sponsor_type": "state",
     "url": "https://sams.adhe.edu/Scholarship/Details/HEROES",
+    "application_fee_cents": null,
     "award": {
       "min": null,
       "max": null,
@@ -173,6 +178,7 @@
     "sponsor": "Arkansas Division of Higher Education (ADHE)",
     "sponsor_type": "state",
     "url": "https://sams.adhe.edu/Scholarship/Details/A2A",
+    "application_fee_cents": 0,
     "award": {
       "min": null,
       "max": 2000,
