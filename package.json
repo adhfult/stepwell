@@ -31,7 +31,10 @@
     "beta:build": "npm run planner:embed && node planner/beta-build.mjs",
     "beta": "node --env-file-if-exists=.env.beta planner/beta-server.mjs",
     "beta:report": "node --env-file-if-exists=.env.beta planner/beta-store.mjs",
-    "beta:test": "npm run beta:build && node --test planner/beta.test.mjs planner/beta-browser.test.mjs"
+    "beta:test": "npm run beta:build && node --test planner/beta.test.mjs planner/beta-browser.test.mjs",
+    "demo": "next dev --hostname 127.0.0.1 --port 3210",
+    "demo:test": "node --test planner/demo.test.mjs",
+    "predemo": "npm run planner:embed"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

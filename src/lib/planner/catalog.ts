@@ -15,6 +15,7 @@ type Base = {
   deadline: Deadline;
 };
 type Award = Base & {
+  application_fee_cents?: number | null;
   award: { text: string | null };
   rules: {
     state: string | null;

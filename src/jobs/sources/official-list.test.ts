@@ -38,6 +38,15 @@ describe("parseFile", () => {
     });
   });
 
+  it("preserves fee amounts, never treats missing as zero and rejects invalid cents", () => {
+    for (const amount of [undefined, null, 0, 1250, -1, 0.5, 2147483648, "0"]) {
+      const [row] = parseFile("ca.json", [{ ...entry, application_fee_cents: amount }]);
+      if (amount == null || amount === 0 || amount === 1250)
+        expect(row).toMatchObject({ status: "valid", value: { application_fee_cents: amount ?? null } });
+      else expect(row.status).toBe("rejected");
+    }
+  });
+
   it("rejects an entry in the wrong file", () => {
     expect(parseFile("tx.json", [entry])[0]).toMatchObject({ status: "rejected", reason: 'id must start with "tx-"' });
   });

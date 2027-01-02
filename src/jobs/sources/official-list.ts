@@ -17,6 +17,7 @@ export const entrySchema = z
     sponsor: z.string().trim().min(1).max(200),
     sponsor_type: z.enum(["federal", "state", "private"]),
     url: z.url({ protocol: /^https$/ }),
+    application_fee_cents: z.number().int().min(0).max(2147483647).nullable().optional(),
     award: z.object({
       min: z.number().int().positive().nullable(),
       max: z.number().int().positive().nullable(),
@@ -61,6 +62,7 @@ export function toRow(e: Entry) {
     sponsor: e.sponsor,
     sponsor_type: e.sponsor_type,
     url: e.url,
+    application_fee_cents: e.application_fee_cents ?? null,
     award_min: e.award.min,
     award_max: e.award.max,
     award_text: e.award.text,

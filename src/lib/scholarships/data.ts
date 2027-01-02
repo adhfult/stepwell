@@ -11,7 +11,7 @@ import { createClient } from "@/lib/supabase/server";
 
 export async function matchScholarships(state?: string, stage?: string) {
   const supabase = await createClient();
-  const { data, error } = await supabase.rpc("match_scholarships", {
+  const { data, error } = await supabase.rpc("match_scholarships_with_fees", {
     ...(state ? { p_state: state } : {}),
     ...(stage ? { p_stage: stage } : {}),
   });

@@ -257,7 +257,7 @@ function Listing({ x, ...props }: Props & { x: Match }) {
         </div>
         <div>
           <dt>Application fee</dt>
-          <dd>{x.fee}</dd>
+          <dd className={x.feeKind === "zero" ? undefined : "warning"}>{x.fee}</dd>
         </div>
         <div>
           <dt>Check first</dt>
@@ -345,7 +345,7 @@ export function Opportunities({ anchor, ...props }: Props & { anchor?: string })
     if (section === "Future options" && x.status !== "Future option") return false;
     if (section === "Saved" && !s.saved.includes(x.id)) return false;
     if (kind !== "All types" && x.kind !== kind && x.type !== kind) return false;
-    if (free && x.fee === "Unverified") return false;
+    if (free && x.feeKind !== "zero") return false;
     if (covered && !x.freeParticipation) return false;
     if (paid && !x.paid) return false;
     if (!locationMatches(x, region, s.profile.state)) return false;

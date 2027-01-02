@@ -17,6 +17,7 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  devIndicators: false,
   // Don't announce the framework in an x-powered-by header.
   poweredByHeader: false,
   async headers() {

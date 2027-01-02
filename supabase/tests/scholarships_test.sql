@@ -3,7 +3,7 @@
 
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(24);
+select plan(25);
 
 -- (pgTAP lives in the extensions schema; this grant is rolled back with the test.)
 grant usage on schema extensions to importer;
@@ -24,7 +24,7 @@ select lives_ok(
   format($$ select ingest.stage_records(%s, '[
     {"kind":"scholarship","source_record_id":"us-pell","status":"valid","payload":{
       "id":"us-pell","title":"Federal Pell Grant","sponsor":"U.S. Department of Education","sponsor_type":"federal",
-      "url":"https://studentaid.gov/understand-aid/types/grants/pell","award_max":7395,"award_text":"Up to $7,395",
+      "url":"https://studentaid.gov/understand-aid/types/grants/pell","application_fee_cents":1250,"award_max":7395,"award_text":"Up to $7,395",
       "deadline_kind":"unknown","stages":["high_school","college","adult"],"needs_fafsa":true,
       "description":"Money for college you don''t pay back.","checked_at":"2026-09-28"}},
     {"kind":"scholarship","source_record_id":"ca-cal-grant-a","status":"valid","payload":{
@@ -51,6 +51,12 @@ select results_eq(
   'the merge adds all four'
 );
 reset role;
+select results_eq(
+  $$select application_fee_cents from public.match_scholarships_with_fees()
+     where id in ('ca-cal-grant-a','us-pell') order by id$$,
+  $$values (null::integer),(1250)$$,
+  'fixture only: missing and nonzero fee survive the importer and match RPC'
+);
 
 select throws_ok(
   $$ insert into public.scholarships (id, title, sponsor, sponsor_type, url, deadline_kind, stages, description, checked_at, retrieved_at)

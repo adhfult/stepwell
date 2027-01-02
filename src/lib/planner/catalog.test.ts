@@ -127,6 +127,7 @@ describe("deadline and eligibility evidence", () => {
     expect(item("us-cdc-online-summer-course")).toMatchObject({ freeParticipation: true, fee: "Unverified" });
     expect(item("us-aeop-gems")).toMatchObject({ freeParticipation: true, fee: "Unverified" });
     expect(item("nc-summer-ventures-science-math").fee).toContain("No application fee");
+    expect(item("pv-coca-cola-scholars").feeKind).toBe("unknown");
     expect(item("pv-coca-cola-scholars").missing.join()).toContain("GPA scale");
   });
   it("distinguishes old, expired and uncertain dates and keeps unknown fees unknown", () => {

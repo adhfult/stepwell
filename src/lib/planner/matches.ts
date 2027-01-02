@@ -1,3 +1,4 @@
+import { applicationFee } from "../scholarships/fee";
 import { directions } from "./directions";
 import { commitments } from "./commitments";
 import { records, laterRecords, earlyGuidance, ruleFor, participationCovered } from "./catalog";
@@ -142,6 +143,7 @@ export function matches(s: Student, today: string, includeLater = false) {
     .filter(({ laterStage }) => includeLater || !laterStage)
     .map(({ x, rule, subjects, laterStage }) => {
       const award = "rules" in x;
+      const fee = applicationFee(award ? x.application_fee_cents : rule.noApplicationFee ? 0 : null);
       const states = award ? (x.rules.state ? [x.rules.state] : []) : x.states;
       const remote = !award && x.remote && x.id !== "us-aeop-gems";
       const local = states.includes(p.state);
@@ -329,11 +331,8 @@ export function matches(s: Student, today: string, includeLater = false) {
           ? (x.award.text ?? "Amount unconfirmed")
           : (x.pay_text ?? (x.paid ? "Paid, confirm amount" : "Unpaid")),
         // Free attendance alone says nothing about the application fee.
-        fee: rule.noApplicationFee
-          ? "No application fee in record"
-          : x.id.startsWith("pv-")
-            ? "No application fee in curated list"
-            : "Unverified",
+        fee: !award && fee.kind === "unknown" ? "Unverified" : fee.text,
+        feeKind: fee.kind,
         freeParticipation: participationCovered(x),
         description: x.description,
         eligibility: eligibility || "Check all requirements with the provider",

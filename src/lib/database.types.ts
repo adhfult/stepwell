@@ -411,14 +411,14 @@ isOneToOne: false
                   ]
                 },"plan_items": {
                   Row: {
-                    "academic_year": number | null,"created_at": string,"done": boolean,"due_on": string | null,"id": string,"kind": string,"term": string,"title": string,"user_id": string
+                    "done_on": string | null,"academic_year": number | null,"created_at": string,"done": boolean,"due_on": string | null,"id": string,"kind": string,"term": string,"title": string,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "academic_year"?: number | null,"created_at"?: string,"done"?: boolean,"due_on"?: string | null,"id"?: string,"kind"?: string,"term"?: string,"title": string,"user_id"?: string
+                    "done_on"?: string | null,"academic_year"?: number | null,"created_at"?: string,"done"?: boolean,"due_on"?: string | null,"id"?: string,"kind"?: string,"term"?: string,"title": string,"user_id"?: string
                   }
                   Update: {
-                    "academic_year"?: number | null,"created_at"?: string,"done"?: boolean,"due_on"?: string | null,"id"?: string,"kind"?: string,"term"?: string,"title"?: string,"user_id"?: string
+                    "done_on"?: string | null,"academic_year"?: number | null,"created_at"?: string,"done"?: boolean,"due_on"?: string | null,"id"?: string,"kind"?: string,"term"?: string,"title"?: string,"user_id"?: string
                   }
                   Relationships: [
                     
@@ -459,14 +459,14 @@ isOneToOne: false
                   ]
                 },"saved_items": {
                   Row: {
-                    "ap_course_code": string | null,"created_at": string,"id": string,"onet_code": string | null,"opportunity_id": string | null,"scholarship_id": string | null,"student_program_id": string | null,"title": string | null,"unitid": number | null,"user_id": string
+                    "reviewed_on": string | null,"ap_course_code": string | null,"created_at": string,"id": string,"onet_code": string | null,"opportunity_id": string | null,"scholarship_id": string | null,"student_program_id": string | null,"title": string | null,"unitid": number | null,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "ap_course_code"?: string | null,"created_at"?: string,"id"?: string,"onet_code"?: string | null,"opportunity_id"?: string | null,"scholarship_id"?: string | null,"student_program_id"?: string | null,"title"?: string | null,"unitid"?: number | null,"user_id"?: string
+                    "reviewed_on"?: string | null,"ap_course_code"?: string | null,"created_at"?: string,"id"?: string,"onet_code"?: string | null,"opportunity_id"?: string | null,"scholarship_id"?: string | null,"student_program_id"?: string | null,"title"?: string | null,"unitid"?: number | null,"user_id"?: string
                   }
                   Update: {
-                    "ap_course_code"?: string | null,"created_at"?: string,"id"?: string,"onet_code"?: string | null,"opportunity_id"?: string | null,"scholarship_id"?: string | null,"student_program_id"?: string | null,"title"?: string | null,"unitid"?: number | null,"user_id"?: string
+                    "reviewed_on"?: string | null,"ap_course_code"?: string | null,"created_at"?: string,"id"?: string,"onet_code"?: string | null,"opportunity_id"?: string | null,"scholarship_id"?: string | null,"student_program_id"?: string | null,"title"?: string | null,"unitid"?: number | null,"user_id"?: string
                   }
                   Relationships: [
                     {
@@ -485,14 +485,14 @@ isOneToOne: false
                   ]
                 },"scholarships": {
                   Row: {
-                    "award_max": number | null,"award_min": number | null,"award_text": string | null,"checked_at": string,"citizenship": string | null,"deadline_date": string | null,"deadline_kind": string,"deadline_month_day": string | null,"description": string,"fields": (string)[],"first_generation": boolean,"id": string,"military_family": boolean,"min_gpa": number | null,"needs_fafsa": boolean,"other_requirements": string | null,"retrieved_at": string,"source_id": string,"sponsor": string,"sponsor_type": string,"stages": (string)[],"state": string | null,"title": string,"url": string
+                    "application_fee_cents": number | null,"award_max": number | null,"award_min": number | null,"award_text": string | null,"checked_at": string,"citizenship": string | null,"deadline_date": string | null,"deadline_kind": string,"deadline_month_day": string | null,"description": string,"fields": (string)[],"first_generation": boolean,"id": string,"military_family": boolean,"min_gpa": number | null,"needs_fafsa": boolean,"other_requirements": string | null,"retrieved_at": string,"source_id": string,"sponsor": string,"sponsor_type": string,"stages": (string)[],"state": string | null,"title": string,"url": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "award_max"?: number | null,"award_min"?: number | null,"award_text"?: string | null,"checked_at": string,"citizenship"?: string | null,"deadline_date"?: string | null,"deadline_kind": string,"deadline_month_day"?: string | null,"description": string,"fields"?: (string)[],"first_generation"?: boolean,"id": string,"military_family"?: boolean,"min_gpa"?: number | null,"needs_fafsa"?: boolean,"other_requirements"?: string | null,"retrieved_at": string,"source_id"?: string,"sponsor": string,"sponsor_type": string,"stages": (string)[],"state"?: string | null,"title": string,"url": string
+                    "application_fee_cents"?: number | null,"award_max"?: number | null,"award_min"?: number | null,"award_text"?: string | null,"checked_at": string,"citizenship"?: string | null,"deadline_date"?: string | null,"deadline_kind": string,"deadline_month_day"?: string | null,"description": string,"fields"?: (string)[],"first_generation"?: boolean,"id": string,"military_family"?: boolean,"min_gpa"?: number | null,"needs_fafsa"?: boolean,"other_requirements"?: string | null,"retrieved_at": string,"source_id"?: string,"sponsor": string,"sponsor_type": string,"stages": (string)[],"state"?: string | null,"title": string,"url": string
                   }
                   Update: {
-                    "award_max"?: number | null,"award_min"?: number | null,"award_text"?: string | null,"checked_at"?: string,"citizenship"?: string | null,"deadline_date"?: string | null,"deadline_kind"?: string,"deadline_month_day"?: string | null,"description"?: string,"fields"?: (string)[],"first_generation"?: boolean,"id"?: string,"military_family"?: boolean,"min_gpa"?: number | null,"needs_fafsa"?: boolean,"other_requirements"?: string | null,"retrieved_at"?: string,"source_id"?: string,"sponsor"?: string,"sponsor_type"?: string,"stages"?: (string)[],"state"?: string | null,"title"?: string,"url"?: string
+                    "application_fee_cents"?: number | null,"award_max"?: number | null,"award_min"?: number | null,"award_text"?: string | null,"checked_at"?: string,"citizenship"?: string | null,"deadline_date"?: string | null,"deadline_kind"?: string,"deadline_month_day"?: string | null,"description"?: string,"fields"?: (string)[],"first_generation"?: boolean,"id"?: string,"military_family"?: boolean,"min_gpa"?: number | null,"needs_fafsa"?: boolean,"other_requirements"?: string | null,"retrieved_at"?: string,"source_id"?: string,"sponsor"?: string,"sponsor_type"?: string,"stages"?: (string)[],"state"?: string | null,"title"?: string,"url"?: string
                   }
                   Relationships: [
                     {
@@ -587,6 +587,11 @@ isOneToOne: false
 "match_scholarships":
 { Args: { "p_stage"?: string,"p_state"?: string }; Returns: {
               "award_max": number,"award_min": number,"award_text": string,"checked_at": string,"deadline_date": string,"deadline_kind": string,"deadline_month_day": string,"description": string,"fields": (string)[],"id": string,"match": string,"sponsor": string,"sponsor_type": string,"title": string,"to_check": (string)[],"url": string
+            }[]
+                           },
+"match_scholarships_with_fees":
+{ Args: { "p_stage"?: string,"p_state"?: string }; Returns: {
+              "application_fee_cents": number | null,"award_max": number,"award_min": number,"award_text": string,"checked_at": string,"deadline_date": string,"deadline_kind": string,"deadline_month_day": string,"description": string,"fields": (string)[],"id": string,"match": string,"sponsor": string,"sponsor_type": string,"title": string,"to_check": (string)[],"url": string
             }[]
                            },
 "search_colleges":

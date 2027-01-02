@@ -7,6 +7,7 @@ One file per state (`<code>.json`) plus `federal.json` and `private.json`
 anything off-format.
 
 ## Rules for adding or re-checking entries
+- Record `application_fee_cents` as whole US cents verified with the sponsor. Use `0` only when the sponsor confirms no application fee. Use `null` or omit the field when unknown. An award amount, covered tuition or private listing ID cannot establish a zero fee. Keep the private list exclusion rules below.
 - Official government pages only (state agencies, public university
   systems they point to). `private.json`: the sponsor's own program page; no
   loans, fees, lottery-style giveaways, lead-generation sites, or programs

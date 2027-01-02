@@ -395,7 +395,7 @@ export function Plan(props: Props) {
                   </>
                 )}
                 Deadline / {x.deadline} <br />
-                Application fee / {x.fee}.{" "}
+                {x.fee === "Unverified" ? "Application fee unverified." : x.fee}{" "}
                 <a href={x.official} rel="noopener noreferrer" target="_blank">
                   Official source
                 </a>{" "}
