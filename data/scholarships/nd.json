@@ -5,7 +5,7 @@
     "sponsor": "North Dakota University System",
     "sponsor_type": "state",
     "url": "https://ndus.edu/paying-for-college/state-grant",
-    "application_fee_cents": null,
+    "application_fee_cents": 0,
     "award": {"min": null, "max": null, "text": "Up to $1,375 a semester, plus a Supplemental State Grant for some families"},
     "deadline": {"kind": "rolling"},
     "stages": ["high_school", "college"],

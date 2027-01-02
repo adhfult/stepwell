@@ -37,7 +37,7 @@
   "sponsor": "Massachusetts Department of Higher Education, Office of Student Financial Assistance",
   "sponsor_type": "state",
   "url": "https://www.mass.edu/osfa/programs/massgrantplus.asp",
-  "application_fee_cents": null,
+  "application_fee_cents": 0,
   "award": {
    "min": null,
    "max": null,
@@ -69,7 +69,7 @@
   "sponsor": "Massachusetts Department of Higher Education, Office of Student Financial Assistance",
   "sponsor_type": "state",
   "url": "https://www.mass.edu/osfa/programs/masseducate.asp",
-  "application_fee_cents": null,
+  "application_fee_cents": 0,
   "award": {
    "min": null,
    "max": null,

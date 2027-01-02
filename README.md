@@ -56,7 +56,7 @@ The browser suites require Chromium. The production build is local and does not 
 
 ## Scholarship fees
 
-The [January 2, 2027 fee review](data/scholarships/README.md) covers 283 scholarships. Official evidence supports 72 awards with no separate scholarship filing fee. The other 211 remain unknown and are excluded from no-fee results. Open the fee details on a scholarship or saved plan for the evidence and review date. The scholarship fee does not include college admission, tuition, testing, or other expenses.
+The [January 2, 2027 fee review](data/scholarships/README.md) covers 283 scholarships. Official evidence supports 86 awards with no separate scholarship filing fee, including 14 confirmed on a second pass. The other 197 remain unknown and are excluded from no-fee results. Open the fee details on a scholarship or saved plan for the evidence and review date. The scholarship fee does not include college admission, tuition, testing, or other expenses.
 
 The standalone planner reads the catalog at build time. A configured Supabase instance needs the plan and fees migration and the regular `official_list` import to reflect these amounts. A Git push alone does not update a database.
 

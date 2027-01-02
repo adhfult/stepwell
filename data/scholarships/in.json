@@ -70,7 +70,7 @@
     "sponsor": "Indiana Commission for Higher Education",
     "sponsor_type": "state",
     "url": "https://www.in.gov/che/state-financial-aid/state-financial-aid-by-program/workforce-ready-grant",
-    "application_fee_cents": null,
+    "application_fee_cents": 0,
     "award": {
       "min": null,
       "max": null,

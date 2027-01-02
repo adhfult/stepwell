@@ -6,6 +6,7 @@ export type FeeReview = {
   cents: number | null;
   source: string;
   extra?: string;
+  additional?: string;
   note: string;
 };
 

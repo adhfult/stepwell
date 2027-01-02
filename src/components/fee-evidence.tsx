@@ -29,6 +29,12 @@ export function FeeEvidence({ review }: { review?: FeeReview }) {
           <Reference href={review.extra} label="More guidance" />
         </>
       )}
+      {review.additional && (
+        <>
+          {" · "}
+          <Reference href={review.additional} label="Supporting source" />
+        </>
+      )}
     </details>
   );
 }

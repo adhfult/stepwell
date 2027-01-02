@@ -97,7 +97,7 @@
     "sponsor": "New Jersey Higher Education Student Assistance Authority (HESAA)",
     "sponsor_type": "state",
     "url": "https://www.hesaa.org/Pages/GUS.aspx",
-    "application_fee_cents": null,
+    "application_fee_cents": 0,
     "award": {"min": null, "max": null, "text": "Yearly amount set by the state budget"},
     "deadline": {"kind": "usually", "month_day": "09-15"},
     "stages": ["high_school"],

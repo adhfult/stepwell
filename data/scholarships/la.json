@@ -98,7 +98,7 @@
     "sponsor": "Louisiana Office of Student Financial Assistance (LOSFA)",
     "sponsor_type": "state",
     "url": "https://mylosfa.la.gov/paying-for-college/scholarships-grants/go-grant/",
-    "application_fee_cents": null,
+    "application_fee_cents": 0,
     "award": {
       "min": 300,
       "max": 3000,

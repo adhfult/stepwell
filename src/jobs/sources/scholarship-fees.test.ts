@@ -12,6 +12,7 @@ const evidence = z.object({
   cents: z.number().int().nonnegative().nullable(),
   source: https,
   extra: https.optional(),
+  additional: https.optional(),
   note: z.string().trim().min(10),
 });
 
@@ -23,6 +24,8 @@ it("links every imported scholarship to a dated fee decision with the same amoun
     if (row.status !== "valid") throw Error(row.id);
     const amount = row.value.application_fee_cents;
     const review = evidence.parse(feeReview(row.id, amount));
+    const links = [review.source, review.extra, review.additional].filter(Boolean);
+    expect(new Set(links).size, row.id).toBe(links.length);
     expect(review.cents, row.id).toBe(amount);
     expect(review.status === "confirmed", row.id).toBe(amount !== null);
     expect(currentFee(row.id, amount), row.id).toBe(amount);
@@ -36,4 +39,17 @@ it("keeps unresolved fees out of the no-fee results even if an old database stil
   expect(currentFee("pv-jack-kent-cooke-college", null)).toBeNull();
   expect(currentFee("pv-jack-kent-cooke-college", 0)).toBe(0);
   expect(feeReview("pv-jack-kent-cooke-college", 0)?.source).toMatch(/^https:\/\/www\.jkcf\.org\//);
+});
+
+it("distinguishes documented free filings from guides that omit the fee", () => {
+  const tap = feeReview("ny-tuition-assistance-program", 0);
+  expect(tap?.status).toBe("confirmed");
+  expect(tap?.extra).toMatch(/^https:\/\/www\.cuny\.edu\//);
+  expect(currentFee("nd-state-grant", 0)).toBe(0);
+  expect(currentFee("nd-state-grant", null)).toBeNull();
+
+  for (const id of ["us-air-force-rotc-high-school-scholarship", "ks-state-scholarship", "va-tuition-assistance-grant"]) {
+    expect(feeReview(id, null)?.status, id).toBe("undisclosed");
+    expect(applicationFee(currentFee(id, 0)).kind, id).toBe("unknown");
+  }
 });

@@ -5,7 +5,7 @@
     "sponsor": "Alabama Commission on Higher Education (ACHE)",
     "sponsor_type": "state",
     "url": "https://sp.ache.edu/asap/",
-    "application_fee_cents": null,
+    "application_fee_cents": 0,
     "award": {
       "min": 300,
       "max": 5000,
